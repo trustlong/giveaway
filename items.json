@@ -127,7 +127,7 @@
  },
  {
   "id": 15,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/15.jpg",
   "name": "Stanley classic thermos, 2 qt",
   "desc": "Stanley 100-year classic vacuum bottle with cup lid and fold-down handle. 2 qt / 1.9 L. Some scuffs on the green finish.",
@@ -136,7 +136,7 @@
  },
  {
   "id": 16,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/16.jpg",
   "name": "Wooden tofu mold kit — new",
   "desc": "Cypress wood tofu press (1.2 L) from Taiwan: base, lid and 4 side boards, plus pressing cloth, one packet of coagulant and sandpaper. Unused, in box with instructions (Chinese).",
@@ -145,7 +145,7 @@
  },
  {
   "id": 17,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/17.jpg",
   "name": "Watermelon slicer",
   "desc": "Crofton round watermelon/melon slicer with stainless blades and two handles. Cuts 12 wedges at once.",
@@ -154,7 +154,7 @@
  },
  {
   "id": 18,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/18.jpg",
   "name": "French rolling pin",
   "desc": "Tapered wooden rolling pin, about 20 inches. Great for dumpling wrappers, pie crust and noodles.",
@@ -163,7 +163,7 @@
  },
  {
   "id": 19,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/19.jpg",
   "name": "Large mesh strainer",
   "desc": "Fine stainless mesh strainer with wooden handle and pot hook. Good for rinsing, sifting or straining.",
@@ -172,7 +172,7 @@
  },
  {
   "id": 20,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/20.jpg",
   "name": "Wooden pastry mold",
   "desc": "Hand-carved wooden mold with three floral cavities for mooncakes, cookies or rice cakes. Vintage, shows use.",
@@ -181,7 +181,7 @@
  },
  {
   "id": 21,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/21.jpg",
   "name": "Wire tongs with wood grips",
   "desc": "Long stainless wire tongs with wooden handles, handy for frying, grilling or serving.",
@@ -190,7 +190,7 @@
  },
  {
   "id": 22,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/22.jpg",
   "name": "Wok ladle",
   "desc": "Large steel ladle with wooden handle, a classic wok/soup ladle.",
@@ -199,7 +199,7 @@
  },
  {
   "id": 23,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/23.jpg",
   "name": "Wire hot pot scoops (set)",
   "desc": "Bundle of about 9 small wire-mesh scoops with twisted handles, perfect for hot pot or fishing out dumplings.",
@@ -208,7 +208,7 @@
  },
  {
   "id": 24,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/24.jpg",
   "name": "Pastry blender",
   "desc": "Stainless steel pastry cutter with rubber grip for cutting butter into flour.",
@@ -217,7 +217,7 @@
  },
  {
   "id": 25,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/25.jpg",
   "name": "OXO POP containers (2)",
   "desc": "Two airtight push-button storage containers, 0.9 qt and 0.5 qt. Great for snacks, nuts or dry goods.",
@@ -226,7 +226,7 @@
  },
  {
   "id": 26,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/26.jpg",
   "name": "Silicone funnels (2)",
   "desc": "Two flexible silicone funnels, one large and one small.",
@@ -235,7 +235,7 @@
  },
  {
   "id": 27,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/27.jpg",
   "name": "Silicone basting brushes (2)",
   "desc": "Two heat-safe silicone pastry/basting brushes, orange and yellow.",
@@ -244,7 +244,7 @@
  },
  {
   "id": 28,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/28.jpg",
   "name": "Slow juicer",
   "desc": "Compact mint-green masticating (slow) juicer with feed tube, pusher and two cups for juice and pulp.",
@@ -253,7 +253,7 @@
  },
  {
   "id": 29,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/29.jpg",
   "name": "Calphalon loaf pan, 10\"",
   "desc": "Calphalon 10-inch nonstick loaf pan for bread and pound cake.",
@@ -262,7 +262,7 @@
  },
  {
   "id": 30,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/30.jpg",
   "name": "Small loaf pan",
   "desc": "Small nonstick loaf pan, good for mini breads or meatloaf.",
@@ -271,7 +271,7 @@
  },
  {
   "id": 31,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/31.jpg",
   "name": "Bench scraper",
   "desc": "Stainless dough/bench scraper with ruler edge and measurement chart, rubber grip.",
@@ -280,7 +280,7 @@
  },
  {
   "id": 32,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/32.jpg",
   "name": "Long cooking chopsticks",
   "desc": "Two pairs of long wooden cooking chopsticks and one pair of stainless steel chopsticks.",
@@ -289,7 +289,7 @@
  },
  {
   "id": 33,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/33.jpg",
   "name": "Fish tea infuser — new",
   "desc": "Crofton stainless mesh tea ball with a cute blue fish that hangs on the cup. New in package.",
@@ -298,7 +298,7 @@
  },
  {
   "id": 34,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/34.jpg",
   "name": "Potato masher",
   "desc": "Stainless wire potato masher with black grip handle.",
@@ -307,7 +307,7 @@
  },
  {
   "id": 35,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/35.jpg",
   "name": "Henckels paring knives (4)",
   "desc": "Four Zwilling J.A. Henckels Twin Gourmet small paring/utility knives, made in Spain.",
@@ -316,7 +316,7 @@
  },
  {
   "id": 36,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/36.jpg",
   "name": "Pyrex 9×13 baking dish",
   "desc": "Pyrex glass baking dish, 9×13 in, 3 qt. Made in USA. Microwave and oven safe.",
@@ -325,7 +325,7 @@
  },
  {
   "id": 37,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/37.jpg",
   "name": "IKEA PÅLYCKE clip-on rack — new",
   "desc": "IKEA PÅLYCKE clip-on shelf basket/rack in white. New in sealed bag.",
@@ -334,7 +334,7 @@
  },
  {
   "id": 38,
-  "cat": "home",
+  "cat": "kitchen",
   "img": "img/38.jpg",
   "name": "Balloon whisk",
   "desc": "Stainless steel whisk, about 10 inches, with hanging loop.",
