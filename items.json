@@ -201,17 +201,8 @@
   "id": 23,
   "cat": "kitchen",
   "img": "img/23.jpg",
-  "name": "Wire hot pot scoops (set)",
-  "desc": "Bundle of about 9 small wire-mesh scoops with twisted handles, perfect for hot pot or fishing out dumplings.",
-  "claimed": false,
-  "posted": "2026-11-28"
- },
- {
-  "id": 24,
-  "cat": "kitchen",
-  "img": "img/24.jpg",
-  "name": "Pastry blender",
-  "desc": "Stainless steel pastry cutter with rubber grip for cutting butter into flour.",
+  "name": "Wire hot pot scoops (set of 10)",
+  "desc": "Set of 10 small wire-mesh scoops with twisted handles, perfect for hot pot or fishing out dumplings.",
   "claimed": false,
   "posted": "2026-11-28"
  },
