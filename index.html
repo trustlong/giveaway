@@ -133,8 +133,8 @@ footer p{margin:0;color:var(--muted);font-size:15px}
 
 <footer class="band"><div class="in">
   <div><h3>How to claim</h3><p>Tap "Claim this" on an item, enter your name and phone or email, and tap "Claim it" — it's marked claimed for everyone right away. First come, first served. Questions? Text Fangyu Ai at 412-932-4506 or email trustlong@gmail.com.</p></div>
-  <div><h3>Keep checking</h3><p>I'm adding more items as we pack. Each one shows when it was posted and how long it's available — 2 days, then unclaimed items go to a thrift store.</p></div>
-  <div><h3>Pickup</h3><p>Local pickup only. I'll send the address when you claim.</p></div>
+  <div><h3>Keep checking</h3><p>We're adding more items as we pack. Each one shows when it was posted and how long it's available — 2 days, then unclaimed items come off the page and go to a thrift store.</p></div>
+  <div><h3>Pickup</h3><p>Local pickup only. We'll send you the address after you claim.</p></div>
   <div><h3>Condition</h3><p>Gently used unless noted. Photos show the actual items.</p></div>
 </div></footer>
 
@@ -150,18 +150,22 @@ let f="all";
 const API="https://script.google.com/macros/s/AKfycbx_IlhG4lcHvT9-RO86bh13GAqIMgGDhf8mkzEYVC0aPVL7uO26v4DrsAARflLBMZKM/exec";
 let remote={};
 const isC=i=>i.claimed||!!remote[i.id];
+const today=(()=>{const d=new Date();d.setHours(12,0,0,0);return d})();
+const left=i=>{const x=new Date(i.posted+"T12:00:00");x.setDate(x.getDate()+2);return Math.round((x-today)/864e5)};
+const shown=()=>items.filter(i=>isC(i)||left(i)>=0);
 function render(){
   const t=q.value.trim().toLowerCase();
-  const list=items.filter(i=>(f==="all"||(f==="avail"?!isC(i):i.cat===f))&&(!t||(i.name+" "+i.desc).toLowerCase().includes(t)))
+  const all=shown();
+  const list=all.filter(i=>(f==="all"||(f==="avail"?!isC(i):i.cat===f))&&(!t||(i.name+" "+i.desc+" "+catName[i.cat]).toLowerCase().includes(t)))
     .sort((a,b)=>isC(a)-isC(b)||b.posted.localeCompare(a.posted)||a.id-b.id);
   grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=remote[i.id];return `<article class="card${c?' claimed':''}">
-    <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">FREE</span><span class="stamp">CLAIMED</span></div>
-    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(by?' · Claimed by '+esc(by):''):' · Available until '+esc(until(i.posted))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
+    <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span><span class="stamp">CLAIMED</span></div>
+    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(by?' · Claimed by '+esc(by):''):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
   </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
-  const n=items.filter(isC).length;
-  document.getElementById('nAvail').textContent=(items.length-n)+" available";
+  const n=all.filter(isC).length;
+  document.getElementById('nAvail').textContent=(all.length-n)+" available";
   document.getElementById('nClaimed').textContent=n+" claimed";
-  document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?items.length:k==='avail'?items.length-n:items.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail';});
+  document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?all.length:k==='avail'?all.length-n:all.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail';});
 }
 const live=API.startsWith('https://');
 async function loadClaims(){
