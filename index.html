@@ -99,19 +99,26 @@ footer p{margin:0;color:var(--muted);font-size:15px}
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt">
   <div class="dlg">
     <h3 id="dt">Claim item</h3>
-    <label for="who">Your name</label>
-    <input id="who" autocomplete="name" placeholder="e.g. Sarah Li">
-    <label for="msg">Your message</label>
-    <textarea id="msg" readonly></textarea>
-    <p class="hint">Text it to Fangyu Ai at <strong style="white-space:nowrap">412-932-4506</strong>, or email Long at <strong style="overflow-wrap:anywhere">trustlong@gmail.com</strong>. If a button doesn't open your app, copy the message and send it yourself. The item is yours once Fangyu confirms and the page shows it as claimed.</p>
+    <div id="form">
+      <label for="who">Your name</label>
+      <input id="who" autocomplete="name" placeholder="e.g. Sarah Li">
+      <label for="con" style="display:block;margin-top:10px">Phone or email</label>
+      <input id="con" autocomplete="tel" placeholder="So we can arrange pickup">
+      <p class="hint" style="margin-top:6px">Only your name shows on the page. Your phone or email is seen only by Long and Fangyu.</p>
+    </div>
     <p class="ok" id="ok" aria-live="polite"></p>
-    <div class="row"><a class="go" id="sm" href="sms:+14129324506">Text Fangyu</a><button id="cp">Copy message</button></div>
-    <div class="row"><a id="em" href="mailto:trustlong@gmail.com">Email Long</a><button id="cx">Close</button></div>
+    <div class="row"><button class="go" id="go">Claim it</button><button id="cx">Close</button></div>
+    <details id="alt">
+      <summary class="hint" style="cursor:pointer">Prefer to text or email instead?</summary>
+      <textarea id="msg" readonly style="margin-top:10px"></textarea>
+      <p class="hint">Text Fangyu Ai at <strong style="white-space:nowrap">412-932-4506</strong> or email Long at <strong style="overflow-wrap:anywhere">trustlong@gmail.com</strong>.</p>
+      <div class="row" style="margin-top:8px"><a id="sm" href="sms:+14129324506">Text Fangyu</a><a id="em" href="mailto:trustlong@gmail.com">Email Long</a><button id="cp">Copy</button></div>
+    </details>
   </div>
 </div>
 
 <footer class="band"><div class="in">
-  <div><h3>How to claim</h3><p>Tap "Claim this" on an item, add your name, and tap "Text Fangyu" or "Email Long". You can also text Fangyu Ai at 412-932-4506 or email trustlong@gmail.com with the item number. First to ask gets it. I'll keep this page updated, so anything not stamped "Claimed" is still available.</p></div>
+  <div><h3>How to claim</h3><p>Tap "Claim this" on an item, enter your name and phone or email, and tap "Claim it" — it's marked claimed for everyone right away. First come, first served. Questions? Text Fangyu Ai at 412-932-4506 or email trustlong@gmail.com.</p></div>
   <div><h3>Keep checking</h3><p>I'm adding more items as we pack. Each one shows when it was posted and how long it's available — 2 days, then unclaimed items go to a thrift store.</p></div>
   <div><h3>Pickup</h3><p>Local pickup only. I'll send the address when you claim.</p></div>
   <div><h3>Condition</h3><p>Gently used unless noted. Photos show the actual items.</p></div>
@@ -143,41 +150,70 @@ const catName={kids:"Kids' toys",home:"Home & holiday",wear:"Bags & shoes"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('grid'),q=document.getElementById('q');
 let f="all";
+const API="https://script.google.com/macros/s/AKfycbx_IlhG4lcHvT9-RO86bh13GAqIMgGDhf8mkzEYVC0aPVL7uO26v4DrsAARflLBMZKM/exec";
+let remote={};
+const isC=i=>i.claimed||!!remote[i.id];
 function render(){
   const t=q.value.trim().toLowerCase();
-  const list=items.filter(i=>(f==="all"||(f==="avail"?!i.claimed:i.cat===f))&&(!t||(i.name+" "+i.desc).toLowerCase().includes(t)))
-    .sort((a,b)=>a.claimed-b.claimed||b.posted.localeCompare(a.posted)||a.id-b.id);
-  grid.innerHTML=list.length?list.map(i=>`<article class="card${i.claimed?' claimed':''}">
+  const list=items.filter(i=>(f==="all"||(f==="avail"?!isC(i):i.cat===f))&&(!t||(i.name+" "+i.desc).toLowerCase().includes(t)))
+    .sort((a,b)=>isC(a)-isC(b)||b.posted.localeCompare(a.posted)||a.id-b.id);
+  grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=remote[i.id];return `<article class="card${c?' claimed':''}">
     <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">FREE</span><span class="stamp">CLAIMED</span></div>
-    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${i.claimed?'':' · Available until '+esc(until(i.posted))}</span>${i.claimed?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
-  </article>`).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
-  const c=items.filter(i=>i.claimed).length;
-  document.getElementById('nAvail').textContent=(items.length-c)+" available";
-  document.getElementById('nClaimed').textContent=c+" claimed";
+    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(by?' · Claimed by '+esc(by):''):' · Available until '+esc(until(i.posted))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
+  </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
+  const n=items.filter(isC).length;
+  document.getElementById('nAvail').textContent=(items.length-n)+" available";
+  document.getElementById('nClaimed').textContent=n+" claimed";
+}
+const live=API.startsWith('https://');
+async function loadClaims(){
+  if(!live)return;
+  try{const r=await fetch(API);const d=await r.json();if(d&&d.claims&&typeof d.claims==='object'){remote=d.claims;render();}}catch(e){}
 }
 document.querySelectorAll('.bar button').forEach(b=>b.addEventListener('click',()=>{
   f=b.dataset.f;document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
 }));
 q.addEventListener('input',render);
-const ov=document.getElementById('ov'),who=document.getElementById('who'),msg=document.getElementById('msg'),ok=document.getElementById('ok');
+const ov=document.getElementById('ov'),who=document.getElementById('who'),con=document.getElementById('con'),msg=document.getElementById('msg'),ok=document.getElementById('ok'),go=document.getElementById('go'),alt=document.getElementById('alt'),form=document.getElementById('form');
 let cur=null;
-try{who.value=localStorage.getItem('claimName')||''}catch(e){}
+try{who.value=localStorage.getItem('claimName')||'';con.value=localStorage.getItem('claimContact')||''}catch(e){}
+const say=(t,bad)=>{ok.style.color=bad?'var(--red)':'';ok.textContent=t;};
 const build=()=>{if(!cur)return;const n=who.value.trim();msg.value=`Hi! I'd like to claim item #${cur.id} – ${cur.name} from the giveaway page.`+(n?` — ${n}`:'');document.getElementById('em').href='mailto:trustlong@gmail.com?subject='+encodeURIComponent('Claim #'+cur.id+': '+cur.name)+'&body='+encodeURIComponent(msg.value);document.getElementById('sm').href='sms:+14129324506?&body='+encodeURIComponent(msg.value);};
-['sm','em'].forEach(k=>document.getElementById(k).addEventListener('click',e=>{if(!who.value.trim()){e.preventDefault();ok.style.color='var(--red)';ok.textContent='Please add your name first.';who.focus();}}));
-function openClaim(id){cur=items.find(i=>i.id===id);if(!cur)return;document.getElementById('dt').textContent='Claim #'+cur.id+': '+cur.name;ok.textContent='';build();ov.classList.add('on');who.focus();}
+['sm','em'].forEach(k=>document.getElementById(k).addEventListener('click',e=>{if(!who.value.trim()){e.preventDefault();say('Please add your name first.',1);who.focus();}}));
+function openClaim(id){cur=items.find(i=>i.id===id);if(!cur)return;document.getElementById('dt').textContent='Claim #'+cur.id+': '+cur.name;say('');form.style.display='';go.style.display='';go.disabled=false;go.textContent='Claim it';alt.open=!live;build();ov.classList.add('on');who.focus();}
 function closeClaim(){ov.classList.remove('on');cur=null;}
 grid.addEventListener('click',e=>{const b=e.target.closest('.claim');if(b)openClaim(+b.dataset.id);});
-who.addEventListener('input',()=>{build();try{localStorage.setItem('claimName',who.value.trim())}catch(e){}});
+const remember=()=>{try{localStorage.setItem('claimName',who.value.trim());localStorage.setItem('claimContact',con.value.trim())}catch(e){}};
+who.addEventListener('input',()=>{build();remember();});
+con.addEventListener('input',remember);
+go.addEventListener('click',async()=>{
+  if(!cur)return;
+  const name=who.value.trim(),contact=con.value.trim();
+  if(!name){say('Please add your name.',1);who.focus();return;}
+  if(!contact){say('Please add a phone number or email so we can arrange pickup.',1);con.focus();return;}
+  if(!live){say('Online claiming isn\'t available — please text or email below.',1);alt.open=true;return;}
+  go.disabled=true;go.textContent='Claiming…';say('');
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:cur.id,item:cur.name,name,contact})});
+    const d=await r.json();
+    if(d&&d.claims&&typeof d.claims==='object')remote=d.claims;
+    render();
+    if(d&&d.ok){form.style.display='none';go.style.display='none';say(`It's yours, ${name}! Long or Fangyu will contact you about pickup.`);}
+    else if(d&&d.error==='taken'){form.style.display='none';go.style.display='none';say('Sorry — someone just claimed this one.',1);}
+    else throw new Error('bad');
+  }catch(e){go.disabled=false;go.textContent='Try again';say('Couldn\'t claim online right now. Please text or email instead:',1);alt.open=true;}
+});
 document.getElementById('cx').addEventListener('click',closeClaim);
 ov.addEventListener('click',e=>{if(e.target===ov)closeClaim();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))closeClaim();});
 document.getElementById('cp').addEventListener('click',async()=>{
-  if(!who.value.trim()){ok.style.color='var(--red)';ok.textContent='Please add your name first.';who.focus();return;}
-  ok.style.color='';
-  try{await navigator.clipboard.writeText(msg.value);ok.textContent='Copied! Text it to 412-932-4506 or email trustlong@gmail.com.';}
-  catch(e){msg.focus();msg.select();ok.textContent='Press and hold the message above to copy it.';}
+  if(!who.value.trim()){say('Please add your name first.',1);who.focus();return;}
+  try{await navigator.clipboard.writeText(msg.value);say('Copied! Text it to 412-932-4506 or email trustlong@gmail.com.');}
+  catch(e){msg.focus();msg.select();say('Press and hold the message above to copy it.');}
 });
 render();
+loadClaims();
+setInterval(loadClaims,60000);
 }
 </script>
 </body>
