@@ -1,0 +1,128 @@
+[
+ {
+  "id": 1,
+  "cat": "kids",
+  "img": "img/01.jpg",
+  "name": "Melissa & Doug shapes peg puzzle",
+  "desc": "Wooden chunky puzzle with 8 shapes (circle, oval, square, rectangle, triangle, diamond, pentagon, octagon) and big knobs for little hands. Some wear on the pentagon.",
+  "claimed": true,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 2,
+  "cat": "kids",
+  "img": "img/02.jpg",
+  "name": "Sesame Street number blocks 1–10",
+  "desc": "Ten chunky plastic numbers with the word spelled out and a character on each. Great for counting. The 6 sticker is worn.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 3,
+  "cat": "kids",
+  "img": "img/03.jpg",
+  "name": "Wooden lacing beads",
+  "desc": "About 30 large wooden beads — cubes, cylinders, rounds — in six colours. Good for colour sorting and threading.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 4,
+  "cat": "kids",
+  "img": "img/04.jpg",
+  "name": "CoComelon sing-along boombox",
+  "desc": "Toddler music player with corded microphone, song buttons, and carry handle.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 5,
+  "cat": "kids",
+  "img": "img/05.jpg",
+  "name": "Wooden log cabin building set",
+  "desc": "Notched wooden logs with green roof slats and red gable pieces, in a storage bin. Classic log-building fun.",
+  "claimed": true,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 6,
+  "cat": "kids",
+  "img": "img/06.jpg",
+  "name": "Pop beads jewelry kit",
+  "desc": "Big box of snap-together beads plus bracelet bands and rings. No string needed. In a lidded bin.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 7,
+  "cat": "kids",
+  "img": "img/07.jpg",
+  "name": "Play-Doh tools & molds",
+  "desc": "Bag of Play-Doh accessories: letter stampers, cutters, molds, extruder, and knife. Dough not included.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 8,
+  "cat": "kids",
+  "img": "img/08.jpg",
+  "name": "Wooden train town accessories",
+  "desc": "Fire station, police station, road signs, traffic lights, trees, people, and bridge supports. Works with wooden train tracks.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 9,
+  "cat": "kids",
+  "img": "img/09.jpg",
+  "name": "Moana doll, Maui & canoe",
+  "desc": "Moana doll, Maui figure with hook, and sailing canoe with sail.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 10,
+  "cat": "wear",
+  "img": "img/10.jpg",
+  "name": "Checkered belt bag — new with tags",
+  "desc": "Red, blue, and cream checkered canvas fanny pack with zip pockets and adjustable strap. Never used.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 11,
+  "cat": "home",
+  "img": "img/11.jpg",
+  "name": "Hand-painted nativity, 13 pieces",
+  "desc": "Large hand-painted nativity scene with stable, Holy Family, wise men, angel, shepherd, and animals. In original box. Note: some pieces are cracked or broken — could be glued or used for parts.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 12,
+  "cat": "wear",
+  "img": "img/12.jpg",
+  "name": "Coach signature shoulder bag",
+  "desc": "Khaki signature-pattern hobo bag with metallic gold and silver leather stripes and a zip top.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 13,
+  "cat": "wear",
+  "img": "img/13.jpg",
+  "name": "Outdoor shoes — size 6",
+  "desc": "Outdoor shoes with quick-lace system, taupe and grey. Size 6. Only worn twice — like new.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ },
+ {
+  "id": 14,
+  "cat": "home",
+  "img": "img/14.jpg",
+  "name": "Ironing board",
+  "desc": "Full-size folding ironing board with light blue cover.",
+  "claimed": false,
+  "posted": "2026-11-28"
+ }
+]
