@@ -430,5 +430,23 @@
   "desc": "Kids' basketball hoop with green backboard, blue rim and net, and a weighted base. Note: the height can't be adjusted because the height-adjust click is broken.",
   "claimed": false,
   "posted": "2026-11-30"
+ },
+ {
+  "id": 50,
+  "cat": "kids",
+  "img": "img/50.jpg",
+  "name": "Step2 lemonade stand with umbrella",
+  "desc": "Kids' play stand with umbrella, chalkboard front, cup holders and shelves. Some scratches on the umbrella, but it still works fine.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 51,
+  "cat": "kids",
+  "img": "img/51.jpg",
+  "name": "Kids' bike, 16-inch wheels",
+  "desc": "Purple and silver NEXT bike with 16-inch wheels, hand brakes and kickstand.",
+  "claimed": false,
+  "posted": "2026-11-30"
  }
 ]
