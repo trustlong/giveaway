@@ -331,5 +331,104 @@
   "desc": "Stainless steel whisk, about 10 inches, with hanging loop.",
   "claimed": false,
   "posted": "2026-11-28"
+ },
+ {
+  "id": 39,
+  "cat": "kitchen",
+  "img": "img/39.jpg",
+  "name": "Electric takoyaki & griddle set",
+  "desc": "Tabletop electric grill with three plates: 24-hole takoyaki plate, 6-round pancake plate and a flat griddle. Comes with 2 wooden spatulas and 2 turning picks.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 40,
+  "cat": "kitchen",
+  "img": "img/40.jpg",
+  "name": "Ceramic soup pot with lid",
+  "desc": "Cream clay pot with hand-painted vegetables and two side handles. Good for soups and slow stews.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 41,
+  "cat": "kitchen",
+  "img": "img/41.jpg",
+  "name": "Luminarc glass pitchers (2)",
+  "desc": "Two ribbed glass fridge jugs with white lids, 1.7 L each. Great for water, tea or juice.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 42,
+  "cat": "kitchen",
+  "img": "img/42.jpg",
+  "name": "Cast iron skillet, red handle",
+  "desc": "Heavy cast iron frying pan with red enamel handle, helper handle and two pour spouts.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 43,
+  "cat": "kids",
+  "img": "img/43.jpg",
+  "name": "Retractable baby gate",
+  "desc": "White retractable safety gate, in its packaging with instructions.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 44,
+  "cat": "home",
+  "img": "img/44.jpg",
+  "name": "Landscape staples, 120 pcs",
+  "desc": "Box of 6 × 1 inch galvanized steel garden staples (11 gauge) for landscape fabric, netting or edging.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 45,
+  "cat": "kids",
+  "img": "img/45.jpg",
+  "name": "Graco car seat",
+  "desc": "Graco convertible car seat with 10-position harness and headrest, two cup holders, grey and black.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 46,
+  "cat": "kitchen",
+  "img": "img/46.jpg",
+  "name": "Lazy Susan turntable (A)",
+  "desc": "Round turntable with a white rim and grippy grey top. Great for spices, sauces or the dinner table. One of two — each can be claimed separately.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 47,
+  "cat": "kitchen",
+  "img": "img/47.jpg",
+  "name": "Lazy Susan turntable (B)",
+  "desc": "Round turntable with a white rim and grippy grey top. Great for spices, sauces or the dinner table. One of two — each can be claimed separately.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 48,
+  "cat": "kids",
+  "img": "img/48.jpg",
+  "name": "Baby high chair",
+  "desc": "Brown high chair with white removable tray. Some crayon marks on the tray.",
+  "claimed": false,
+  "posted": "2026-11-30"
+ },
+ {
+  "id": 49,
+  "cat": "kids",
+  "img": "img/49.jpg",
+  "name": "Little Tikes toddler basketball hoop",
+  "desc": "Kids' basketball hoop with green backboard, blue rim and net, and a weighted base.",
+  "claimed": false,
+  "posted": "2026-11-30"
  }
 ]
