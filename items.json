@@ -548,12 +548,13 @@
   "id": 61,
   "cat": "home",
   "img": "img/61.jpg",
-  "name": "Drive folding commode",
-  "desc": "Folding bedside commode with padded armrests, adjustable-height legs, a seat with lid and a removable bucket with cover. Folds flat, so it's also good for camping. Clean and in good shape.",
+  "name": "Portable potty for camping",
+  "desc": "Folding portable potty, good for camping. Has padded armrests, adjustable-height legs, a seat with lid and a removable bucket with cover. Folds flat into its original box for easy packing. Clean and in good shape.",
   "claimed": false,
   "posted": "2026-12-01",
   "imgs": [
-   "img/61b.jpg"
+   "img/61b.jpg",
+   "img/61c.jpg"
   ]
  }
 ]
