@@ -466,5 +466,81 @@
   "desc": "Blue toddler slide with green handles and a wavy chute. Works indoors or out. Clear tape covers the seams along the sides so little fingers don't get pinched.",
   "claimed": false,
   "posted": "2026-11-30"
+ },
+ {
+  "id": 54,
+  "cat": "home",
+  "img": "img/54.jpg",
+  "imgs": [
+   "img/54b.jpg"
+  ],
+  "name": "Swivel Straight Christmas tree stand",
+  "desc": "Green one-piece tree stand for real trees, with a water bowl and grips that hold the trunk. Fits under the tree skirt. Some dust and scuffs.",
+  "claimed": false,
+  "posted": "2026-12-01"
+ },
+ {
+  "id": 55,
+  "cat": "home",
+  "img": "img/55.jpg",
+  "name": "Seed starting tray, 16 cells",
+  "desc": "Clear tray with 16 green square cells that have drainage holes, on a dark base tray. Good for starting vegetables or flowers indoors. Needs a rinse.",
+  "claimed": false,
+  "posted": "2026-12-01"
+ },
+ {
+  "id": 56,
+  "cat": "home",
+  "img": "img/56.jpg",
+  "imgs": [
+   "img/56b.jpg",
+   "img/56c.jpg"
+  ],
+  "name": "Weed control fabric — new roll + partial roll",
+  "desc": "A new, sealed Vigoro Natural Weed Control Fabric roll (40 in × 36 ft), plus a partly used roll of black weed barrier fabric. For garden beds under soil or mulch.",
+  "claimed": false,
+  "posted": "2026-12-01"
+ },
+ {
+  "id": 57,
+  "cat": "kids",
+  "img": "img/57.jpg",
+  "name": "Kids' sleeping bags (2)",
+  "desc": "Two kids' sleeping bags, one red and one yellow, each in a stuff sack with a mesh pocket and carry handle. The prints on the sacks are faded.",
+  "claimed": false,
+  "posted": "2026-12-01"
+ },
+ {
+  "id": 58,
+  "cat": "home",
+  "img": "img/58.jpg",
+  "name": "Wooden steps with handrail",
+  "desc": "Freestanding three-step wooden stairs with a handrail on one side. Handy for a deck, porch or hot tub. Weathered but sturdy.",
+  "claimed": false,
+  "posted": "2026-12-01"
+ },
+ {
+  "id": 59,
+  "cat": "kids",
+  "img": "img/59.jpg",
+  "imgs": [
+   "img/59b.jpg"
+  ],
+  "name": "Kids' folding camp chair — unicorn",
+  "desc": "Child-size folding chair with a unicorn face, armrests and a cup holder. Some dirt marks on the fabric — could use a wash. The shark chair (#60) can be claimed separately.",
+  "claimed": false,
+  "posted": "2026-12-01"
+ },
+ {
+  "id": 60,
+  "cat": "kids",
+  "img": "img/60.jpg",
+  "imgs": [
+   "img/59b.jpg"
+  ],
+  "name": "Kids' folding camp chair — shark",
+  "desc": "Child-size folding chair with a shark face and tail, armrests and a cup holder. Some wear on the fabric. The unicorn chair (#59) can be claimed separately.",
+  "claimed": false,
+  "posted": "2026-12-01"
  }
 ]
