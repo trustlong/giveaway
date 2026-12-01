@@ -556,5 +556,14 @@
    "img/61b.jpg",
    "img/61c.jpg"
   ]
+ },
+ {
+  "id": 62,
+  "cat": "home",
+  "img": "img/62.jpg",
+  "name": "Folding campfire grill grate",
+  "desc": "Heavy-duty steel mesh grate with fold-out legs that stands over a campfire, for a pot, skillet or grilling. Legs fold flat for packing. Some surface rust on the mesh, normal for fire use.",
+  "claimed": false,
+  "posted": "2026-12-01"
  }
 ]
