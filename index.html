@@ -182,7 +182,7 @@ function render(){
   const t=q.value.trim().toLowerCase();
   const all=shown();
   const list=all.filter(i=>(f==="all"||(f==="avail"?!isC(i):f==="wait"?isC(i)&&!isP(i):f==="picked"?isP(i):i.cat===f))&&(!t||(i.name+" "+i.desc+" "+catName[i.cat]).toLowerCase().includes(t)))
-    .sort((a,b)=>rk(a)-rk(b)||b.posted.localeCompare(a.posted)||b.id-a.id);
+    .sort((a,b)=>(f==="wait"?String(remote[a.id]||'\uffff').localeCompare(String(remote[b.id]||'\uffff'))||a.id-b.id:0)||rk(a)-rk(b)||b.posted.localeCompare(a.posted)||b.id-a.id);
   grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=remote[i.id];return `<article class="card${c?' claimed':''}">
     <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span><span class="stamp">CLAIMED${i.picked?'<small>&amp; PICKED UP</small>':''}</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
     <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(i.picked?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
