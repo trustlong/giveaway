@@ -74,6 +74,7 @@ h2{font:700 19px/1.25 Archivo,sans-serif;margin:0}
 .card.claimed .tagl{display:none}
 .stamp{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-12deg);border:4px solid var(--red);color:var(--red);font:28px "Archivo Black",sans-serif;padding:4px 16px;border-radius:8px;background:light-dark(#ffffffcc,#14161bcc);letter-spacing:.02em;white-space:nowrap}
 .card.claimed .stamp{display:block}
+.stamp small{display:block;font-size:13px;text-align:center;letter-spacing:.04em;margin-top:-2px}
 .card.claimed h2{text-decoration:line-through;text-decoration-thickness:2px}
 .empty{padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}
 .claim{margin-top:10px;font:700 16px Archivo,sans-serif;min-height:44px;border-radius:10px;border:0;background:var(--tag);color:var(--tagink);cursor:pointer}
@@ -169,7 +170,7 @@ let f="all";
 const API="https://script.google.com/macros/s/AKfycbx_IlhG4lcHvT9-RO86bh13GAqIMgGDhf8mkzEYVC0aPVL7uO26v4DrsAARflLBMZKM/exec";
 let remote={};
 const pics=i=>[i.img,...(Array.isArray(i.imgs)?i.imgs:[])];
-const isC=i=>i.claimed||!!remote[i.id];
+const isC=i=>i.claimed||i.picked||!!remote[i.id];
 const today=(()=>{const d=new Date();d.setHours(12,0,0,0);return d})();
 const left=i=>{const x=new Date(i.posted+"T12:00:00");x.setDate(x.getDate()+2);return Math.round((x-today)/864e5)};
 const shown=()=>items.filter(i=>isC(i)||left(i)>=0);
@@ -179,12 +180,13 @@ function render(){
   const list=all.filter(i=>(f==="all"||(f==="avail"?!isC(i):i.cat===f))&&(!t||(i.name+" "+i.desc+" "+catName[i.cat]).toLowerCase().includes(t)))
     .sort((a,b)=>isC(a)-isC(b)||b.posted.localeCompare(a.posted)||b.id-a.id);
   grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=remote[i.id];return `<article class="card${c?' claimed':''}">
-    <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span><span class="stamp">CLAIMED</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
-    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(by?' · Claimed by '+esc(by):''):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
+    <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span><span class="stamp">CLAIMED${i.picked?'<small>&amp; PICKED UP</small>':''}</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
+    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(i.picked?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
   </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
   const n=all.filter(isC).length;
   document.getElementById('nAvail').textContent=(all.length-n)+" available";
-  document.getElementById('nClaimed').textContent=n+" claimed";
+  const np=all.filter(i=>i.picked).length;
+  document.getElementById('nClaimed').textContent=n+" claimed"+(np?" · "+np+" picked up":"");
   document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?all.length:k==='avail'?all.length-n:all.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail';});
 }
 const live=API.startsWith('https://');
