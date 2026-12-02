@@ -115,6 +115,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
   <div class="bar" role="toolbar" aria-label="Filter items">
     <button data-f="all" aria-pressed="true">All</button>
     <button data-f="avail" aria-pressed="false">Available</button>
+    <button data-f="claimed" aria-pressed="false">Claimed</button>
     <button data-f="kitchen" aria-pressed="false">Kitchen</button>
     <button data-f="kids" aria-pressed="false">Kids' toys</button>
     <button data-f="home" aria-pressed="false">Home &amp; holiday</button>
@@ -178,7 +179,7 @@ const shown=()=>items.filter(i=>isC(i)||left(i)>=0);
 function render(){
   const t=q.value.trim().toLowerCase();
   const all=shown();
-  const list=all.filter(i=>(f==="all"||(f==="avail"?!isC(i):i.cat===f))&&(!t||(i.name+" "+i.desc+" "+catName[i.cat]).toLowerCase().includes(t)))
+  const list=all.filter(i=>(f==="all"||(f==="avail"?!isC(i):f==="claimed"?isC(i):i.cat===f))&&(!t||(i.name+" "+i.desc+" "+catName[i.cat]).toLowerCase().includes(t)))
     .sort((a,b)=>rk(a)-rk(b)||b.posted.localeCompare(a.posted)||b.id-a.id);
   grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=remote[i.id];return `<article class="card${c?' claimed':''}">
     <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span><span class="stamp">CLAIMED${i.picked?'<small>&amp; PICKED UP</small>':''}</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
@@ -188,7 +189,7 @@ function render(){
   document.getElementById('nAvail').textContent=(all.length-n)+" available";
   const np=all.filter(i=>i.picked).length;
   document.getElementById('nClaimed').textContent=n+" claimed"+(np?" · "+np+" picked up":"");
-  document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?all.length:k==='avail'?all.length-n:all.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail';});
+  document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?all.length:k==='avail'?all.length-n:k==='claimed'?n:all.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail'&&k!=='claimed';});
 }
 const live=API.startsWith('https://');
 async function loadClaims(){
