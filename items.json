@@ -705,5 +705,17 @@
   "desc": "Two bamboo yard torches, about 57 inches tall, each with a wick and snuffer cap. One is still new in its wrap. Comes with a 50 oz bottle of citronella-scented torch fuel. For outdoor use only.",
   "claimed": false,
   "posted": "2026-12-02"
+ },
+ {
+  "id": 74,
+  "cat": "home",
+  "img": "img/74.jpg",
+  "imgs": [
+   "img/74b.jpg"
+  ],
+  "name": "Black & Decker corded drill/driver",
+  "desc": "Black & Decker 5.2 amp corded electric drill and driver with a keyless chuck. Works with any standard outlet. Accessories not included.",
+  "claimed": false,
+  "posted": "2026-12-02"
  }
 ]
