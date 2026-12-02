@@ -610,5 +610,14 @@
   "desc": "Insulated lunch jar that keeps food warm; the insulation is very good. Comes with plastic stacking inner containers and lids and a black carry bag. It was used very often but hasn't been used for years.",
   "claimed": false,
   "posted": "2026-12-01"
+ },
+ {
+  "id": 68,
+  "cat": "home",
+  "img": "img/68.jpg",
+  "name": "Battery LED lantern",
+  "desc": "Bronze-finish LED camping lantern with a hanging ring, good for power outages or camping. Needs lots of large size batteries (not included).",
+  "claimed": false,
+  "posted": "2026-12-01"
  }
 ]
