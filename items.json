@@ -723,5 +723,41 @@
   "desc": "Black & Decker 5.2 amp corded electric drill and driver with a keyless chuck. Works with any standard outlet. Accessories not included.",
   "claimed": false,
   "posted": "2026-12-02"
+ },
+ {
+  "id": 76,
+  "cat": "wear",
+  "img": "img/76.jpg",
+  "name": "Men's roller skates, size 9",
+  "desc": "Black lace-up quad roller skates with blue toe stops. Men's size 9.",
+  "claimed": false,
+  "posted": "2026-12-02"
+ },
+ {
+  "id": 77,
+  "cat": "wear",
+  "img": "img/77.jpg",
+  "name": "Women's roller skates, size 6",
+  "desc": "White lace-up quad roller skates with pink wheels. Women's size 6.",
+  "claimed": false,
+  "posted": "2026-12-02"
+ },
+ {
+  "id": 78,
+  "cat": "wear",
+  "img": "img/78.jpg",
+  "name": "Plush dinosaur hoods (4)",
+  "desc": "Four soft plush dinosaur hoods with big eyes and green spikes, two cream and two brown, with drawstrings. Two adult size and two kids size.",
+  "claimed": false,
+  "posted": "2026-12-02"
+ },
+ {
+  "id": 79,
+  "cat": "wear",
+  "img": "img/79.jpg",
+  "name": "Girls' winter gloves, ages 5-8",
+  "desc": "Pink and purple insulated winter gloves with reflective trim and elastic cuffs. For girls 5-8 yrs old.",
+  "claimed": false,
+  "posted": "2026-12-02"
  }
 ]
