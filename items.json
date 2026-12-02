@@ -312,6 +312,7 @@
   "name": "Potato masher",
   "desc": "Stainless wire potato masher with black grip handle.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
