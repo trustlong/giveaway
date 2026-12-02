@@ -362,7 +362,8 @@
   "name": "Electric takoyaki & griddle set",
   "desc": "Tabletop electric grill with three plates: 24-hole takoyaki plate, 6-round pancake plate and a flat griddle. Comes with 2 wooden spatulas and 2 turning picks.",
   "claimed": false,
-  "posted": "2026-11-30"
+  "posted": "2026-11-30",
+  "picked": true
  },
  {
   "id": 40,
@@ -381,7 +382,8 @@
   "name": "Luminarc glass pitchers (2)",
   "desc": "Two ribbed glass fridge jugs with white lids, 1.7 L each. Great for water, tea or juice.",
   "claimed": false,
-  "posted": "2026-11-30"
+  "posted": "2026-11-30",
+  "picked": true
  },
  {
   "id": 42,
