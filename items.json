@@ -184,6 +184,7 @@
   "name": "Wooden pastry mold",
   "desc": "Hand-carved wooden mold with three floral cavities for mooncakes, cookies or rice cakes. Vintage, shows use.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
@@ -193,6 +194,7 @@
   "name": "Wire tongs with wood grips",
   "desc": "Long stainless wire tongs with wooden handles, handy for frying, grilling or serving.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
@@ -261,6 +263,7 @@
   "name": "Calphalon loaf pan, 10\"",
   "desc": "Calphalon 10-inch nonstick loaf pan for bread and pound cake.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
@@ -270,6 +273,7 @@
   "name": "Small loaf pan",
   "desc": "Small nonstick loaf pan, good for mini breads or meatloaf.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
@@ -366,6 +370,7 @@
   "name": "Ceramic soup pot with lid",
   "desc": "Cream clay pot with hand-painted vegetables and two side handles. Good for soups and slow stews.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-30"
  },
  {
@@ -594,6 +599,7 @@
   "name": "Folding campfire grill grate",
   "desc": "Heavy-duty steel mesh grate with fold-out legs that stands over a campfire, for a pot, skillet or grilling. Legs fold flat for packing. Some surface rust on the mesh, normal for fire use.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-12-01"
  },
  {
