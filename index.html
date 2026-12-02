@@ -78,10 +78,7 @@ h2{font:700 19px/1.25 Archivo,sans-serif;margin:0}
 .card.claimed h2{text-decoration:line-through;text-decoration-thickness:2px}
 .empty{padding:40px;text-align:center;color:var(--muted);grid-column:1/-1}
 .claim{margin-top:10px;font:700 16px Archivo,sans-serif;min-height:44px;border-radius:10px;border:0;background:var(--tag);color:var(--tagink);cursor:pointer}
-.pick{margin-top:10px;font:700 15px Archivo,sans-serif;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
-.pick.done{border-color:var(--line);color:var(--muted)}
-.pick:disabled{opacity:.6;cursor:wait}
-.pick:focus-visible,.claim:focus-visible,.dlg button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.claim:focus-visible,.dlg button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .ov{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
 .ov.on{display:flex}
 .dlg{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;width:min(100%,440px);display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px #0006}
@@ -171,12 +168,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const grid=document.getElementById('grid'),q=document.getElementById('q');
 let f="all";
 const API="https://script.google.com/macros/s/AKfycbx_IlhG4lcHvT9-RO86bh13GAqIMgGDhf8mkzEYVC0aPVL7uO26v4DrsAARflLBMZKM/exec";
-let remote={},picked={},pickOK=false;
-/* Pickup mode: Long opens the page with ?key=... ; buttons only appear once the script answers the picked list. */
-const KEY=(()=>{let k=new URLSearchParams(location.search).get('key');try{if(k)localStorage.setItem('pickKey',k);else k=localStorage.getItem('pickKey')}catch(e){}return k||''})();
+let remote={};
 const pics=i=>[i.img,...(Array.isArray(i.imgs)?i.imgs:[])];
-const isP=i=>!!(i.picked||picked[i.id]);
-const isC=i=>i.claimed||isP(i)||!!remote[i.id];
+const isC=i=>i.claimed||i.picked||!!remote[i.id];
 const today=(()=>{const d=new Date();d.setHours(12,0,0,0);return d})();
 const left=i=>{const x=new Date(i.posted+"T12:00:00");x.setDate(x.getDate()+2);return Math.round((x-today)/864e5)};
 const shown=()=>items.filter(i=>isC(i)||left(i)>=0);
@@ -186,32 +180,19 @@ function render(){
   const list=all.filter(i=>(f==="all"||(f==="avail"?!isC(i):i.cat===f))&&(!t||(i.name+" "+i.desc+" "+catName[i.cat]).toLowerCase().includes(t)))
     .sort((a,b)=>isC(a)-isC(b)||b.posted.localeCompare(a.posted)||b.id-a.id);
   grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=remote[i.id];return `<article class="card${c?' claimed':''}">
-    <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span><span class="stamp">CLAIMED${isP(i)?'<small>&amp; PICKED UP</small>':''}</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
-    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(isP(i)?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}${c&&KEY&&pickOK&&!i.picked?`<button class="pick${isP(i)?' done':''}" data-id="${i.id}">${isP(i)?'Picked up ✓ (tap to undo)':'Mark picked up'}</button>`:''}</div>
+    <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span><span class="stamp">CLAIMED${i.picked?'<small>&amp; PICKED UP</small>':''}</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
+    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(i.picked?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
   </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
   const n=all.filter(isC).length;
   document.getElementById('nAvail').textContent=(all.length-n)+" available";
-  const np=all.filter(isP).length;
-  document.getElementById('nClaimed').textContent=n+" claimed"+(np?" · "+np+" picked up":"")+(KEY&&pickOK?" · pickup mode":"");
+  const np=all.filter(i=>i.picked).length;
+  document.getElementById('nClaimed').textContent=n+" claimed"+(np?" · "+np+" picked up":"");
   document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?all.length:k==='avail'?all.length-n:all.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail';});
 }
 const live=API.startsWith('https://');
 async function loadClaims(){
   if(!live)return;
   try{const r=await fetch(API);const d=await r.json();if(d&&d.claims&&typeof d.claims==='object'){remote=d.claims;render();}}catch(e){}
-  try{const r=await fetch(API+'?picked=1');const d=await r.json();if(d&&d.picked&&typeof d.picked==='object'){picked=d.picked;pickOK=true;render();}}catch(e){}
-}
-async function togglePick(b){
-  const id=+b.dataset.id,on=!picked[id];
-  if(!on&&!confirm('Undo "picked up" for item #'+id+'?'))return;
-  b.disabled=true;b.textContent='Saving…';
-  try{
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'pick',id,picked:on,key:KEY})});
-    const d=await r.json();
-    if(d&&d.picked&&typeof d.picked==='object'){picked=d.picked;render();return;}
-    alert(d&&d.error==='key'?'That pickup link\'s key doesn\'t match the script. Check the link.':'Couldn\'t save. Please try again.');
-  }catch(e){alert('Couldn\'t save. Please try again.');}
-  render();
 }
 document.querySelectorAll('.bar button').forEach(b=>b.addEventListener('click',()=>{
   f=b.dataset.f;document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
@@ -225,7 +206,7 @@ const build=()=>{if(!cur)return;const n=who.value.trim();msg.value=`Hi! I'd like
 ['sm','em'].forEach(k=>document.getElementById(k).addEventListener('click',e=>{if(!who.value.trim()){e.preventDefault();say('Please add your name first.',1);who.focus();}}));
 function openClaim(id){cur=items.find(i=>i.id===id);if(!cur)return;document.getElementById('dt').textContent='Claim #'+cur.id+': '+cur.name;say('');form.style.display='';go.style.display='';go.disabled=false;go.textContent='Claim it';alt.open=!live;build();ov.classList.add('on');who.focus();}
 function closeClaim(){ov.classList.remove('on');cur=null;}
-grid.addEventListener('click',e=>{const pk=e.target.closest('.pick');if(pk)return togglePick(pk);const b=e.target.closest('.claim');if(b)return openClaim(+b.dataset.id);const im=e.target.closest('.ph img');if(im){const id=+im.closest('.card').querySelector('.num').textContent.match(/#(\d+)/)[1];openLb(id);}});
+grid.addEventListener('click',e=>{const b=e.target.closest('.claim');if(b)return openClaim(+b.dataset.id);const im=e.target.closest('.ph img');if(im){const id=+im.closest('.card').querySelector('.num').textContent.match(/#(\d+)/)[1];openLb(id);}});
 const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbclaim=document.getElementById('lbclaim');let lbId=null,lbP=[],lbN=0;
 const lbprev=document.getElementById('lbprev'),lbnext=document.getElementById('lbnext');
 function showPic(n){const i=items.find(x=>x.id===lbId);if(!i)return;lbN=(n+lbP.length)%lbP.length;lbimg.src=lbP[lbN];document.getElementById('lbcap').textContent='#'+i.id+' · '+i.name+(lbP.length>1?' ('+(lbN+1)+' of '+lbP.length+')':'');}
