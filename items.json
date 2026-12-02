@@ -271,6 +271,7 @@
   "name": "Bench scraper",
   "desc": "Stainless dough/bench scraper with ruler edge and measurement chart, rubber grip.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
@@ -469,6 +470,7 @@
   "name": "Little Tikes toddler slide",
   "desc": "Blue toddler slide with green handles and a wavy chute. Works indoors or out. Clear tape covers the seams along the sides so little fingers don't get pinched.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-30"
  },
  {
