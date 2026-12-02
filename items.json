@@ -195,6 +195,7 @@
   "name": "Wok ladle",
   "desc": "Large steel ladle with wooden handle, a classic wok/soup ladle.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
@@ -213,6 +214,7 @@
   "name": "OXO POP containers (2)",
   "desc": "Two airtight push-button storage containers, 0.9 qt and 0.5 qt. Great for snacks, nuts or dry goods.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
@@ -222,6 +224,7 @@
   "name": "Silicone funnels (2)",
   "desc": "Two flexible silicone funnels, one large and one small.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
@@ -231,6 +234,7 @@
   "name": "Silicone basting brushes (2)",
   "desc": "Two heat-safe silicone pastry/basting brushes, orange and yellow.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-11-28"
  },
  {
