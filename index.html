@@ -37,9 +37,8 @@ header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 32p
 h1{font:clamp(34px,6vw,52px)/1.05 "Archivo Black",sans-serif;margin:0;text-wrap:balance}
 header p{margin:8px 0 0;max-width:60ch;font-size:17px}
 header .due{display:inline-block;background:var(--tagink);color:var(--tag);padding:6px 12px;border-radius:8px;font-size:15px;margin-top:12px}
-.counts{display:flex;gap:10px;flex-wrap:wrap}
-.count{background:var(--tagink);color:var(--tag);border-radius:999px;padding:8px 16px;font-weight:700;white-space:nowrap}
-.count.c{background:transparent;color:var(--tagink);border:2px solid var(--tagink)}
+.counts{margin:0;font-size:17px;color:var(--tagink)}
+.counts b{font:inherit;font-weight:800}
 main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 48px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;align-items:center}
 .bar button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
@@ -154,7 +153,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
     <p>New items are added often, so please keep checking back and claiming!</p>
     <p class="due">Each item stays up for <strong>2 days</strong> after it's posted, then goes to the thrift store.</p>
   </div>
-  <div class="counts"><span class="count" id="nAvail"></span><span class="count c" id="nClaimed"></span></div>
+  <p class="counts"><b id="nAvail"></b> <span id="nClaimed"></span></p>
 </div></header>
 
 <main>
@@ -299,9 +298,9 @@ function render(){
   </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
   renderFy();renderOwn();
   const n=all.filter(isC).length;
-  document.getElementById('nAvail').textContent=(all.length-n)+" available";
+  document.getElementById('nAvail').textContent=(all.length-n)+" still available";
   const np=all.filter(i=>i.picked).length;
-  document.getElementById('nClaimed').textContent=n+" claimed"+(np?" · "+np+" picked up":"");
+  document.getElementById('nClaimed').textContent="· "+n+" already claimed";
   document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?all.length:k==='avail'?all.length-n:k==='wait'?all.filter(i=>isC(i)&&!isP(i)).length:k==='picked'?all.filter(isP).length:all.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail';});
 }
 const live=API.startsWith('https://');
