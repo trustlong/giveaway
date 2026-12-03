@@ -45,7 +45,9 @@ main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 48px}
 .bar button{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .bar button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.bar input{font:16px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px;max-width:320px;margin-left:auto}
+.q{display:block;width:100%;max-width:420px;font:16px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin:-12px 0 24px}
+.q:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.bar button{white-space:nowrap;flex:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 1px 0 var(--line)}
 .ph{aspect-ratio:4/3;overflow:hidden;background:var(--line);position:relative}
@@ -141,7 +143,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
 .quiet{position:absolute;top:6px;right:max(5vw,16px);font-size:13px;color:var(--tagink);text-decoration:none;opacity:.45;padding:8px 4px}
 .quiet:hover,.quiet:focus-visible{opacity:1;text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
-@media(max-width:600px){.bar input{max-width:none;margin-left:0}}
+@media(max-width:600px){.bar{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-bottom:4px;scrollbar-width:none}.bar::-webkit-scrollbar{display:none}.bar button{scroll-snap-align:start}.q{max-width:none}}
 </style>
 </head>
 <body>
@@ -173,11 +175,14 @@ footer p{margin:0;color:var(--muted);font-size:15px}
     <button data-f="all" aria-pressed="true">All</button>
     <button data-f="avail" aria-pressed="false">Available</button>
     <button data-f="kitchen" aria-pressed="false">Kitchen</button>
-    <button data-f="kids" aria-pressed="false">Kids' toys</button>
-    <button data-f="home" aria-pressed="false">Home &amp; holiday</button>
-    <button data-f="wear" aria-pressed="false">Bags &amp; shoes</button>
-    <input id="q" type="search" placeholder="Search items" aria-label="Search items">
+    <button data-f="toys" aria-pressed="false">Toys &amp; books</button>
+    <button data-f="baby" aria-pressed="false">Baby gear</button>
+    <button data-f="play" aria-pressed="false">Outdoor play</button>
+    <button data-f="outdoor" aria-pressed="false">Camping &amp; garden</button>
+    <button data-f="home" aria-pressed="false">Home &amp; tools</button>
+    <button data-f="wear" aria-pressed="false">Clothing &amp; bags</button>
   </div>
+  <input id="q" class="q" type="search" placeholder="Search items" aria-label="Search items">
   <div class="grid" id="grid"></div>
 </main>
 
@@ -220,7 +225,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
 let items=[];
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
 const until=d=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+2);return x.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})};
-const catName={kitchen:"Kitchen",kids:"Kids' toys",home:"Home & holiday",wear:"Bags & shoes"};
+const catName={kitchen:"Kitchen",toys:"Toys & books",baby:"Baby gear",play:"Outdoor play",outdoor:"Camping & garden",home:"Home & tools",wear:"Clothing & bags"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('grid'),q=document.getElementById('q');
 let f="all";

@@ -1,7 +1,7 @@
 [
  {
   "id": 1,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/01.jpg",
   "name": "Melissa & Doug shapes peg puzzle",
   "desc": "Wooden chunky puzzle with 8 shapes (circle, oval, square, rectangle, triangle, diamond, pentagon, octagon) and big knobs for little hands. Some wear on the pentagon.",
@@ -15,7 +15,7 @@
  },
  {
   "id": 2,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/02.jpg",
   "name": "Sesame Street number blocks 1–10",
   "desc": "Ten chunky plastic numbers with the word spelled out and a character on each. Great for counting. The 6 sticker is worn.",
@@ -28,7 +28,7 @@
  },
  {
   "id": 3,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/03.jpg",
   "name": "Wooden lacing beads",
   "desc": "About 30 large wooden beads — cubes, cylinders, rounds — in six colors. Good for color sorting and threading.",
@@ -41,7 +41,7 @@
  },
  {
   "id": 4,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/04.jpg",
   "name": "CoComelon sing-along boombox",
   "desc": "Toddler music player with corded microphone, song buttons, and carry handle.",
@@ -54,7 +54,7 @@
  },
  {
   "id": 5,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/05.jpg",
   "name": "Wooden log cabin building set",
   "desc": "Notched wooden logs with green roof slats and red gable pieces, in a storage bin. Classic log-building fun.",
@@ -68,7 +68,7 @@
  },
  {
   "id": 6,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/06.jpg",
   "name": "Pop beads jewelry kit",
   "desc": "Big box of snap-together beads plus bracelet bands and rings. No string needed. In a lidded bin.",
@@ -81,7 +81,7 @@
  },
  {
   "id": 7,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/07.jpg",
   "name": "Play-Doh tools & molds",
   "desc": "Bag of Play-Doh accessories: letter stampers, cutters, molds, extruder, and knife. Dough not included.",
@@ -94,7 +94,7 @@
  },
  {
   "id": 8,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/08.jpg",
   "name": "Wooden train town accessories",
   "desc": "Fire station, police station, road signs, traffic lights, trees, people, and bridge supports. Works with wooden train tracks.",
@@ -107,7 +107,7 @@
  },
  {
   "id": 9,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/09.jpg",
   "name": "Moana doll, Maui & canoe",
   "desc": "Moana doll, Maui figure with hook, and sailing canoe with sail.",
@@ -546,7 +546,7 @@
  },
  {
   "id": 43,
-  "cat": "kids",
+  "cat": "baby",
   "img": "img/43.jpg",
   "name": "Retractable baby gates (set of 2)",
   "desc": "Two white retractable safety gates, given together as a set. In packaging with instructions.",
@@ -560,7 +560,7 @@
  },
  {
   "id": 44,
-  "cat": "home",
+  "cat": "outdoor",
   "img": "img/44.jpg",
   "name": "Landscape staples, 120 pcs",
   "desc": "Box of 6 × 1 inch galvanized steel garden staples (11 gauge) for landscape fabric, netting or edging.",
@@ -573,7 +573,7 @@
  },
  {
   "id": 45,
-  "cat": "kids",
+  "cat": "baby",
   "img": "img/45.jpg",
   "name": "Graco car seat",
   "desc": "Graco convertible car seat with 10-position harness and headrest, two cup holders, grey and black.",
@@ -615,7 +615,7 @@
  },
  {
   "id": 48,
-  "cat": "kids",
+  "cat": "baby",
   "img": "img/48.jpg",
   "name": "Baby high chair",
   "desc": "Brown high chair with white removable tray. Some crayon marks on the tray.",
@@ -628,7 +628,7 @@
  },
  {
   "id": 49,
-  "cat": "kids",
+  "cat": "play",
   "img": "img/49.jpg",
   "name": "Little Tikes toddler basketball hoop",
   "desc": "Kids' basketball hoop with green backboard, blue rim and net, and a weighted base. Note: the height can't be adjusted because the height-adjust click is broken.",
@@ -641,7 +641,7 @@
  },
  {
   "id": 50,
-  "cat": "kids",
+  "cat": "play",
   "img": "img/50.jpg",
   "name": "Step2 lemonade stand with umbrella",
   "desc": "Kids' play stand with umbrella, chalkboard front, cup holders and shelves. Some scratches on the umbrella, but it still works fine.",
@@ -655,7 +655,7 @@
  },
  {
   "id": 51,
-  "cat": "kids",
+  "cat": "play",
   "img": "img/51.jpg",
   "name": "Kids' bike, 16-inch wheels",
   "desc": "Purple and silver NEXT bike with 16-inch wheels, hand brakes and kickstand.",
@@ -683,7 +683,7 @@
  },
  {
   "id": 53,
-  "cat": "kids",
+  "cat": "play",
   "img": "img/53.jpg",
   "name": "Little Tikes toddler slide",
   "desc": "Blue toddler slide with green handles and a wavy chute. Works indoors or out. Clear tape covers the seams along the sides so little fingers don't get pinched.",
@@ -712,7 +712,7 @@
  },
  {
   "id": 55,
-  "cat": "home",
+  "cat": "outdoor",
   "img": "img/55.jpg",
   "name": "Seed starting tray, 16 cells",
   "desc": "Clear tray with 16 green square cells that have drainage holes, on a dark base tray. Good for starting vegetables or flowers indoors. Needs a rinse.",
@@ -724,7 +724,7 @@
  },
  {
   "id": 56,
-  "cat": "home",
+  "cat": "outdoor",
   "img": "img/56.jpg",
   "imgs": [
    "img/56b.jpg",
@@ -742,7 +742,7 @@
  },
  {
   "id": 57,
-  "cat": "kids",
+  "cat": "outdoor",
   "img": "img/57.jpg",
   "name": "Kids' sleeping bags (2)",
   "desc": "Two kids' sleeping bags, one red and one yellow, each in a stuff sack with a mesh pocket and carry handle. The prints on the sacks are faded.",
@@ -755,7 +755,7 @@
  },
  {
   "id": 58,
-  "cat": "home",
+  "cat": "baby",
   "img": "img/58.jpg",
   "name": "Wooden steps with handrail",
   "desc": "Freestanding three-step wooden stairs with a handrail on one side. Handy for a deck, porch or hot tub. Weathered but sturdy.",
@@ -768,7 +768,7 @@
  },
  {
   "id": 59,
-  "cat": "kids",
+  "cat": "outdoor",
   "img": "img/59.jpg",
   "imgs": [
    "img/59b.jpg"
@@ -784,7 +784,7 @@
  },
  {
   "id": 60,
-  "cat": "kids",
+  "cat": "outdoor",
   "img": "img/60.jpg",
   "imgs": [
    "img/59b.jpg"
@@ -801,7 +801,7 @@
  },
  {
   "id": 61,
-  "cat": "home",
+  "cat": "outdoor",
   "img": "img/61.jpg",
   "name": "Portable potty for camping",
   "desc": "Folding portable potty, good for camping. Has padded armrests, adjustable-height legs, a seat with lid and a removable bucket with cover. Folds flat into its original box for easy packing. Clean and in good shape.",
@@ -817,7 +817,7 @@
  },
  {
   "id": 62,
-  "cat": "home",
+  "cat": "outdoor",
   "img": "img/62.jpg",
   "name": "Folding campfire grill grate",
   "desc": "Heavy-duty steel mesh grate with fold-out legs that stands over a campfire, for a pot, skillet or grilling. Legs fold flat for packing. Some surface rust on the mesh, normal for fire use.",
@@ -831,7 +831,7 @@
  },
  {
   "id": 63,
-  "cat": "home",
+  "cat": "outdoor",
   "img": "img/63.jpg",
   "name": "Portable pump shower for camping",
   "desc": "Drop the pump into a bucket of water and shower anywhere: handheld shower head, long hose, pump with filter cover, plus a mounting clip and hook. Good for camping, rinsing kids, pets or gear.",
@@ -843,7 +843,7 @@
  },
  {
   "id": 64,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/64.jpg",
   "name": "Toy travel mug with songs",
   "desc": "Fisher-Price camo toy travel mug with ABC and 123 buttons that play songs and phrases. For about 6 months to 3 years.",
@@ -856,7 +856,7 @@
  },
  {
   "id": 65,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/65.jpg",
   "name": "Puppy learning backpack toy",
   "desc": "Fisher-Price Smart Stages puppy backpack with pop-up peg buttons, shape buttons, alphabet and songs; the 1-2-3 switch grows with your child (about 6 months to 3 years). Some paint worn off the shape buttons.",
@@ -869,7 +869,7 @@
  },
  {
   "id": 66,
-  "cat": "kids",
+  "cat": "toys",
   "img": "img/66.jpg",
   "name": "Priddy Books board book box set (7 books)",
   "desc": "Seven sturdy board books in a slipcase: First Book of Colors, First 100 Words, First 100 Numbers, Numbers Colors Shapes, First 100 Animals, First Farm Words and First 100 Trucks. For about 0–3 years. Some wear on the spines.",
@@ -896,7 +896,7 @@
  },
  {
   "id": 68,
-  "cat": "home",
+  "cat": "outdoor",
   "img": "img/68.jpg",
   "name": "Battery LED lantern",
   "desc": "Bronze-finish LED camping lantern with a hanging ring, good for power outages or camping. Needs lots of large-size batteries (not included).",
@@ -909,7 +909,7 @@
  },
  {
   "id": 69,
-  "cat": "kids",
+  "cat": "baby",
   "img": "img/69.jpg",
   "name": "Huggs hip seat baby carrier",
   "desc": "Grey baby carrier with a built-in hip seat, padded shoulder straps, waist belt, sleep hood and zip storage pocket. Can be used with or without the hip seat. A small mark on the front pocket.",
@@ -948,7 +948,7 @@
  },
  {
   "id": 72,
-  "cat": "kids",
+  "cat": "play",
   "img": "img/72.jpg",
   "name": "Little Tikes toddler trampoline",
   "desc": "Small indoor/outdoor trampoline with a padded blue cover and a foam-wrapped handlebar to hold while bouncing. A little stain and some marker on the cover.",
@@ -961,7 +961,7 @@
  },
  {
   "id": 73,
-  "cat": "home",
+  "cat": "outdoor",
   "img": "img/73.jpg",
   "imgs": [
    "img/73b.jpg",
@@ -1002,7 +1002,7 @@
  },
  {
   "id": 76,
-  "cat": "wear",
+  "cat": "play",
   "img": "img/76.jpg",
   "name": "Men's roller skates, size 9",
   "desc": "Black lace-up quad roller skates with blue toe stops. Men's size 9. Only used once or twice.",
@@ -1015,7 +1015,7 @@
  },
  {
   "id": 77,
-  "cat": "wear",
+  "cat": "play",
   "img": "img/77.jpg",
   "name": "Women's roller skates, size 6",
   "desc": "White lace-up quad roller skates with pink wheels. Women's size 6. Only used once or twice.",
@@ -1054,7 +1054,7 @@
  },
  {
   "id": 80,
-  "cat": "kids",
+  "cat": "play",
   "img": "img/80.jpg",
   "name": "Kids' ski training set: harness + 2 Edgie Wedgies",
   "desc": "Gear for teaching little kids to ski: a pink ski harness with a lift handle, gray leash straps, and a mesh carry bag. Also comes with two Edgie Wedgie ski tip connectors, one still new in its package.",
