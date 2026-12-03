@@ -142,7 +142,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
 .quiet{position:absolute;top:6px;right:max(5vw,16px);font-size:13px;color:var(--tagink);text-decoration:none;opacity:.45;padding:8px 4px}
 .quiet:hover,.quiet:focus-visible{opacity:1;text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
-@media(max-width:600px){.bar{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-bottom:4px;scrollbar-width:none}.bar::-webkit-scrollbar{display:none}.bar button{scroll-snap-align:start}.q{max-width:none}}
+@media(max-width:600px){.bar{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;gap:8px;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-bottom:4px;scrollbar-width:none}.bar::-webkit-scrollbar{display:none}.bar button{padding:0 14px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -181,7 +181,6 @@ footer p{margin:0;color:var(--muted);font-size:15px}
     <button data-f="home" aria-pressed="false">Home &amp; tools</button>
     <button data-f="wear" aria-pressed="false">Clothing &amp; bags</button>
   </div>
-  <input id="q" class="q" type="search" placeholder="Search items" aria-label="Search items">
   <div class="grid" id="grid"></div>
 </main>
 
@@ -288,7 +287,7 @@ function renderFy(){
   note.hidden=!nn;note.textContent=nn?nn+' new item'+(nn>1?'s':'')+' since your last visit':'';
 }
 function render(){
-  const t=q.value.trim().toLowerCase();
+  const t=q?q.value.trim().toLowerCase():'';
   const all=shown();
   const list=all.filter(i=>(f==="all"||(f==="avail"?!isC(i):f==="wait"?isC(i)&&!isP(i):f==="picked"?isP(i):i.cat===f))&&(!t||(i.name+" "+i.desc+" "+catName[i.cat]).toLowerCase().includes(t)))
     .sort((a,b)=>(f==="wait"?String(remote[a.id]||'\uffff').localeCompare(String(remote[b.id]||'\uffff'))||a.id-b.id:0)||rk(a)-rk(b)||b.posted.localeCompare(a.posted)||b.id-a.id);
@@ -311,7 +310,7 @@ async function loadClaims(){
 document.querySelectorAll('.bar button').forEach(b=>b.addEventListener('click',()=>{
   f=b.dataset.f;document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
 }));
-q.addEventListener('input',render);
+if(q)q.addEventListener('input',render);
 const ov=document.getElementById('ov'),who=document.getElementById('who'),con=document.getElementById('con'),msg=document.getElementById('msg'),ok=document.getElementById('ok'),go=document.getElementById('go'),alt=document.getElementById('alt'),form=document.getElementById('form');
 let cur=null;
 try{who.value=localStorage.getItem('claimName')||'';con.value=localStorage.getItem('claimContact')||''}catch(e){}
