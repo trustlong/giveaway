@@ -250,6 +250,9 @@ const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.pa
 let aliases={};
 const clean=n=>String(n||'').trim().replace(/\s+/g,' ');
 const canon=n=>{const c=clean(n);return aliases[c.toLowerCase()]||c;};
+let known=false;
+const setAliases=a=>{aliases={};if(a&&typeof a==='object')for(const[k,v]of Object.entries(a))aliases[clean(k).toLowerCase()]=clean(v);};
+{const c=ls.get('claimsCache',null);if(c&&c.claims&&typeof c.claims==='object'){remote=c.claims;setAliases(c.aliases);known=true;}}
 const whoOf=i=>remote[i.id]||i.claimedBy||'';
 const mineOf=()=>{const me=canon(myName()).toLowerCase();return me?items.filter(i=>whoOf(i)&&canon(whoOf(i)).toLowerCase()===me):[];};
 const prevVisit=(()=>{let v=null;try{v=sessionStorage.getItem('prevVisit');if(v===null){v=localStorage.getItem('lastVisit')||'';sessionStorage.setItem('prevVisit',v);localStorage.setItem('lastVisit',new Date().toLocaleDateString('en-CA'));}}catch(e){v=''}return v||''})();
@@ -309,15 +312,15 @@ function render(){
   </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
   renderFy();renderOwn();
   const n=items.filter(isC).length;
-  document.getElementById('nAvail').textContent=all.length+" still available";
+  document.getElementById('nAvail').textContent=known?all.length+" still available":"Checking what's still available…";
   const np=all.filter(i=>i.picked).length;
-  document.getElementById('nClaimed').textContent="· "+n+" already claimed";
+  document.getElementById('nClaimed').textContent=known?"· "+n+" already claimed":"";
   document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?all.length:k==='avail'?all.length:k==='wait'?all.filter(i=>isC(i)&&!isP(i)).length:k==='picked'?all.filter(isP).length:all.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail';});
 }
 const live=API.startsWith('https://');
 async function loadClaims(){
   if(!live)return;
-  try{const r=await fetch(API);const d=await r.json();if(d&&d.claims&&typeof d.claims==='object'){remote=d.claims;if(d.aliases&&typeof d.aliases==='object'){aliases={};for(const[k,v]of Object.entries(d.aliases))aliases[clean(k).toLowerCase()]=clean(v);}render();}}catch(e){}
+  try{const r=await fetch(API);const d=await r.json();if(d&&d.claims&&typeof d.claims==='object'){remote=d.claims;setAliases(d.aliases);known=true;ls.set('claimsCache',{claims:d.claims,aliases:d.aliases||{}});render();}}catch(e){}
 }
 document.querySelectorAll('.bar button').forEach(b=>b.addEventListener('click',()=>{
   f=b.dataset.f;document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
