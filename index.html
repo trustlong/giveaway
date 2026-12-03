@@ -147,11 +147,17 @@ footer h3{margin:0 0 4px;font:700 17px Archivo,sans-serif}
 footer p{margin:0;color:var(--muted);font-size:15px}
 .quiet{position:absolute;top:6px;right:max(5vw,16px);font-size:13px;color:var(--tagink);text-decoration:none;opacity:.45;padding:8px 4px}
 .quiet:hover,.quiet:focus-visible{opacity:1;text-decoration:underline}
-@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
+.sk{display:block;background:linear-gradient(90deg,light-dark(#ebe8df,#262a33) 25%,light-dark(#f6f4ee,#30343e) 50%,light-dark(#ebe8df,#262a33) 75%);background-size:200% 100%;border-radius:8px}
+.skt{display:inline-block;width:230px;max-width:70vw;height:1.1em;vertical-align:middle;background:#16181d22}
+.skp{display:none;height:44px;border-radius:999px;flex:none}
+body.loading .skp{display:block}
+body.loading .bar button{display:none!important}
+.skc .body{gap:10px}
+@media(prefers-reduced-motion:no-preference){.sk{animation:skm 1.2s linear infinite}@keyframes skm{to{background-position:-200% 0}}.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
 @media(max-width:600px){.bar{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content;gap:8px;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-bottom:4px;scrollbar-width:none}.bar::-webkit-scrollbar{display:none}.bar button{padding:0 14px;font-size:14px}}
 </style>
 </head>
-<body>
+<body class="loading">
 <header class="band" style="position:relative"><a class="quiet" href="#owner">Owner view</a><div class="in">
   <div>
     <h1>Free to a good home</h1>
@@ -159,7 +165,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
     <p>New items are added often, so please keep checking back and claiming!</p>
     <p class="due">Each item stays up for <strong>2 days</strong> after it's posted, then goes to the thrift store.</p>
   </div>
-  <p class="counts"><b id="nAvail"></b> <span id="nClaimed"></span></p>
+  <p class="counts"><b id="nAvail"><span class="sk skt" aria-label="Loading"></span></b> <span id="nClaimed"></span></p>
 </div></header>
 
 <main>
@@ -182,6 +188,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
   </section>
   <p class="newnote" id="newnote" hidden></p>
   <div class="bar" role="toolbar" aria-label="Filter items">
+    <span class="sk skp" style="width:80px" aria-hidden="true"></span><span class="sk skp" style="width:96px" aria-hidden="true"></span><span class="sk skp" style="width:110px" aria-hidden="true"></span><span class="sk skp" style="width:92px" aria-hidden="true"></span><span class="sk skp" style="width:120px" aria-hidden="true"></span><span class="sk skp" style="width:104px" aria-hidden="true"></span><span class="sk skp" style="width:88px" aria-hidden="true"></span>
     <button data-f="all" aria-pressed="true">All</button>
     <button data-f="kitchen" aria-pressed="false">Kitchen</button>
     <button data-f="toys" aria-pressed="false">Toys &amp; books</button>
@@ -191,7 +198,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
     <button data-f="home" aria-pressed="false">Home &amp; tools</button>
     <button data-f="wear" aria-pressed="false">Clothing &amp; bags</button>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid"><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article></div>
 </main>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo">
@@ -301,7 +308,10 @@ function renderFy(){
   document.getElementById('fysub').textContent="Based on what you've claimed.";
   document.getElementById('fyrow').innerHTML=list.map(({i,why})=>`<div class="fyc" data-id="${i.id}"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><div class="b"><h3>${esc(i.name)}</h3><p class="why">${esc(why)}</p><button class="claim" data-id="${i.id}">Claim this</button></div></div>`).join('');
 }
+const SK='<article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article><article class="card skc" aria-hidden="true"><div class="ph sk"></div><div class="body"><span class="sk" style="height:12px;width:35%"></span><span class="sk" style="height:18px;width:80%"></span><span class="sk" style="height:12px;width:95%"></span><span class="sk" style="height:12px;width:70%"></span><span class="sk" style="height:44px;width:100%;margin-top:10px;border-radius:10px"></span></div></article>';
 function render(){
+  const loading=!known;document.body.classList.toggle('loading',loading);
+  if(loading){grid.innerHTML=SK;document.getElementById('nAvail').innerHTML='<span class="sk skt" aria-label="Loading"></span>';document.getElementById('nClaimed').textContent='';renderOwn();return;}
   const t=q?q.value.trim().toLowerCase():'';
   const all=shown();
   const list=all.filter(i=>(f==="all"||(f==="avail"?!isC(i):f==="wait"?isC(i)&&!isP(i):f==="picked"?isP(i):i.cat===f))&&(!t||(i.name+" "+i.desc+" "+catName[i.cat]).toLowerCase().includes(t)))
@@ -381,7 +391,7 @@ document.getElementById('cp').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(msg.value);say('Copied! Text it to 412-932-4506 or email trustlong@gmail.com.');}
   catch(e){msg.focus();msg.select();say('Press and hold the message above to copy it.');}
 });
-fetch('items.json?t='+Date.now()).then(r=>r.json()).then(d=>{items=Array.isArray(d)?d:[];items.forEach(i=>i.posted=i.posted||"2026-11-28");render();loadClaims();setInterval(loadClaims,60000);}).catch(()=>{grid.innerHTML='<p class="empty">Couldn\'t load items — please refresh.</p>';});
+fetch('items.json?t='+Date.now()).then(r=>r.json()).then(d=>{items=Array.isArray(d)?d:[];items.forEach(i=>i.posted=i.posted||"2026-11-28");render();loadClaims();setInterval(loadClaims,60000);setTimeout(()=>{if(!known){known=true;render();}},8000);}).catch(()=>{grid.innerHTML='<p class="empty">Couldn\'t load items — please refresh.</p>';});
 }
 </script>
 </body>
