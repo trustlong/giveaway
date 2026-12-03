@@ -1181,5 +1181,18 @@
    "camping",
    "outdoor"
   ]
+ },
+ {
+  "id": 88,
+  "cat": "kitchen",
+  "img": "img/88.jpg",
+  "name": "Mooncake press molds: 4 presses + 10 stamps",
+  "desc": "Spring-loaded hand presses for mooncakes and pastries, with 10 interchangeable flower and pattern stamps in round and square shapes.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "baking",
+   "asian-cooking"
+  ]
  }
 ]
