@@ -100,6 +100,12 @@ h2{font:700 19px/1.25 Archivo,sans-serif;margin:0}
 .fyforget{margin-top:10px;border:0;background:none;padding:0;min-height:32px;text-decoration:underline;color:var(--muted)}
 .fymini{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--muted);font-size:14px}
 .fymini[hidden]{display:none}
+.yours{margin:0 0 26px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.yours[hidden]{display:none}
+.yours h2{font:22px/1.2 "Archivo Black",sans-serif;margin:0 0 4px}
+.yours .sub{margin:0 0 12px;color:var(--muted);font-size:15px}
+.st{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tag);color:var(--tagink)}
+.st.done{background:var(--line);color:var(--muted)}
 .own{margin:0 0 26px;padding:18px;border-radius:16px;background:var(--ink);color:var(--bg)}
 .own[hidden]{display:none}
 body.ownmode header,body.ownmode footer,body.ownmode main>:not(#own){display:none!important}
@@ -161,9 +167,14 @@ footer p{margin:0;color:var(--muted);font-size:15px}
     <div class="fyhead"><h2 id="fyh">Picked for you</h2><button class="fyx" id="fyx" aria-label="Hide picked for you">Hide ✕</button></div>
     <p class="sub" id="fysub">Based on what you've claimed before. Only this phone remembers your claims.</p>
     <div class="fyrow" id="fyrow"></div>
-    <details class="mine" id="mine"><summary id="minesum">Your claims</summary><ul id="minelist"></ul><button class="fyforget" id="fyforget">Not you? Forget my name on this phone</button></details>
   </section>
   <p class="fymini" id="fymini" hidden><span>Picks for you are hidden.</span><button class="fyshow" id="fyshow">Show</button></p>
+  <section class="yours" id="yours" hidden aria-labelledby="yh">
+    <h2 id="yh">Your claims</h2>
+    <p class="sub">We'll contact you about pickup. Only you see this list.</p>
+    <div class="fyrow" id="yrow"></div>
+    <button class="fyforget" id="fyforget">Not you? Forget my name on this phone</button>
+  </section>
   <section class="own" id="own" hidden aria-labelledby="ownh">
     <div class="top"><h2 id="ownh">Owner view</h2><a class="exit" href="#" id="ownx" style="display:inline-flex;align-items:center;text-decoration:none">Exit</a></div>
     <div class="tabs"><button data-o="wait" aria-pressed="true">Waiting for pickup</button><button data-o="picked" aria-pressed="false">Picked up</button><button data-o="over" aria-pressed="false">Overdue</button></div>
@@ -172,7 +183,6 @@ footer p{margin:0;color:var(--muted);font-size:15px}
   <p class="newnote" id="newnote" hidden></p>
   <div class="bar" role="toolbar" aria-label="Filter items">
     <button data-f="all" aria-pressed="true">All</button>
-    <button data-f="avail" aria-pressed="false">Available</button>
     <button data-f="kitchen" aria-pressed="false">Kitchen</button>
     <button data-f="toys" aria-pressed="false">Toys &amp; books</button>
     <button data-f="baby" aria-pressed="false">Baby gear</button>
@@ -235,7 +245,7 @@ const isC=i=>i.claimed||i.picked||!!remote[i.id];
 const rk=i=>i.picked?2:isC(i)?1:0;
 const today=(()=>{const d=new Date();d.setHours(12,0,0,0);return d})();
 const left=i=>{const x=new Date(i.posted+"T12:00:00");x.setDate(x.getDate()+2);return Math.round((x-today)/864e5)};
-const shown=()=>items.filter(i=>isC(i)||left(i)>=0);
+const shown=()=>items.filter(i=>!isC(i)&&left(i)>=0);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let aliases={};
 const clean=n=>String(n||'').trim().replace(/\s+/g,' ');
@@ -275,16 +285,18 @@ function renderOwn(){
 function renderFy(){
   const fy=document.getElementById('fy'),{got,list}=recs();
   const off=ls.get('fyHidden',false),mini=document.getElementById('fymini');
-  if(!got.length){fy.hidden=true;mini.hidden=true;return;}
-  fy.hidden=off;mini.hidden=!off;if(off)return;const n=myName().split(/\s+/)[0];
-  document.getElementById('fyh').textContent=list.length?('Picked for you'+(n?', '+n:'')):('Thanks for claiming'+(n?', '+n:'')+'!');
-  document.getElementById('fysub').textContent=list.length?"Based on what you've claimed. Only this phone remembers your claims.":"Nothing new matches your picks right now. Check back soon.";
-  document.getElementById('fyrow').innerHTML=list.map(({i,why})=>`<div class="fyc" data-id="${i.id}"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><div class="b"><h3>${esc(i.name)}</h3><p class="why">${esc(why)}</p><button class="claim" data-id="${i.id}">Claim this</button></div></div>`).join('');
-  document.getElementById('fyrow').hidden=!list.length;
-  document.getElementById('minesum').textContent='Your claims ('+got.length+')';
-  document.getElementById('minelist').innerHTML=got.map(i=>`<li>#${i.id} ${esc(i.name)}${i.picked?' · picked up':''}</li>`).join('');
   const nn=shown().filter(isNew).length,note=document.getElementById('newnote');
   note.hidden=!nn;note.textContent=nn?nn+' new item'+(nn>1?'s':'')+' since your last visit':'';
+  const y=document.getElementById('yours');y.hidden=!got.length;
+  if(got.length){
+    document.getElementById('yh').textContent='Your claims ('+got.length+')';
+    document.getElementById('yrow').innerHTML=got.slice().sort((a,b)=>isP(a)-isP(b)||b.id-a.id).map(i=>`<div class="fyc" data-id="${i.id}"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><div class="b"><h3>${esc(i.name)}</h3><span class="st${i.picked?' done':''}">${i.picked?'Picked up':'Waiting for pickup'}</span></div></div>`).join('');
+  }
+  if(!list.length){fy.hidden=true;mini.hidden=true;return;}
+  fy.hidden=off;mini.hidden=!off;if(off)return;const n=myName().split(/\s+/)[0];
+  document.getElementById('fyh').textContent='Picked for you'+(n?', '+n:'');
+  document.getElementById('fysub').textContent="Based on what you've claimed.";
+  document.getElementById('fyrow').innerHTML=list.map(({i,why})=>`<div class="fyc" data-id="${i.id}"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><div class="b"><h3>${esc(i.name)}</h3><p class="why">${esc(why)}</p><button class="claim" data-id="${i.id}">Claim this</button></div></div>`).join('');
 }
 function render(){
   const t=q?q.value.trim().toLowerCase():'';
@@ -296,11 +308,11 @@ function render(){
     <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(i.picked?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
   </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
   renderFy();renderOwn();
-  const n=all.filter(isC).length;
-  document.getElementById('nAvail').textContent=(all.length-n)+" still available";
+  const n=items.filter(isC).length;
+  document.getElementById('nAvail').textContent=all.length+" still available";
   const np=all.filter(i=>i.picked).length;
   document.getElementById('nClaimed').textContent="· "+n+" already claimed";
-  document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?all.length:k==='avail'?all.length-n:k==='wait'?all.filter(i=>isC(i)&&!isP(i)).length:k==='picked'?all.filter(isP).length:all.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail';});
+  document.querySelectorAll('.bar button').forEach(b=>{if(!b.dataset.label)b.dataset.label=b.textContent;const k=b.dataset.f;const m=k==='all'?all.length:k==='avail'?all.length:k==='wait'?all.filter(i=>isC(i)&&!isP(i)).length:k==='picked'?all.filter(isP).length:all.filter(i=>i.cat===k).length;b.textContent=b.dataset.label+' ('+m+')';b.hidden=m===0&&k!=='all'&&k!=='avail';});
 }
 const live=API.startsWith('https://');
 async function loadClaims(){
@@ -324,6 +336,7 @@ addEventListener('hashchange',()=>{renderOwn();scrollTo(0,0);});
 document.getElementById('fyx').addEventListener('click',()=>{ls.set('fyHidden',true);renderFy();});
 document.getElementById('fyshow').addEventListener('click',()=>{ls.set('fyHidden',false);renderFy();});
 document.getElementById('fyforget').addEventListener('click',()=>{try{localStorage.removeItem('claimName');localStorage.removeItem('claimContact');localStorage.removeItem('myClaims')}catch(e){}who.value='';con.value='';render();});
+document.getElementById('yrow').addEventListener('click',e=>{const c=e.target.closest('.fyc img');if(c)openLb(+c.closest('.fyc').dataset.id);});
 document.getElementById('fyrow').addEventListener('click',e=>{const b=e.target.closest('.claim');if(b)return openClaim(+b.dataset.id);const c=e.target.closest('.fyc img');if(c)openLb(+c.closest('.fyc').dataset.id);});
 grid.addEventListener('click',e=>{const b=e.target.closest('.claim');if(b)return openClaim(+b.dataset.id);const im=e.target.closest('.ph img');if(im){const id=+im.closest('.card').querySelector('.num').textContent.match(/#(\d+)/)[1];openLb(id);}});
 const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbclaim=document.getElementById('lbclaim');let lbId=null,lbP=[],lbN=0;
