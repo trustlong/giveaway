@@ -181,7 +181,8 @@
   "tags": [
    "household",
    "laundry"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 15,
@@ -583,7 +584,8 @@
   "tags": [
    "baby",
    "car"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 46,
@@ -624,7 +626,8 @@
   "posted": "2026-11-30",
   "tags": [
    "baby"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 49,
@@ -637,7 +640,8 @@
   "tags": [
    "toddler",
    "outdoor-play"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 50,
@@ -651,7 +655,8 @@
   "tags": [
    "kid-toys",
    "outdoor-play"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 51,
@@ -666,7 +671,8 @@
    "kid-toys",
    "outdoor-play",
    "bikes"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 52,
@@ -693,7 +699,8 @@
   "tags": [
    "toddler",
    "outdoor-play"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 54,
@@ -764,7 +771,8 @@
   "tags": [
    "outdoor",
    "garden"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 59,
@@ -957,7 +965,8 @@
   "tags": [
    "toddler",
    "outdoor-play"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 73,
@@ -1078,7 +1087,8 @@
    "winter",
    "outdoor-play",
    "toddler"
-  ]
+  ],
+  "bulky": true
  },
  {
   "id": 82,
@@ -1117,6 +1127,7 @@
   "tags": [
    "camping",
    "outdoor"
-  ]
+  ],
+  "bulky": true
  }
 ]

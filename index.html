@@ -87,6 +87,10 @@ h2{font:700 19px/1.25 Archivo,sans-serif;margin:0}
 .dlg label{font-weight:600;font-size:15px}
 .dlg input,.dlg textarea{font:16px Archivo,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
 .dlg textarea{min-height:96px;resize:vertical}
+.bulkck{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:10px;border:2px solid var(--red);font-weight:600;font-size:15px;cursor:pointer}
+.bulkck[hidden]{display:none}
+.bulkck input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:var(--red)}
+.bulkb{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--red)}
 .dlg .row{display:flex;gap:10px;flex-wrap:wrap}
 .dlg .row a{display:flex;align-items:center;justify-content:center;text-decoration:none}
 .dlg .row button,.dlg .row a{flex:1 1 140px;min-height:48px;border-radius:10px;font:700 16px Archivo,sans-serif;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
@@ -215,6 +219,7 @@ body.loading .bar button{display:none!important}
       <input id="who" autocomplete="name" placeholder="e.g. Sarah Li">
       <label for="con" style="display:block;margin-top:10px">Phone or email</label>
       <input id="con" autocomplete="tel" placeholder="So we can arrange pickup">
+      <label class="bulkck" id="bulkwrap" hidden><input type="checkbox" id="bulkok"><span>This is a bulky item. I will pick it up myself at your house within 2 days.</span></label>
       <p class="hint" style="margin-top:6px">Only your name shows on the page. Your phone or email is seen only by Long and Fangyu.</p>
     </div>
     <p class="ok" id="ok" aria-live="polite"></p>
@@ -318,7 +323,7 @@ function render(){
     .sort((a,b)=>(f==="wait"?String(remote[a.id]||'\uffff').localeCompare(String(remote[b.id]||'\uffff'))||a.id-b.id:0)||rk(a)-rk(b)||b.posted.localeCompare(a.posted)||b.id-a.id);
   grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=whoOf(i)?canon(whoOf(i)):'';return `<article class="card${c?' claimed':''}">
     <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span>${isNew(i)?'<span class="newb">NEW</span>':''}<span class="stamp">CLAIMED${i.picked?'<small>&amp; PICKED UP</small>':''}</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
-    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(i.picked?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
+    <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p>${i.bulky&&!c?'<span class="bulkb">Bulky · pick up at our house within 2 days</span>':''}<span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(i.picked?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
   </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
   renderFy();renderOwn();
   const n=items.filter(isC).length;
@@ -337,12 +342,12 @@ document.querySelectorAll('.bar button').forEach(b=>b.addEventListener('click',(
 }));
 if(q)q.addEventListener('input',render);
 const ov=document.getElementById('ov'),who=document.getElementById('who'),con=document.getElementById('con'),msg=document.getElementById('msg'),ok=document.getElementById('ok'),go=document.getElementById('go'),alt=document.getElementById('alt'),form=document.getElementById('form');
-let cur=null;
+let cur=null;const bulkwrap=document.getElementById('bulkwrap'),bulkok=document.getElementById('bulkok');
 try{who.value=localStorage.getItem('claimName')||'';con.value=localStorage.getItem('claimContact')||''}catch(e){}
 const say=(t,bad)=>{ok.style.color=bad?'var(--red)':'';ok.textContent=t;};
-const build=()=>{if(!cur)return;const n=who.value.trim();msg.value=`Hi! I'd like to claim item #${cur.id} – ${cur.name} from the giveaway page.`+(n?` — ${n}`:'');document.getElementById('em').href='mailto:trustlong@gmail.com?subject='+encodeURIComponent('Claim #'+cur.id+': '+cur.name)+'&body='+encodeURIComponent(msg.value);document.getElementById('sm').href='sms:+14129324506?&body='+encodeURIComponent(msg.value);};
+const build=()=>{if(!cur)return;const n=who.value.trim();msg.value=`Hi! I'd like to claim item #${cur.id} – ${cur.name} from the giveaway page.`+(cur.bulky?' I will pick it up at your house within 2 days.':'')+(n?` — ${n}`:'');document.getElementById('em').href='mailto:trustlong@gmail.com?subject='+encodeURIComponent('Claim #'+cur.id+': '+cur.name)+'&body='+encodeURIComponent(msg.value);document.getElementById('sm').href='sms:+14129324506?&body='+encodeURIComponent(msg.value);};
 ['sm','em'].forEach(k=>document.getElementById(k).addEventListener('click',e=>{if(!who.value.trim()){e.preventDefault();say('Please add your name first.',1);who.focus();}}));
-function openClaim(id){cur=items.find(i=>i.id===id);if(!cur)return;document.getElementById('dt').textContent='Claim #'+cur.id+': '+cur.name;say('');form.style.display='';go.style.display='';go.disabled=false;go.textContent='Claim it';alt.open=!live;build();ov.classList.add('on');who.focus();}
+function openClaim(id){cur=items.find(i=>i.id===id);if(!cur)return;document.getElementById('dt').textContent='Claim #'+cur.id+': '+cur.name;say('');form.style.display='';go.style.display='';go.disabled=false;go.textContent='Claim it';bulkwrap.hidden=!cur.bulky;bulkok.checked=false;alt.open=!live;build();ov.classList.add('on');who.focus();}
 function closeClaim(){ov.classList.remove('on');cur=null;}
 document.querySelectorAll('#own .tabs button').forEach(b=>b.addEventListener('click',()=>{oTab=b.dataset.o;renderOwn();}));
 addEventListener('hashchange',()=>{renderOwn();scrollTo(0,0);});
@@ -371,10 +376,11 @@ go.addEventListener('click',async()=>{
   const name=who.value.trim(),contact=con.value.trim();
   if(!name){say('Please add your name.',1);who.focus();return;}
   if(!contact){say('Please add a phone number or email so we can arrange pickup.',1);con.focus();return;}
+  if(cur.bulky&&!bulkok.checked){say('Please check the box to confirm you can pick this up at our house within 2 days.',1);bulkok.focus();return;}
   if(!live){say('Online claiming isn\'t available — please text or email below.',1);alt.open=true;return;}
   go.disabled=true;go.textContent='Claiming…';say('');
   try{
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:cur.id,item:cur.name,name,contact})});
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:cur.id,item:cur.name+(cur.bulky?' [bulky: will pick up at house within 2 days]':''),name,contact})});
     const d=await r.json();
     if(d&&d.claims&&typeof d.claims==='object')remote=d.claims;
     render();
