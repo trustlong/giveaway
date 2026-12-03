@@ -165,7 +165,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
   <p class="fymini" id="fymini" hidden><span>Picks for you are hidden.</span><button class="fyshow" id="fyshow">Show</button></p>
   <section class="own" id="own" hidden aria-labelledby="ownh">
     <div class="top"><h2 id="ownh">Owner view</h2><a class="exit" href="#" id="ownx" style="display:inline-flex;align-items:center;text-decoration:none">Exit</a></div>
-    <div class="tabs"><button data-o="wait" aria-pressed="true">Waiting for pickup</button><button data-o="picked" aria-pressed="false">Picked up</button></div>
+    <div class="tabs"><button data-o="wait" aria-pressed="true">Waiting for pickup</button><button data-o="picked" aria-pressed="false">Picked up</button><button data-o="over" aria-pressed="false">Overdue</button></div>
     <div id="ownlist"></div>
   </section>
   <p class="newnote" id="newnote" hidden></p>
@@ -256,7 +256,14 @@ let oTab='wait';
 function renderOwn(){
   const own=document.getElementById('own'),on=location.hash==='#owner';own.hidden=!on;document.body.classList.toggle('ownmode',on);if(!on)return;
   const claimed=items.filter(isC),wait=claimed.filter(i=>!isP(i)),done=claimed.filter(isP);
-  own.querySelectorAll('.tabs button').forEach(b=>{const n=b.dataset.o==='wait'?wait.length:done.length;if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=b.dataset.label+' ('+n+')';b.setAttribute('aria-pressed',b.dataset.o===oTab);});
+  const over=items.filter(i=>!isC(i)&&left(i)<0);
+  own.querySelectorAll('.tabs button').forEach(b=>{const n=b.dataset.o==='wait'?wait.length:b.dataset.o==='over'?over.length:done.length;if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=b.dataset.label+' ('+n+')';b.setAttribute('aria-pressed',b.dataset.o===oTab);});
+  if(oTab==='over'){
+    const og={};over.forEach(i=>{const x=new Date(i.posted+"T12:00:00");x.setDate(x.getDate()+2);const k=x.toLocaleDateString('en-CA');(og[k]=og[k]||[]).push(i);});
+    const ks=Object.keys(og).sort().reverse();
+    document.getElementById('ownlist').innerHTML=ks.length?'<p class="none">Not claimed in time. Hidden from the public page.</p>'+ks.map(k=>`<div class="who"><h3>Expired ${esc(until(og[k][0].posted))} <span>· ${og[k].length} item${og[k].length>1?'s':''}</span></h3><ul>${og[k].sort((a,b)=>a.id-b.id).map(i=>`<li><img src="${esc(i.img)}" alt="" loading="lazy">#${i.id} ${esc(i.name)}</li>`).join('')}</ul></div>`).join(''):'<p class="none">Nothing overdue.</p>';
+    return;
+  }
   const list=oTab==='wait'?wait:done,g={};
   list.forEach(i=>{const k=whoOf(i)?canon(whoOf(i)):'By text or in person';(g[k]=g[k]||[]).push(i);});
   const keys=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b));
