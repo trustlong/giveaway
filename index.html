@@ -110,6 +110,9 @@ h2{font:700 19px/1.25 Archivo,sans-serif;margin:0}
 .yours .sub{margin:0 0 12px;color:var(--muted);font-size:15px}
 .st{align-self:flex-start;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tag);color:var(--tagink)}
 .st.done{background:var(--line);color:var(--muted)}
+.unc{margin-top:6px;min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Archivo,sans-serif;cursor:pointer}
+.unc.sure{border-color:var(--red);color:var(--red)}
+.uncmsg{font-size:13px;color:var(--red);margin:4px 0 0}
 .own{margin:0 0 26px;padding:18px;border-radius:16px;background:var(--ink);color:var(--bg)}
 .own[hidden]{display:none}
 body.ownmode header,body.ownmode footer,body.ownmode main>:not(#own){display:none!important}
@@ -269,6 +272,9 @@ const whoOf=i=>remote[i.id]||i.claimedBy||'';
 const mineOf=()=>{const me=canon(myName()).toLowerCase();return me?items.filter(i=>whoOf(i)&&canon(whoOf(i)).toLowerCase()===me):[];};
 const prevVisit=(()=>{let v=null;try{v=sessionStorage.getItem('prevVisit');if(v===null){v=localStorage.getItem('lastVisit')||'';sessionStorage.setItem('prevVisit',v);localStorage.setItem('lastVisit',new Date().toLocaleDateString('en-CA'));}}catch(e){v=''}return v||''})();
 const isNew=i=>prevVisit&&i.posted>prevVisit&&!isC(i);
+const myKeys=()=>{try{return JSON.parse(localStorage.getItem('claimKeys')||'{}')||{}}catch(e){return {}}};
+const setKey=(id,k)=>{try{const m=myKeys();if(k)m[id]=k;else delete m[id];localStorage.setItem('claimKeys',JSON.stringify(m))}catch(e){}};
+const canUnclaim=i=>live&&!i.picked&&!i.claimed&&!!remote[i.id]&&(!!myKeys()[i.id]||!!((()=>{try{return localStorage.getItem('claimContact')}catch(e){return ''}})()||'').trim());
 function myName(){try{return (localStorage.getItem('claimName')||'').trim()}catch(e){return ''}}
 function recs(){
   const got=mineOf();if(!got.length)return{got,list:[]};const mine=got.map(i=>i.id);
@@ -305,7 +311,7 @@ function renderFy(){
   const y=document.getElementById('yours');y.hidden=!got.length;
   if(got.length){
     document.getElementById('yh').textContent='Your claims ('+got.length+')';
-    document.getElementById('yrow').innerHTML=got.slice().sort((a,b)=>isP(a)-isP(b)||b.id-a.id).map(i=>`<div class="fyc" data-id="${i.id}"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><div class="b"><h3>${esc(i.name)}</h3><span class="st${i.picked?' done':''}">${i.picked?'Picked up':'Waiting for pickup'}</span></div></div>`).join('');
+    document.getElementById('yrow').innerHTML=got.slice().sort((a,b)=>isP(a)-isP(b)||b.id-a.id).map(i=>`<div class="fyc" data-id="${i.id}"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><div class="b"><h3>${esc(i.name)}</h3><span class="st${i.picked?' done':''}">${i.picked?'Picked up':'Waiting for pickup'}</span>${canUnclaim(i)?`<button class="unc" data-id="${i.id}">Unclaim</button>`:''}</div></div>`).join('');
   }
   if(!list.length){fy.hidden=true;mini.hidden=true;return;}
   fy.hidden=off;mini.hidden=!off;if(off)return;const n=myName().split(/\s+/)[0];
@@ -354,7 +360,17 @@ addEventListener('hashchange',()=>{renderOwn();scrollTo(0,0);});
 document.getElementById('fyx').addEventListener('click',()=>{ls.set('fyHidden',true);renderFy();});
 document.getElementById('fyshow').addEventListener('click',()=>{ls.set('fyHidden',false);renderFy();});
 document.getElementById('fyforget').addEventListener('click',()=>{try{localStorage.removeItem('claimName');localStorage.removeItem('claimContact');localStorage.removeItem('myClaims')}catch(e){}who.value='';con.value='';render();});
-document.getElementById('yrow').addEventListener('click',e=>{const c=e.target.closest('.fyc img');if(c)openLb(+c.closest('.fyc').dataset.id);});
+document.getElementById('yrow').addEventListener('click',async e=>{const u=e.target.closest('.unc');if(u){e.stopPropagation();const id=+u.dataset.id,box=u.parentNode;box.querySelector('.uncmsg')?.remove();
+  if(!u.classList.contains('sure')){u.classList.add('sure');u.textContent='Tap again to unclaim';setTimeout(()=>{if(u.isConnected&&u.classList.contains('sure')&&!u.disabled){u.classList.remove('sure');u.textContent='Unclaim';}},5000);return;}
+  u.disabled=true;u.textContent='Unclaiming…';let con2='';try{con2=localStorage.getItem('claimContact')||''}catch(_){}
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'unclaim',id,key:myKeys()[id]||'',contact:con2})});const d=await r.json();
+    if(d&&d.claims&&typeof d.claims==='object'){remote=d.claims;ls.set('claimsCache',{claims:d.claims,aliases:aliases});}
+    if(d&&d.ok){setKey(id);render();return;}
+    if(d&&d.error==='notfound'){setKey(id);render();return;}
+    throw new Error(d&&d.error||'bad');
+  }catch(err){u.disabled=false;u.classList.remove('sure');u.textContent='Unclaim';box.insertAdjacentHTML('beforeend','<p class="uncmsg">Couldn\'t unclaim online. Please text Fangyu at 412-932-4506.</p>');}
+  return;}
+const c=e.target.closest('.fyc img');if(c)openLb(+c.closest('.fyc').dataset.id);});
 document.getElementById('fyrow').addEventListener('click',e=>{const b=e.target.closest('.claim');if(b)return openClaim(+b.dataset.id);const c=e.target.closest('.fyc img');if(c)openLb(+c.closest('.fyc').dataset.id);});
 grid.addEventListener('click',e=>{const b=e.target.closest('.claim');if(b)return openClaim(+b.dataset.id);const im=e.target.closest('.ph img');if(im){const id=+im.closest('.card').querySelector('.num').textContent.match(/#(\d+)/)[1];openLb(id);}});
 const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbclaim=document.getElementById('lbclaim');let lbId=null,lbP=[],lbN=0;
@@ -380,11 +396,11 @@ go.addEventListener('click',async()=>{
   if(!live){say('Online claiming isn\'t available — please text or email below.',1);alt.open=true;return;}
   go.disabled=true;go.textContent='Claiming…';say('');
   try{
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:cur.id,item:cur.name+(cur.bulky?' [bulky: will pick up at house within 2 days]':''),name,contact})});
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:(cur._key=Math.random().toString(36).slice(2)+Date.now().toString(36)+Math.random().toString(36).slice(2)),id:cur.id,item:cur.name+(cur.bulky?' [bulky: will pick up at house within 2 days]':''),name,contact})});
     const d=await r.json();
     if(d&&d.claims&&typeof d.claims==='object')remote=d.claims;
     render();
-    if(d&&d.ok){remember();render();form.style.display='none';go.style.display='none';say(`It's yours, ${name}! Long or Fangyu will contact you about pickup.`);}
+    if(d&&d.ok){setKey(cur.id,cur._key);remember();render();form.style.display='none';go.style.display='none';say(`It's yours, ${name}! Long or Fangyu will contact you about pickup.`);}
     else if(d&&d.error==='taken'){form.style.display='none';go.style.display='none';say('Sorry — someone just claimed this one.',1);}
     else throw new Error('bad');
   }catch(e){go.disabled=false;go.textContent='Try again';say('Couldn\'t claim online right now. Please text or email instead:',1);alt.open=true;}
