@@ -210,7 +210,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
   <div><h3>Keep checking</h3><p>We're adding more items as we pack. Each one shows when it was posted and how long it's available — 2 days, then unclaimed items come off the page and go to a thrift store.</p></div>
   <div><h3>Pickup</h3><p>Local pickup only. We'll send you the address after you claim.</p></div>
   <div><h3>Condition</h3><p>Gently used unless noted. Photos show the actual items.</p></div>
-</div><p class="quiet"><a href="#owner" onclick="scrollTo(0,0)">Owner view</a></p></footer>
+</div><p class="quiet"><a href="#owner">Owner view</a></p></footer>
 
 <script>
 {
@@ -305,7 +305,7 @@ const build=()=>{if(!cur)return;const n=who.value.trim();msg.value=`Hi! I'd like
 function openClaim(id){cur=items.find(i=>i.id===id);if(!cur)return;document.getElementById('dt').textContent='Claim #'+cur.id+': '+cur.name;say('');form.style.display='';go.style.display='';go.disabled=false;go.textContent='Claim it';alt.open=!live;build();ov.classList.add('on');who.focus();}
 function closeClaim(){ov.classList.remove('on');cur=null;}
 document.querySelectorAll('#own .tabs button').forEach(b=>b.addEventListener('click',()=>{oTab=b.dataset.o;renderOwn();}));
-addEventListener('hashchange',renderOwn);
+addEventListener('hashchange',()=>{renderOwn();if(location.hash==='#owner')document.getElementById('own').scrollIntoView({block:'start'});});
 document.getElementById('fyx').addEventListener('click',()=>{ls.set('fyHidden',true);renderFy();});
 document.getElementById('fyshow').addEventListener('click',()=>{ls.set('fyHidden',false);renderFy();});
 document.getElementById('fyforget').addEventListener('click',()=>{mine=[];ls.set('myClaims',[]);ls.set('noBackfill',true);renderFy();});
