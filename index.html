@@ -134,6 +134,9 @@ footer{border-top:1px solid var(--line)}
 footer .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
 footer h3{margin:0 0 4px;font:700 17px Archivo,sans-serif}
 footer p{margin:0;color:var(--muted);font-size:15px}
+.quiet{max-width:1240px;margin:28px auto 0;text-align:right;font-size:13px}
+.quiet a{color:var(--muted);text-decoration:none;opacity:.6;padding:8px 0;display:inline-block}
+.quiet a:hover,.quiet a:focus-visible{opacity:1;text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-3px)}}
 @media(max-width:600px){.bar input{max-width:none;margin-left:0}}
 </style>
@@ -207,7 +210,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
   <div><h3>Keep checking</h3><p>We're adding more items as we pack. Each one shows when it was posted and how long it's available — 2 days, then unclaimed items come off the page and go to a thrift store.</p></div>
   <div><h3>Pickup</h3><p>Local pickup only. We'll send you the address after you claim.</p></div>
   <div><h3>Condition</h3><p>Gently used unless noted. Photos show the actual items.</p></div>
-</div></footer>
+</div><p class="quiet"><a href="#owner" onclick="scrollTo(0,0)">Owner view</a></p></footer>
 
 <script>
 {
