@@ -101,6 +101,10 @@ h2{font:700 19px/1.25 Archivo,sans-serif;margin:0}
 .fymini[hidden]{display:none}
 .own{margin:0 0 26px;padding:18px;border-radius:16px;background:var(--ink);color:var(--bg)}
 .own[hidden]{display:none}
+body.ownmode header,body.ownmode footer,body.ownmode main>:not(#own){display:none!important}
+body.ownmode{background:var(--ink)}
+body.ownmode .own{margin:0;padding:0;border-radius:0}
+body.ownmode main{padding-top:max(16px,env(safe-area-inset-top))}
 .own .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .own h2{font:22px/1.2 "Archivo Black",sans-serif;margin:0}
 .own .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
@@ -248,7 +252,7 @@ function recs(){
 }
 let oTab='wait';
 function renderOwn(){
-  const own=document.getElementById('own'),on=location.hash==='#owner';own.hidden=!on;if(!on)return;
+  const own=document.getElementById('own'),on=location.hash==='#owner';own.hidden=!on;document.body.classList.toggle('ownmode',on);if(!on)return;
   const claimed=items.filter(isC),wait=claimed.filter(i=>!isP(i)),done=claimed.filter(isP);
   own.querySelectorAll('.tabs button').forEach(b=>{const n=b.dataset.o==='wait'?wait.length:done.length;if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=b.dataset.label+' ('+n+')';b.setAttribute('aria-pressed',b.dataset.o===oTab);});
   const list=oTab==='wait'?wait:done,g={};
@@ -304,7 +308,7 @@ const build=()=>{if(!cur)return;const n=who.value.trim();msg.value=`Hi! I'd like
 function openClaim(id){cur=items.find(i=>i.id===id);if(!cur)return;document.getElementById('dt').textContent='Claim #'+cur.id+': '+cur.name;say('');form.style.display='';go.style.display='';go.disabled=false;go.textContent='Claim it';alt.open=!live;build();ov.classList.add('on');who.focus();}
 function closeClaim(){ov.classList.remove('on');cur=null;}
 document.querySelectorAll('#own .tabs button').forEach(b=>b.addEventListener('click',()=>{oTab=b.dataset.o;renderOwn();}));
-addEventListener('hashchange',()=>{renderOwn();if(location.hash==='#owner')document.getElementById('own').scrollIntoView({block:'start'});});
+addEventListener('hashchange',()=>{renderOwn();scrollTo(0,0);});
 document.getElementById('fyx').addEventListener('click',()=>{ls.set('fyHidden',true);renderFy();});
 document.getElementById('fyshow').addEventListener('click',()=>{ls.set('fyHidden',false);renderFy();});
 document.getElementById('fyforget').addEventListener('click',()=>{mine=[];ls.set('myClaims',[]);ls.set('noBackfill',true);renderFy();});
