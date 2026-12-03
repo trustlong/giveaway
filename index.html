@@ -186,7 +186,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
     <button data-f="kitchen" aria-pressed="false">Kitchen</button>
     <button data-f="toys" aria-pressed="false">Toys &amp; books</button>
     <button data-f="baby" aria-pressed="false">Baby gear</button>
-    <button data-f="play" aria-pressed="false">Outdoor play</button>
+    <button data-f="play" aria-pressed="false">Play &amp; sports</button>
     <button data-f="outdoor" aria-pressed="false">Camping &amp; garden</button>
     <button data-f="home" aria-pressed="false">Home &amp; tools</button>
     <button data-f="wear" aria-pressed="false">Clothing &amp; bags</button>
@@ -233,7 +233,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
 let items=[];
 const fmt=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
 const until=d=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+2);return x.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})};
-const catName={kitchen:"Kitchen",toys:"Toys & books",baby:"Baby gear",play:"Outdoor play",outdoor:"Camping & garden",home:"Home & tools",wear:"Clothing & bags"};
+const catName={kitchen:"Kitchen",toys:"Toys & books",baby:"Baby gear",play:"Play & sports",outdoor:"Camping & garden",home:"Home & tools",wear:"Clothing & bags"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const grid=document.getElementById('grid'),q=document.getElementById('q');
 let f="all";
