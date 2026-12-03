@@ -1163,5 +1163,21 @@
    "outdoor"
   ],
   "bulky": true
+ },
+ {
+  "id": 87,
+  "cat": "outdoor",
+  "img": "img/87.jpg",
+  "imgs": [
+   "img/87b.jpg"
+  ],
+  "name": "Wolfwise pop-up privacy tent",
+  "desc": "Green pop-up shower/changing tent for camping, about 75\" tall × 47\" wide. Folds flat into its round carry case (second photo); first photo shows how it looks set up.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "camping",
+   "outdoor"
+  ]
  }
 ]
