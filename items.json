@@ -1129,5 +1129,39 @@
    "outdoor"
   ],
   "bulky": true
+ },
+ {
+  "id": 85,
+  "cat": "outdoor",
+  "img": "img/85.jpg",
+  "imgs": [
+   "img/85b.jpg"
+  ],
+  "name": "Coleman queen airbed cot (1 of 2)",
+  "desc": "Queen-size Coleman airbed cot: folding steel frame plus air mattress, in its wheeled carry bag. 78 × 59 × 22 in, holds up to 600 lb. Great for camping or guests.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "camping",
+   "outdoor"
+  ],
+  "bulky": true
+ },
+ {
+  "id": 86,
+  "cat": "outdoor",
+  "img": "img/86.jpg",
+  "imgs": [
+   "img/86b.jpg"
+  ],
+  "name": "Coleman queen airbed cot (2 of 2)",
+  "desc": "Queen-size Coleman airbed cot: folding steel frame plus air mattress, in its wheeled carry bag. 78 × 59 × 22 in, holds up to 600 lb. Great for camping or guests.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "camping",
+   "outdoor"
+  ],
+  "bulky": true
  }
 ]
