@@ -160,7 +160,7 @@ footer p{margin:0;color:var(--muted);font-size:15px}
     <div class="fyhead"><h2 id="fyh">Picked for you</h2><button class="fyx" id="fyx" aria-label="Hide picked for you">Hide ✕</button></div>
     <p class="sub" id="fysub">Based on what you've claimed before. Only this phone remembers your claims.</p>
     <div class="fyrow" id="fyrow"></div>
-    <details class="mine" id="mine"><summary id="minesum">Your claims</summary><ul id="minelist"></ul><button class="fyforget" id="fyforget">Forget my claims on this phone</button></details>
+    <details class="mine" id="mine"><summary id="minesum">Your claims</summary><ul id="minelist"></ul><button class="fyforget" id="fyforget">Not you? Forget my name on this phone</button></details>
   </section>
   <p class="fymini" id="fymini" hidden><span>Picks for you are hidden.</span><button class="fyshow" id="fyshow">Show</button></p>
   <section class="own" id="own" hidden aria-labelledby="ownh">
@@ -234,14 +234,16 @@ const today=(()=>{const d=new Date();d.setHours(12,0,0,0);return d})();
 const left=i=>{const x=new Date(i.posted+"T12:00:00");x.setDate(x.getDate()+2);return Math.round((x-today)/864e5)};
 const shown=()=>items.filter(i=>isC(i)||left(i)>=0);
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let mine=ls.get('myClaims',[]);if(!Array.isArray(mine))mine=[];
-const addMine=id=>{if(!mine.includes(id)){mine.push(id);ls.set('myClaims',mine);}};
+let aliases={};
+const clean=n=>String(n||'').trim().replace(/\s+/g,' ');
+const canon=n=>{const c=clean(n);return aliases[c.toLowerCase()]||c;};
+const whoOf=i=>remote[i.id]||i.claimedBy||'';
+const mineOf=()=>{const me=canon(myName()).toLowerCase();return me?items.filter(i=>whoOf(i)&&canon(whoOf(i)).toLowerCase()===me):[];};
 const prevVisit=(()=>{let v=null;try{v=sessionStorage.getItem('prevVisit');if(v===null){v=localStorage.getItem('lastVisit')||'';sessionStorage.setItem('prevVisit',v);localStorage.setItem('lastVisit',new Date().toLocaleDateString('en-CA'));}}catch(e){v=''}return v||''})();
 const isNew=i=>prevVisit&&i.posted>prevVisit&&!isC(i);
 function myName(){try{return (localStorage.getItem('claimName')||'').trim()}catch(e){return ''}}
-function backfill(){const n=myName().toLowerCase();if(!n||ls.get('noBackfill',false))return;for(const[k,v]of Object.entries(remote)){if(String(v).trim().toLowerCase()===n)addMine(+k);}}
 function recs(){
-  const got=mine.map(id=>items.find(i=>i.id===id)).filter(Boolean);if(!got.length)return{got,list:[]};
+  const got=mineOf();if(!got.length)return{got,list:[]};const mine=got.map(i=>i.id);
   const tw={},cw={};got.forEach(i=>{(i.tags||[]).forEach(t=>tw[t]=(tw[t]||0)+1);cw[i.cat]=(cw[i.cat]||0)+1;});
   const cand=shown().filter(i=>!isC(i)&&!mine.includes(i.id)).map(i=>{const s=(i.tags||[]).reduce((a,t)=>a+2*(tw[t]||0),0)+(cw[i.cat]||0);return{i,s};}).filter(x=>x.s>0)
     .sort((a,b)=>b.s-a.s||b.i.posted.localeCompare(a.i.posted)||b.i.id-a.i.id);
@@ -256,7 +258,7 @@ function renderOwn(){
   const claimed=items.filter(isC),wait=claimed.filter(i=>!isP(i)),done=claimed.filter(isP);
   own.querySelectorAll('.tabs button').forEach(b=>{const n=b.dataset.o==='wait'?wait.length:done.length;if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=b.dataset.label+' ('+n+')';b.setAttribute('aria-pressed',b.dataset.o===oTab);});
   const list=oTab==='wait'?wait:done,g={};
-  list.forEach(i=>{const k=remote[i.id]?String(remote[i.id]).trim():'By text or in person';(g[k]=g[k]||[]).push(i);});
+  list.forEach(i=>{const k=whoOf(i)?canon(whoOf(i)):'By text or in person';(g[k]=g[k]||[]).push(i);});
   const keys=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b));
   document.getElementById('ownlist').innerHTML=keys.length?keys.map(k=>`<div class="who"><h3>${esc(k)} <span>· ${g[k].length} item${g[k].length>1?'s':''}</span></h3><ul>${g[k].sort((a,b)=>a.id-b.id).map(i=>`<li><img src="${esc(i.img)}" alt="" loading="lazy">#${i.id} ${esc(i.name)}</li>`).join('')}</ul></div>`).join(''):`<p class="none">${oTab==='wait'?'Nothing waiting for pickup.':'Nothing picked up yet.'}</p>`;
 }
@@ -279,7 +281,7 @@ function render(){
   const all=shown();
   const list=all.filter(i=>(f==="all"||(f==="avail"?!isC(i):f==="wait"?isC(i)&&!isP(i):f==="picked"?isP(i):i.cat===f))&&(!t||(i.name+" "+i.desc+" "+catName[i.cat]).toLowerCase().includes(t)))
     .sort((a,b)=>(f==="wait"?String(remote[a.id]||'\uffff').localeCompare(String(remote[b.id]||'\uffff'))||a.id-b.id:0)||rk(a)-rk(b)||b.posted.localeCompare(a.posted)||b.id-a.id);
-  grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=remote[i.id];return `<article class="card${c?' claimed':''}">
+  grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=whoOf(i)?canon(whoOf(i)):'';return `<article class="card${c?' claimed':''}">
     <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span>${isNew(i)?'<span class="newb">NEW</span>':''}<span class="stamp">CLAIMED${i.picked?'<small>&amp; PICKED UP</small>':''}</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
     <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(i.picked?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
   </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
@@ -293,7 +295,7 @@ function render(){
 const live=API.startsWith('https://');
 async function loadClaims(){
   if(!live)return;
-  try{const r=await fetch(API);const d=await r.json();if(d&&d.claims&&typeof d.claims==='object'){remote=d.claims;backfill();render();}}catch(e){}
+  try{const r=await fetch(API);const d=await r.json();if(d&&d.claims&&typeof d.claims==='object'){remote=d.claims;if(d.aliases&&typeof d.aliases==='object'){aliases={};for(const[k,v]of Object.entries(d.aliases))aliases[clean(k).toLowerCase()]=clean(v);}render();}}catch(e){}
 }
 document.querySelectorAll('.bar button').forEach(b=>b.addEventListener('click',()=>{
   f=b.dataset.f;document.querySelectorAll('.bar button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();
@@ -311,7 +313,7 @@ document.querySelectorAll('#own .tabs button').forEach(b=>b.addEventListener('cl
 addEventListener('hashchange',()=>{renderOwn();scrollTo(0,0);});
 document.getElementById('fyx').addEventListener('click',()=>{ls.set('fyHidden',true);renderFy();});
 document.getElementById('fyshow').addEventListener('click',()=>{ls.set('fyHidden',false);renderFy();});
-document.getElementById('fyforget').addEventListener('click',()=>{mine=[];ls.set('myClaims',[]);ls.set('noBackfill',true);renderFy();});
+document.getElementById('fyforget').addEventListener('click',()=>{try{localStorage.removeItem('claimName');localStorage.removeItem('claimContact');localStorage.removeItem('myClaims')}catch(e){}who.value='';con.value='';render();});
 document.getElementById('fyrow').addEventListener('click',e=>{const b=e.target.closest('.claim');if(b)return openClaim(+b.dataset.id);const c=e.target.closest('.fyc img');if(c)openLb(+c.closest('.fyc').dataset.id);});
 grid.addEventListener('click',e=>{const b=e.target.closest('.claim');if(b)return openClaim(+b.dataset.id);const im=e.target.closest('.ph img');if(im){const id=+im.closest('.card').querySelector('.num').textContent.match(/#(\d+)/)[1];openLb(id);}});
 const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg'),lbclaim=document.getElementById('lbclaim');let lbId=null,lbP=[],lbN=0;
@@ -340,7 +342,7 @@ go.addEventListener('click',async()=>{
     const d=await r.json();
     if(d&&d.claims&&typeof d.claims==='object')remote=d.claims;
     render();
-    if(d&&d.ok){ls.set('noBackfill',false);addMine(cur.id);render();form.style.display='none';go.style.display='none';say(`It's yours, ${name}! Long or Fangyu will contact you about pickup.`);}
+    if(d&&d.ok){remember();render();form.style.display='none';go.style.display='none';say(`It's yours, ${name}! Long or Fangyu will contact you about pickup.`);}
     else if(d&&d.error==='taken'){form.style.display='none';go.style.display='none';say('Sorry — someone just claimed this one.',1);}
     else throw new Error('bad');
   }catch(e){go.disabled=false;go.textContent='Try again';say('Couldn\'t claim online right now. Please text or email instead:',1);alt.open=true;}
