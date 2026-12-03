@@ -1,1083 +1,1083 @@
 [
-  {
-    "id": 1,
-    "cat": "toys",
-    "img": "img/01.jpg",
-    "name": "Melissa & Doug shapes peg puzzle",
-    "desc": "Wooden chunky puzzle with 8 shapes (circle, oval, square, rectangle, triangle, diamond, pentagon, octagon) and big knobs for little hands. Some wear on the pentagon.",
-    "claimed": true,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "toddler",
-      "learning"
-    ]
-  },
-  {
-    "id": 2,
-    "cat": "toys",
-    "img": "img/02.jpg",
-    "name": "Sesame Street number blocks 1–10",
-    "desc": "Ten chunky plastic numbers with the word spelled out and a character on each. Great for counting. The 6 sticker is worn.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "toddler",
-      "learning"
-    ]
-  },
-  {
-    "id": 3,
-    "cat": "toys",
-    "img": "img/03.jpg",
-    "name": "Wooden lacing beads",
-    "desc": "About 30 large wooden beads — cubes, cylinders, rounds — in six colors. Good for color sorting and threading.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "toddler",
-      "crafts"
-    ]
-  },
-  {
-    "id": 4,
-    "cat": "toys",
-    "img": "img/04.jpg",
-    "name": "CoComelon sing-along boombox",
-    "desc": "Toddler music player with corded microphone, song buttons, and carry handle.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "toddler",
-      "music"
-    ]
-  },
-  {
-    "id": 5,
-    "cat": "toys",
-    "img": "img/05.jpg",
-    "name": "Wooden log cabin building set",
-    "desc": "Notched wooden logs with green roof slats and red gable pieces, in a storage bin. Classic log-building fun.",
-    "claimed": true,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "kid-toys",
-      "building"
-    ]
-  },
-  {
-    "id": 6,
-    "cat": "toys",
-    "img": "img/06.jpg",
-    "name": "Pop beads jewelry kit",
-    "desc": "Big box of snap-together beads plus bracelet bands and rings. No string needed. In a lidded bin.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "kid-toys",
-      "crafts"
-    ]
-  },
-  {
-    "id": 7,
-    "cat": "toys",
-    "img": "img/07.jpg",
-    "name": "Play-Doh tools & molds",
-    "desc": "Bag of Play-Doh accessories: letter stampers, cutters, molds, extruder, and knife. Dough not included.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "kid-toys",
-      "crafts"
-    ]
-  },
-  {
-    "id": 8,
-    "cat": "toys",
-    "img": "img/08.jpg",
-    "name": "Wooden train town accessories",
-    "desc": "Fire station, police station, road signs, traffic lights, trees, people, and bridge supports. Works with wooden train tracks.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "kid-toys",
-      "trains"
-    ]
-  },
-  {
-    "id": 9,
-    "cat": "toys",
-    "img": "img/09.jpg",
-    "name": "Moana doll, Maui & canoe",
-    "desc": "Moana doll, Maui figure with hook, and sailing canoe with sail.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "kid-toys",
-      "dolls"
-    ]
-  },
-  {
-    "id": 10,
-    "cat": "wear",
-    "img": "img/10.jpg",
-    "name": "Checkered belt bag — new with tags",
-    "desc": "Red, blue, and cream checkered canvas fanny pack with zip pockets and adjustable strap. Never used.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "bags"
-    ]
-  },
-  {
-    "id": 11,
-    "cat": "home",
-    "img": "img/11.jpg",
-    "name": "Hand-painted nativity, 13 pieces",
-    "desc": "Large hand-painted nativity scene with stable, Holy Family, wise men, angel, shepherd, and animals. In original box. Note: some pieces are cracked or broken — could be glued or used for parts.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "christmas",
-      "decor"
-    ]
-  },
-  {
-    "id": 12,
-    "cat": "wear",
-    "img": "img/12.jpg",
-    "name": "Coach signature shoulder bag",
-    "desc": "Khaki signature-pattern hobo bag with metallic gold and silver leather stripes and a zip top.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "bags"
-    ]
-  },
-  {
-    "id": 13,
-    "cat": "wear",
-    "img": "img/13.jpg",
-    "name": "Outdoor shoes — size 6",
-    "desc": "Outdoor shoes with quick-lace system, taupe and grey. Size 6. Only worn twice — like new.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "shoes",
-      "outdoor"
-    ]
-  },
-  {
-    "id": 14,
-    "cat": "home",
-    "img": "img/14.jpg",
-    "name": "Ironing board",
-    "desc": "Full-size folding ironing board with light blue cover.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "household",
-      "laundry"
-    ]
-  },
-  {
-    "id": 15,
-    "cat": "kitchen",
-    "img": "img/15.jpg",
-    "name": "Stanley classic thermos, 2 qt",
-    "desc": "Stanley 100-year classic vacuum bottle with cup lid and fold-down handle. 2 qt / 1.9 L. Some scuffs on the green finish.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "drinkware",
-      "outdoor"
-    ]
-  },
-  {
-    "id": 16,
-    "cat": "kitchen",
-    "img": "img/16.jpg",
-    "name": "Wooden tofu mold kit — new",
-    "desc": "Cypress wood tofu press (1.2 L) from Taiwan: base, lid and 4 side boards, plus pressing cloth, one packet of coagulant and sandpaper. Unused, in box with instructions (Chinese).",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "asian-cooking"
-    ]
-  },
-  {
-    "id": 17,
-    "cat": "kitchen",
-    "img": "img/17.jpg",
-    "name": "Watermelon slicer",
-    "desc": "Crofton round watermelon/melon slicer with stainless blades and two handles. Cuts 12 wedges at once.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "kitchen-tools",
-      "fruit"
-    ]
-  },
-  {
-    "id": 18,
-    "cat": "kitchen",
-    "img": "img/18.jpg",
-    "name": "French rolling pin",
-    "desc": "Tapered wooden rolling pin, about 20 inches. Great for dumpling wrappers, pie crust and noodles.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "baking",
-      "asian-cooking"
-    ]
-  },
-  {
-    "id": 19,
-    "cat": "kitchen",
-    "img": "img/19.jpg",
-    "name": "Large mesh strainer",
-    "desc": "Fine stainless mesh strainer with wooden handle and pot hook. Good for rinsing, sifting or straining.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "cooking",
-      "kitchen-tools"
-    ]
-  },
-  {
-    "id": 20,
-    "cat": "kitchen",
-    "img": "img/20.jpg",
-    "name": "Wooden pastry mold",
-    "desc": "Hand-carved wooden mold with three floral cavities for mooncakes, cookies or rice cakes. Vintage, shows use.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "baking",
-      "asian-cooking"
-    ]
-  },
-  {
-    "id": 21,
-    "cat": "kitchen",
-    "img": "img/21.jpg",
-    "name": "Wire tongs with wood grips",
-    "desc": "Long stainless wire tongs with wooden handles, handy for frying, grilling or serving.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "cooking",
-      "kitchen-tools"
-    ]
-  },
-  {
-    "id": 22,
-    "cat": "kitchen",
-    "img": "img/22.jpg",
-    "name": "Wok ladle",
-    "desc": "Large steel ladle with wooden handle, a classic wok/soup ladle.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "asian-cooking",
-      "cooking"
-    ]
-  },
-  {
-    "id": 23,
-    "cat": "kitchen",
-    "img": "img/23.jpg",
-    "name": "Wire hot pot scoops (set of 10)",
-    "desc": "Set of 10 small wire-mesh scoops with twisted handles, perfect for hot pot or fishing out dumplings.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "asian-cooking"
-    ]
-  },
-  {
-    "id": 25,
-    "cat": "kitchen",
-    "img": "img/25.jpg",
-    "name": "OXO POP containers (2)",
-    "desc": "Two airtight push-button storage containers, 0.9 qt and 0.5 qt. Great for snacks, nuts or dry goods.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "food-storage"
-    ]
-  },
-  {
-    "id": 26,
-    "cat": "kitchen",
-    "img": "img/26.jpg",
-    "name": "Silicone funnels (2)",
-    "desc": "Two flexible silicone funnels, one large and one small.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "kitchen-tools"
-    ]
-  },
-  {
-    "id": 27,
-    "cat": "kitchen",
-    "img": "img/27.jpg",
-    "name": "Silicone basting brushes (2)",
-    "desc": "Two heat-safe silicone pastry/basting brushes, orange and yellow.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "baking"
-    ]
-  },
-  {
-    "id": 28,
-    "cat": "kitchen",
-    "img": "img/28.jpg",
-    "name": "Slow juicer",
-    "desc": "Compact mint-green masticating (slow) juicer with feed tube, pusher and two cups for juice and pulp.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "appliance",
-      "drinkware"
-    ]
-  },
-  {
-    "id": 29,
-    "cat": "kitchen",
-    "img": "img/29.jpg",
-    "name": "Calphalon loaf pan, 10\"",
-    "desc": "Calphalon 10-inch nonstick loaf pan for bread and pound cake.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "baking"
-    ]
-  },
-  {
-    "id": 30,
-    "cat": "kitchen",
-    "img": "img/30.jpg",
-    "name": "Small loaf pan",
-    "desc": "Small nonstick loaf pan, good for mini breads or meatloaf.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "baking"
-    ]
-  },
-  {
-    "id": 31,
-    "cat": "kitchen",
-    "img": "img/31.jpg",
-    "name": "Bench scraper",
-    "desc": "Stainless dough/bench scraper with ruler edge and measurement chart, rubber grip.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "baking"
-    ]
-  },
-  {
-    "id": 32,
-    "cat": "kitchen",
-    "img": "img/32.jpg",
-    "name": "Long cooking chopsticks",
-    "desc": "Two pairs of long wooden cooking chopsticks and one pair of stainless steel chopsticks.",
-    "claimed": false,
-    "posted": "2026-11-28",
-    "tags": [
-      "asian-cooking"
-    ]
-  },
-  {
-    "id": 33,
-    "cat": "kitchen",
-    "img": "img/33.jpg",
-    "name": "Fish tea infuser — new",
-    "desc": "Crofton stainless mesh tea ball with a cute blue fish that hangs on the cup. New in package.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "tea-coffee"
-    ]
-  },
-  {
-    "id": 34,
-    "cat": "kitchen",
-    "img": "img/34.jpg",
-    "name": "Potato masher",
-    "desc": "Stainless wire potato masher with black grip handle.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "cooking",
-      "kitchen-tools"
-    ]
-  },
-  {
-    "id": 35,
-    "cat": "kitchen",
-    "img": "img/35.jpg",
-    "name": "Henckels paring knives (4)",
-    "desc": "Four Zwilling J.A. Henckels Twin Gourmet small paring/utility knives, made in Spain.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "knives",
-      "kitchen-tools"
-    ]
-  },
-  {
-    "id": 36,
-    "cat": "kitchen",
-    "img": "img/36.jpg",
-    "name": "Pyrex 9×13 baking dish",
-    "desc": "Pyrex glass baking dish, 9×13 in, 3 qt. Made in USA. Microwave and oven safe.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "baking",
-      "cooking"
-    ]
-  },
-  {
-    "id": 37,
-    "cat": "kitchen",
-    "img": "img/37.jpg",
-    "name": "IKEA PÅLYCKE clip-on rack — new",
-    "desc": "IKEA PÅLYCKE clip-on shelf basket/rack in white. New in sealed bag.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "household",
-      "food-storage"
-    ]
-  },
-  {
-    "id": 38,
-    "cat": "kitchen",
-    "img": "img/38.jpg",
-    "name": "Balloon whisk",
-    "desc": "Stainless steel whisk, about 10 inches, with hanging loop.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-28",
-    "tags": [
-      "baking"
-    ]
-  },
-  {
-    "id": 39,
-    "cat": "kitchen",
-    "img": "img/39.jpg",
-    "name": "Electric takoyaki & griddle set",
-    "desc": "Tabletop electric grill with three plates: 24-hole takoyaki plate, 6-round pancake plate and a flat griddle. Comes with 2 wooden spatulas and 2 turning picks.",
-    "claimed": false,
-    "posted": "2026-11-30",
-    "picked": true,
-    "tags": [
-      "asian-cooking",
-      "appliance"
-    ]
-  },
-  {
-    "id": 40,
-    "cat": "kitchen",
-    "img": "img/40.jpg",
-    "name": "Ceramic soup pot with lid",
-    "desc": "Cream clay pot with hand-painted vegetables and two side handles. Good for soups and slow stews.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "cooking",
-      "asian-cooking"
-    ]
-  },
-  {
-    "id": 41,
-    "cat": "kitchen",
-    "img": "img/41.jpg",
-    "name": "Luminarc glass pitchers (2)",
-    "desc": "Two ribbed glass fridge jugs with white lids, 1.7 L each. Great for water, tea or juice.",
-    "claimed": false,
-    "posted": "2026-11-30",
-    "picked": true,
-    "tags": [
-      "drinkware",
-      "serving"
-    ]
-  },
-  {
-    "id": 42,
-    "cat": "kitchen",
-    "img": "img/42.jpg",
-    "name": "Cast iron skillet, red handle",
-    "desc": "Heavy cast iron frying pan with red enamel handle, helper handle and two pour spouts.",
-    "claimed": false,
-    "posted": "2026-11-30",
-    "tags": [
-      "cooking"
-    ]
-  },
-  {
-    "id": 43,
-    "cat": "baby",
-    "img": "img/43.jpg",
-    "name": "Retractable baby gates (set of 2)",
-    "desc": "Two white retractable safety gates, given together as a set. In packaging with instructions.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "baby",
-      "safety"
-    ]
-  },
-  {
-    "id": 44,
-    "cat": "outdoor",
-    "img": "img/44.jpg",
-    "name": "Landscape staples, 120 pcs",
-    "desc": "Box of 6 × 1 inch galvanized steel garden staples (11 gauge) for landscape fabric, netting or edging.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "garden"
-    ]
-  },
-  {
-    "id": 45,
-    "cat": "baby",
-    "img": "img/45.jpg",
-    "name": "Graco car seat",
-    "desc": "Graco convertible car seat with 10-position harness and headrest, two cup holders, grey and black.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "baby",
-      "car"
-    ]
-  },
-  {
-    "id": 46,
-    "cat": "kitchen",
-    "img": "img/46.jpg",
-    "name": "Lazy Susan turntable (A)",
-    "desc": "Round turntable with a white rim and grippy grey top, 18 inches. Great for spices, sauces or the dinner table. One of two — each can be claimed separately.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "serving",
-      "household"
-    ]
-  },
-  {
-    "id": 47,
-    "cat": "kitchen",
-    "img": "img/47.jpg",
-    "name": "Lazy Susan turntable (B)",
-    "desc": "Round turntable with a white rim and grippy grey top, 18 inches. Great for spices, sauces or the dinner table. One of two — each can be claimed separately.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "serving",
-      "household"
-    ]
-  },
-  {
-    "id": 48,
-    "cat": "baby",
-    "img": "img/48.jpg",
-    "name": "Baby high chair",
-    "desc": "Brown high chair with white removable tray. Some crayon marks on the tray.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "baby"
-    ]
-  },
-  {
-    "id": 49,
-    "cat": "play",
-    "img": "img/49.jpg",
-    "name": "Little Tikes toddler basketball hoop",
-    "desc": "Kids' basketball hoop with green backboard, blue rim and net, and a weighted base. Note: the height can't be adjusted because the height-adjust click is broken.",
-    "claimed": false,
-    "posted": "2026-11-30",
-    "tags": [
-      "toddler",
-      "outdoor-play"
-    ]
-  },
-  {
-    "id": 50,
-    "cat": "play",
-    "img": "img/50.jpg",
-    "name": "Step2 lemonade stand with umbrella",
-    "desc": "Kids' play stand with umbrella, chalkboard front, cup holders and shelves. Some scratches on the umbrella, but it still works fine.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "kid-toys",
-      "outdoor-play"
-    ]
-  },
-  {
-    "id": 51,
-    "cat": "play",
-    "img": "img/51.jpg",
-    "name": "Kids' bike, 16-inch wheels",
-    "desc": "Purple and silver NEXT bike with 16-inch wheels, hand brakes and kickstand.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "kid-toys",
-      "outdoor-play",
-      "bikes"
-    ]
-  },
-  {
-    "id": 52,
-    "cat": "kitchen",
-    "img": "img/52.jpg",
-    "name": "Wooden serving tray",
-    "desc": "Large wood-framed serving tray with cut-out handles and a white base. The base shows some stains and wear.",
-    "claimed": false,
-    "posted": "2026-11-30",
-    "tags": [
-      "serving",
-      "decor"
-    ]
-  },
-  {
-    "id": 53,
-    "cat": "play",
-    "img": "img/53.jpg",
-    "name": "Little Tikes toddler slide",
-    "desc": "Blue toddler slide with green handles and a wavy chute. Works indoors or out. Clear tape covers the seams along the sides so little fingers don't get pinched.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-11-30",
-    "tags": [
-      "toddler",
-      "outdoor-play"
-    ]
-  },
-  {
-    "id": 54,
-    "cat": "home",
-    "img": "img/54.jpg",
-    "imgs": [
-      "img/54b.jpg"
-    ],
-    "name": "Swivel Straight Christmas tree stand",
-    "desc": "Green one-piece tree stand for real trees, with a water bowl and grips that hold the trunk. Fits under the tree skirt. Some dust and scuffs.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "christmas"
-    ]
-  },
-  {
-    "id": 55,
-    "cat": "outdoor",
-    "img": "img/55.jpg",
-    "name": "Seed starting tray, 16 cells",
-    "desc": "Clear tray with 16 green square cells that have drainage holes, on a dark base tray. Good for starting vegetables or flowers indoors. Needs a rinse.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "garden"
-    ]
-  },
-  {
-    "id": 56,
-    "cat": "outdoor",
-    "img": "img/56.jpg",
-    "imgs": [
-      "img/56b.jpg",
-      "img/56d.jpg",
-      "img/56c.jpg"
-    ],
-    "name": "Weed control fabric — new roll + partial roll",
-    "desc": "A new, sealed Vigoro Natural Weed Control Fabric roll (40 in × 36 ft), plus a partly used roll of black weed barrier fabric. For garden beds under soil or mulch. Photos show the label, both rolls, and a close-up of the fabric.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-12-01",
-    "tags": [
-      "garden"
-    ]
-  },
-  {
-    "id": 57,
-    "cat": "outdoor",
-    "img": "img/57.jpg",
-    "name": "Kids' sleeping bags (2)",
-    "desc": "Two kids' sleeping bags, one red and one yellow, each in a stuff sack with a mesh pocket and carry handle. The prints on the sacks are faded.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "camping",
-      "kid-gear"
-    ]
-  },
-  {
-    "id": 58,
-    "cat": "outdoor",
-    "img": "img/58.jpg",
-    "name": "Wooden steps with handrail",
-    "desc": "Freestanding three-step wooden stairs with a handrail on one side. Handy for a deck, porch or hot tub. Weathered but sturdy.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "outdoor",
-      "garden"
-    ]
-  },
-  {
-    "id": 59,
-    "cat": "outdoor",
-    "img": "img/59.jpg",
-    "imgs": [
-      "img/59b.jpg"
-    ],
-    "name": "Kids' folding camp chair — unicorn",
-    "desc": "Child-size folding chair with a unicorn face, armrests and a cup holder. Some dirt marks on the fabric — could use a wash. The shark chair (#60) can be claimed separately.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "camping",
-      "kid-gear"
-    ]
-  },
-  {
-    "id": 60,
-    "cat": "outdoor",
-    "img": "img/60.jpg",
-    "imgs": [
-      "img/59b.jpg"
-    ],
-    "name": "Kids' folding camp chair — shark",
-    "desc": "Child-size folding chair with a shark face and tail, armrests and a cup holder. Some wear on the fabric. The unicorn chair (#59) can be claimed separately.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-12-01",
-    "tags": [
-      "camping",
-      "kid-gear"
-    ]
-  },
-  {
-    "id": 61,
-    "cat": "outdoor",
-    "img": "img/61.jpg",
-    "name": "Portable potty for camping",
-    "desc": "Folding portable potty, good for camping. Has padded armrests, adjustable-height legs, a seat with lid and a removable bucket with cover. Folds flat into its original box for easy packing. Clean and in good shape.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "imgs": [
-      "img/61b.jpg",
-      "img/61c.jpg"
-    ],
-    "tags": [
-      "camping"
-    ]
-  },
-  {
-    "id": 62,
-    "cat": "outdoor",
-    "img": "img/62.jpg",
-    "name": "Folding campfire grill grate",
-    "desc": "Heavy-duty steel mesh grate with fold-out legs that stands over a campfire, for a pot, skillet or grilling. Legs fold flat for packing. Some surface rust on the mesh, normal for fire use.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-12-01",
-    "tags": [
-      "camping",
-      "cooking"
-    ]
-  },
-  {
-    "id": 63,
-    "cat": "outdoor",
-    "img": "img/63.jpg",
-    "name": "Portable pump shower for camping",
-    "desc": "Drop the pump into a bucket of water and shower anywhere: handheld shower head, long hose, pump with filter cover, plus a mounting clip and hook. Good for camping, rinsing kids, pets or gear.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "camping"
-    ]
-  },
-  {
-    "id": 64,
-    "cat": "toys",
-    "img": "img/64.jpg",
-    "name": "Toy travel mug with songs",
-    "desc": "Fisher-Price camo toy travel mug with ABC and 123 buttons that play songs and phrases. For about 6 months to 3 years.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "toddler",
-      "music"
-    ]
-  },
-  {
-    "id": 65,
-    "cat": "toys",
-    "img": "img/65.jpg",
-    "name": "Puppy learning backpack toy",
-    "desc": "Fisher-Price Smart Stages puppy backpack with pop-up peg buttons, shape buttons, alphabet and songs; the 1-2-3 switch grows with your child (about 6 months to 3 years). Some paint worn off the shape buttons.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "toddler",
-      "learning"
-    ]
-  },
-  {
-    "id": 66,
-    "cat": "toys",
-    "img": "img/66.jpg",
-    "name": "Priddy Books board book box set (7 books)",
-    "desc": "Seven sturdy board books in a slipcase: First Book of Colors, First 100 Words, First 100 Numbers, Numbers Colors Shapes, First 100 Animals, First Farm Words and First 100 Trucks. For about 0–3 years. Some wear on the spines.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "toddler",
-      "books",
-      "learning"
-    ]
-  },
-  {
-    "id": 67,
-    "cat": "kitchen",
-    "img": "img/67.jpg",
-    "name": "Zojirushi insulated lunch jar",
-    "desc": "Insulated lunch jar that keeps food warm; the insulation is very good. Comes with plastic stacking inner containers and lids and a black carry bag. It was used very often but hasn't been used for years.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "food-storage",
-      "school"
-    ]
-  },
-  {
-    "id": 68,
-    "cat": "outdoor",
-    "img": "img/68.jpg",
-    "name": "Battery LED lantern",
-    "desc": "Bronze-finish LED camping lantern with a hanging ring, good for power outages or camping. Needs lots of large-size batteries (not included).",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "camping",
-      "lighting"
-    ]
-  },
-  {
-    "id": 69,
-    "cat": "baby",
-    "img": "img/69.jpg",
-    "name": "Huggs hip seat baby carrier",
-    "desc": "Grey baby carrier with a built-in hip seat, padded shoulder straps, waist belt, sleep hood and zip storage pocket. Can be used with or without the hip seat. A small mark on the front pocket.",
-    "claimed": false,
-    "posted": "2026-12-01",
-    "tags": [
-      "baby"
-    ]
-  },
-  {
-    "id": 70,
-    "cat": "home",
-    "img": "img/70.jpg",
-    "name": "LED desk lamp, rose gold",
-    "desc": "Foldable LED desk lamp with a rose gold arm and white base. Touch controls with adjustable brightness. Comes with USB cable and wall plug.",
-    "claimed": false,
-    "picked": true,
-    "posted": "2026-12-01",
-    "tags": [
-      "lighting",
-      "study"
-    ]
-  },
-  {
-    "id": 71,
-    "cat": "home",
-    "img": "img/71.jpg",
-    "name": "Photo backdrop (blue/green screen) — new",
-    "desc": "Fabric background for photos, video calls or video editing, with ties for hanging. New and still sealed in its package.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "crafts",
-      "photo"
-    ]
-  },
-  {
-    "id": 72,
-    "cat": "play",
-    "img": "img/72.jpg",
-    "name": "Little Tikes toddler trampoline",
-    "desc": "Small indoor/outdoor trampoline with a padded blue cover and a foam-wrapped handlebar to hold while bouncing. A little stain and some marker on the cover.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "toddler",
-      "outdoor-play"
-    ]
-  },
-  {
-    "id": 73,
-    "cat": "outdoor",
-    "img": "img/73.jpg",
-    "imgs": [
-      "img/73b.jpg",
-      "img/73c.jpg"
-    ],
-    "name": "Bamboo yard torches (2) + citronella torch fuel",
-    "desc": "Two bamboo yard torches, about 57 inches tall, each with a wick and snuffer cap. One is still new in its wrap. Comes with a 50 oz bottle of citronella-scented torch fuel. For outdoor use only.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "garden",
-      "outdoor"
-    ]
-  },
-  {
-    "id": 74,
-    "cat": "home",
-    "img": "img/74.jpg",
-    "name": "Black & Decker corded drill/driver (1 of 2)",
-    "desc": "Black & Decker 5.2 amp corded electric drill and driver with a keyless chuck. Works with any standard outlet. Accessories not included.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "diy-tools"
-    ]
-  },
-  {
-    "id": 75,
-    "cat": "home",
-    "img": "img/75.jpg",
-    "name": "Black & Decker corded drill/driver (2 of 2)",
-    "desc": "Black & Decker 5.2 amp corded electric drill and driver with a keyless chuck. Works with any standard outlet. Accessories not included.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "diy-tools"
-    ]
-  },
-  {
-    "id": 76,
-    "cat": "play",
-    "img": "img/76.jpg",
-    "name": "Men's roller skates, size 9",
-    "desc": "Black lace-up quad roller skates with blue toe stops. Men's size 9. Only used once or twice.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "skating",
-      "outdoor"
-    ]
-  },
-  {
-    "id": 77,
-    "cat": "play",
-    "img": "img/77.jpg",
-    "name": "Women's roller skates, size 6",
-    "desc": "White lace-up quad roller skates with pink wheels. Women's size 6. Only used once or twice.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "skating",
-      "outdoor"
-    ]
-  },
-  {
-    "id": 78,
-    "cat": "wear",
-    "img": "img/78.jpg",
-    "name": "Plush dinosaur hoods (4)",
-    "desc": "Four soft plush dinosaur hoods with big eyes and green spikes, two cream and two brown, with drawstrings. Two adult size and two kids size.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "kid-gear",
-      "winter"
-    ]
-  },
-  {
-    "id": 79,
-    "cat": "wear",
-    "img": "img/79.jpg",
-    "name": "Girls' winter gloves, ages 5-8",
-    "desc": "Pink and purple insulated winter gloves with reflective trim and elastic cuffs. For girls 5-8 yrs old.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "kid-gear",
-      "winter"
-    ]
-  },
-  {
-    "id": 80,
-    "cat": "play",
-    "img": "img/80.jpg",
-    "name": "Kids' ski training set: harness + 2 Edgie Wedgies",
-    "desc": "Gear for teaching little kids to ski: a pink ski harness with a lift handle, gray leash straps, and a mesh carry bag. Also comes with two Edgie Wedgie ski tip connectors, one still new in its package.",
-    "claimed": false,
-    "posted": "2026-12-02",
-    "tags": [
-      "winter",
-      "kid-gear",
-      "ski"
-    ]
-  },
-  {
-    "id": 81,
-    "cat": "play",
-    "img": "img/81.jpg",
-    "name": "Kids' snow sled with seat",
-    "desc": "Red plastic toddler sled with a molded seat, safety strap, and pull rope. Ready for the next snow day.",
-    "claimed": false,
-    "posted": "2026-12-03",
-    "tags": [
-      "winter",
-      "outdoor-play",
-      "toddler"
-    ]
-  }
+ {
+  "id": 1,
+  "cat": "toys",
+  "img": "img/01.jpg",
+  "name": "Melissa & Doug shapes peg puzzle",
+  "desc": "Wooden chunky puzzle with 8 shapes (circle, oval, square, rectangle, triangle, diamond, pentagon, octagon) and big knobs for little hands. Some wear on the pentagon.",
+  "claimed": true,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "toddler",
+   "learning"
+  ]
+ },
+ {
+  "id": 2,
+  "cat": "toys",
+  "img": "img/02.jpg",
+  "name": "Sesame Street number blocks 1–10",
+  "desc": "Ten chunky plastic numbers with the word spelled out and a character on each. Great for counting. The 6 sticker is worn.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "toddler",
+   "learning"
+  ]
+ },
+ {
+  "id": 3,
+  "cat": "toys",
+  "img": "img/03.jpg",
+  "name": "Wooden lacing beads",
+  "desc": "About 30 large wooden beads — cubes, cylinders, rounds — in six colors. Good for color sorting and threading.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "toddler",
+   "crafts"
+  ]
+ },
+ {
+  "id": 4,
+  "cat": "toys",
+  "img": "img/04.jpg",
+  "name": "CoComelon sing-along boombox",
+  "desc": "Toddler music player with corded microphone, song buttons, and carry handle.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "toddler",
+   "music"
+  ]
+ },
+ {
+  "id": 5,
+  "cat": "toys",
+  "img": "img/05.jpg",
+  "name": "Wooden log cabin building set",
+  "desc": "Notched wooden logs with green roof slats and red gable pieces, in a storage bin. Classic log-building fun.",
+  "claimed": true,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "kid-toys",
+   "building"
+  ]
+ },
+ {
+  "id": 6,
+  "cat": "toys",
+  "img": "img/06.jpg",
+  "name": "Pop beads jewelry kit",
+  "desc": "Big box of snap-together beads plus bracelet bands and rings. No string needed. In a lidded bin.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "kid-toys",
+   "crafts"
+  ]
+ },
+ {
+  "id": 7,
+  "cat": "toys",
+  "img": "img/07.jpg",
+  "name": "Play-Doh tools & molds",
+  "desc": "Bag of Play-Doh accessories: letter stampers, cutters, molds, extruder, and knife. Dough not included.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "kid-toys",
+   "crafts"
+  ]
+ },
+ {
+  "id": 8,
+  "cat": "toys",
+  "img": "img/08.jpg",
+  "name": "Wooden train town accessories",
+  "desc": "Fire station, police station, road signs, traffic lights, trees, people, and bridge supports. Works with wooden train tracks.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "kid-toys",
+   "trains"
+  ]
+ },
+ {
+  "id": 9,
+  "cat": "toys",
+  "img": "img/09.jpg",
+  "name": "Moana doll, Maui & canoe",
+  "desc": "Moana doll, Maui figure with hook, and sailing canoe with sail.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "kid-toys",
+   "dolls"
+  ]
+ },
+ {
+  "id": 10,
+  "cat": "wear",
+  "img": "img/10.jpg",
+  "name": "Checkered belt bag — new with tags",
+  "desc": "Red, blue, and cream checkered canvas fanny pack with zip pockets and adjustable strap. Never used.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "bags"
+  ]
+ },
+ {
+  "id": 11,
+  "cat": "home",
+  "img": "img/11.jpg",
+  "name": "Hand-painted nativity, 13 pieces",
+  "desc": "Large hand-painted nativity scene with stable, Holy Family, wise men, angel, shepherd, and animals. In original box. Note: some pieces are cracked or broken — could be glued or used for parts.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "christmas",
+   "decor"
+  ]
+ },
+ {
+  "id": 12,
+  "cat": "wear",
+  "img": "img/12.jpg",
+  "name": "Coach signature shoulder bag",
+  "desc": "Khaki signature-pattern hobo bag with metallic gold and silver leather stripes and a zip top.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "bags"
+  ]
+ },
+ {
+  "id": 13,
+  "cat": "wear",
+  "img": "img/13.jpg",
+  "name": "Outdoor shoes — size 6",
+  "desc": "Outdoor shoes with quick-lace system, taupe and grey. Size 6. Only worn twice — like new.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "shoes",
+   "outdoor"
+  ]
+ },
+ {
+  "id": 14,
+  "cat": "home",
+  "img": "img/14.jpg",
+  "name": "Ironing board",
+  "desc": "Full-size folding ironing board with light blue cover.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "household",
+   "laundry"
+  ]
+ },
+ {
+  "id": 15,
+  "cat": "kitchen",
+  "img": "img/15.jpg",
+  "name": "Stanley classic thermos, 2 qt",
+  "desc": "Stanley 100-year classic vacuum bottle with cup lid and fold-down handle. 2 qt / 1.9 L. Some scuffs on the green finish.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "drinkware",
+   "outdoor"
+  ]
+ },
+ {
+  "id": 16,
+  "cat": "kitchen",
+  "img": "img/16.jpg",
+  "name": "Wooden tofu mold kit — new",
+  "desc": "Cypress wood tofu press (1.2 L) from Taiwan: base, lid and 4 side boards, plus pressing cloth, one packet of coagulant and sandpaper. Unused, in box with instructions (Chinese).",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "asian-cooking"
+  ]
+ },
+ {
+  "id": 17,
+  "cat": "kitchen",
+  "img": "img/17.jpg",
+  "name": "Watermelon slicer",
+  "desc": "Crofton round watermelon/melon slicer with stainless blades and two handles. Cuts 12 wedges at once.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "kitchen-tools",
+   "fruit"
+  ]
+ },
+ {
+  "id": 18,
+  "cat": "kitchen",
+  "img": "img/18.jpg",
+  "name": "French rolling pin",
+  "desc": "Tapered wooden rolling pin, about 20 inches. Great for dumpling wrappers, pie crust and noodles.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "baking",
+   "asian-cooking"
+  ]
+ },
+ {
+  "id": 19,
+  "cat": "kitchen",
+  "img": "img/19.jpg",
+  "name": "Large mesh strainer",
+  "desc": "Fine stainless mesh strainer with wooden handle and pot hook. Good for rinsing, sifting or straining.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "cooking",
+   "kitchen-tools"
+  ]
+ },
+ {
+  "id": 20,
+  "cat": "kitchen",
+  "img": "img/20.jpg",
+  "name": "Wooden pastry mold",
+  "desc": "Hand-carved wooden mold with three floral cavities for mooncakes, cookies or rice cakes. Vintage, shows use.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "baking",
+   "asian-cooking"
+  ]
+ },
+ {
+  "id": 21,
+  "cat": "kitchen",
+  "img": "img/21.jpg",
+  "name": "Wire tongs with wood grips",
+  "desc": "Long stainless wire tongs with wooden handles, handy for frying, grilling or serving.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "cooking",
+   "kitchen-tools"
+  ]
+ },
+ {
+  "id": 22,
+  "cat": "kitchen",
+  "img": "img/22.jpg",
+  "name": "Wok ladle",
+  "desc": "Large steel ladle with wooden handle, a classic wok/soup ladle.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "asian-cooking",
+   "cooking"
+  ]
+ },
+ {
+  "id": 23,
+  "cat": "kitchen",
+  "img": "img/23.jpg",
+  "name": "Wire hot pot scoops (set of 10)",
+  "desc": "Set of 10 small wire-mesh scoops with twisted handles, perfect for hot pot or fishing out dumplings.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "asian-cooking"
+  ]
+ },
+ {
+  "id": 25,
+  "cat": "kitchen",
+  "img": "img/25.jpg",
+  "name": "OXO POP containers (2)",
+  "desc": "Two airtight push-button storage containers, 0.9 qt and 0.5 qt. Great for snacks, nuts or dry goods.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "food-storage"
+  ]
+ },
+ {
+  "id": 26,
+  "cat": "kitchen",
+  "img": "img/26.jpg",
+  "name": "Silicone funnels (2)",
+  "desc": "Two flexible silicone funnels, one large and one small.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "kitchen-tools"
+  ]
+ },
+ {
+  "id": 27,
+  "cat": "kitchen",
+  "img": "img/27.jpg",
+  "name": "Silicone basting brushes (2)",
+  "desc": "Two heat-safe silicone pastry/basting brushes, orange and yellow.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "baking"
+  ]
+ },
+ {
+  "id": 28,
+  "cat": "kitchen",
+  "img": "img/28.jpg",
+  "name": "Slow juicer",
+  "desc": "Compact mint-green masticating (slow) juicer with feed tube, pusher and two cups for juice and pulp.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "appliance",
+   "drinkware"
+  ]
+ },
+ {
+  "id": 29,
+  "cat": "kitchen",
+  "img": "img/29.jpg",
+  "name": "Calphalon loaf pan, 10\"",
+  "desc": "Calphalon 10-inch nonstick loaf pan for bread and pound cake.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "baking"
+  ]
+ },
+ {
+  "id": 30,
+  "cat": "kitchen",
+  "img": "img/30.jpg",
+  "name": "Small loaf pan",
+  "desc": "Small nonstick loaf pan, good for mini breads or meatloaf.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "baking"
+  ]
+ },
+ {
+  "id": 31,
+  "cat": "kitchen",
+  "img": "img/31.jpg",
+  "name": "Bench scraper",
+  "desc": "Stainless dough/bench scraper with ruler edge and measurement chart, rubber grip.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "baking"
+  ]
+ },
+ {
+  "id": 32,
+  "cat": "kitchen",
+  "img": "img/32.jpg",
+  "name": "Long cooking chopsticks",
+  "desc": "Two pairs of long wooden cooking chopsticks and one pair of stainless steel chopsticks.",
+  "claimed": false,
+  "posted": "2026-11-28",
+  "tags": [
+   "asian-cooking"
+  ]
+ },
+ {
+  "id": 33,
+  "cat": "kitchen",
+  "img": "img/33.jpg",
+  "name": "Fish tea infuser — new",
+  "desc": "Crofton stainless mesh tea ball with a cute blue fish that hangs on the cup. New in package.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "tea-coffee"
+  ]
+ },
+ {
+  "id": 34,
+  "cat": "kitchen",
+  "img": "img/34.jpg",
+  "name": "Potato masher",
+  "desc": "Stainless wire potato masher with black grip handle.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "cooking",
+   "kitchen-tools"
+  ]
+ },
+ {
+  "id": 35,
+  "cat": "kitchen",
+  "img": "img/35.jpg",
+  "name": "Henckels paring knives (4)",
+  "desc": "Four Zwilling J.A. Henckels Twin Gourmet small paring/utility knives, made in Spain.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "knives",
+   "kitchen-tools"
+  ]
+ },
+ {
+  "id": 36,
+  "cat": "kitchen",
+  "img": "img/36.jpg",
+  "name": "Pyrex 9×13 baking dish",
+  "desc": "Pyrex glass baking dish, 9×13 in, 3 qt. Made in USA. Microwave and oven safe.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "baking",
+   "cooking"
+  ]
+ },
+ {
+  "id": 37,
+  "cat": "kitchen",
+  "img": "img/37.jpg",
+  "name": "IKEA PÅLYCKE clip-on rack — new",
+  "desc": "IKEA PÅLYCKE clip-on shelf basket/rack in white. New in sealed bag.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "household",
+   "food-storage"
+  ]
+ },
+ {
+  "id": 38,
+  "cat": "kitchen",
+  "img": "img/38.jpg",
+  "name": "Balloon whisk",
+  "desc": "Stainless steel whisk, about 10 inches, with hanging loop.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-28",
+  "tags": [
+   "baking"
+  ]
+ },
+ {
+  "id": 39,
+  "cat": "kitchen",
+  "img": "img/39.jpg",
+  "name": "Electric takoyaki & griddle set",
+  "desc": "Tabletop electric grill with three plates: 24-hole takoyaki plate, 6-round pancake plate and a flat griddle. Comes with 2 wooden spatulas and 2 turning picks.",
+  "claimed": false,
+  "posted": "2026-11-30",
+  "picked": true,
+  "tags": [
+   "asian-cooking",
+   "appliance"
+  ]
+ },
+ {
+  "id": 40,
+  "cat": "kitchen",
+  "img": "img/40.jpg",
+  "name": "Ceramic soup pot with lid",
+  "desc": "Cream clay pot with hand-painted vegetables and two side handles. Good for soups and slow stews.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "cooking",
+   "asian-cooking"
+  ]
+ },
+ {
+  "id": 41,
+  "cat": "kitchen",
+  "img": "img/41.jpg",
+  "name": "Luminarc glass pitchers (2)",
+  "desc": "Two ribbed glass fridge jugs with white lids, 1.7 L each. Great for water, tea or juice.",
+  "claimed": false,
+  "posted": "2026-11-30",
+  "picked": true,
+  "tags": [
+   "drinkware",
+   "serving"
+  ]
+ },
+ {
+  "id": 42,
+  "cat": "kitchen",
+  "img": "img/42.jpg",
+  "name": "Cast iron skillet, red handle",
+  "desc": "Heavy cast iron frying pan with red enamel handle, helper handle and two pour spouts.",
+  "claimed": false,
+  "posted": "2026-11-30",
+  "tags": [
+   "cooking"
+  ]
+ },
+ {
+  "id": 43,
+  "cat": "baby",
+  "img": "img/43.jpg",
+  "name": "Retractable baby gates (set of 2)",
+  "desc": "Two white retractable safety gates, given together as a set. In packaging with instructions.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "baby",
+   "safety"
+  ]
+ },
+ {
+  "id": 44,
+  "cat": "outdoor",
+  "img": "img/44.jpg",
+  "name": "Landscape staples, 120 pcs",
+  "desc": "Box of 6 × 1 inch galvanized steel garden staples (11 gauge) for landscape fabric, netting or edging.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "garden"
+  ]
+ },
+ {
+  "id": 45,
+  "cat": "baby",
+  "img": "img/45.jpg",
+  "name": "Graco car seat",
+  "desc": "Graco convertible car seat with 10-position harness and headrest, two cup holders, grey and black.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "baby",
+   "car"
+  ]
+ },
+ {
+  "id": 46,
+  "cat": "kitchen",
+  "img": "img/46.jpg",
+  "name": "Lazy Susan turntable (A)",
+  "desc": "Round turntable with a white rim and grippy grey top, 18 inches. Great for spices, sauces or the dinner table. One of two — each can be claimed separately.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "serving",
+   "household"
+  ]
+ },
+ {
+  "id": 47,
+  "cat": "kitchen",
+  "img": "img/47.jpg",
+  "name": "Lazy Susan turntable (B)",
+  "desc": "Round turntable with a white rim and grippy grey top, 18 inches. Great for spices, sauces or the dinner table. One of two — each can be claimed separately.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "serving",
+   "household"
+  ]
+ },
+ {
+  "id": 48,
+  "cat": "baby",
+  "img": "img/48.jpg",
+  "name": "Baby high chair",
+  "desc": "Brown high chair with white removable tray. Some crayon marks on the tray.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "baby"
+  ]
+ },
+ {
+  "id": 49,
+  "cat": "play",
+  "img": "img/49.jpg",
+  "name": "Little Tikes toddler basketball hoop",
+  "desc": "Kids' basketball hoop with green backboard, blue rim and net, and a weighted base. Note: the height can't be adjusted because the height-adjust click is broken.",
+  "claimed": false,
+  "posted": "2026-11-30",
+  "tags": [
+   "toddler",
+   "outdoor-play"
+  ]
+ },
+ {
+  "id": 50,
+  "cat": "play",
+  "img": "img/50.jpg",
+  "name": "Step2 lemonade stand with umbrella",
+  "desc": "Kids' play stand with umbrella, chalkboard front, cup holders and shelves. Some scratches on the umbrella, but it still works fine.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "kid-toys",
+   "outdoor-play"
+  ]
+ },
+ {
+  "id": 51,
+  "cat": "play",
+  "img": "img/51.jpg",
+  "name": "Kids' bike, 16-inch wheels",
+  "desc": "Purple and silver NEXT bike with 16-inch wheels, hand brakes and kickstand.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "kid-toys",
+   "outdoor-play",
+   "bikes"
+  ]
+ },
+ {
+  "id": 52,
+  "cat": "kitchen",
+  "img": "img/52.jpg",
+  "name": "Wooden serving tray",
+  "desc": "Large wood-framed serving tray with cut-out handles and a white base. The base shows some stains and wear.",
+  "claimed": false,
+  "posted": "2026-11-30",
+  "tags": [
+   "serving",
+   "decor"
+  ]
+ },
+ {
+  "id": 53,
+  "cat": "play",
+  "img": "img/53.jpg",
+  "name": "Little Tikes toddler slide",
+  "desc": "Blue toddler slide with green handles and a wavy chute. Works indoors or out. Clear tape covers the seams along the sides so little fingers don't get pinched.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-11-30",
+  "tags": [
+   "toddler",
+   "outdoor-play"
+  ]
+ },
+ {
+  "id": 54,
+  "cat": "home",
+  "img": "img/54.jpg",
+  "imgs": [
+   "img/54b.jpg"
+  ],
+  "name": "Swivel Straight Christmas tree stand",
+  "desc": "Green one-piece tree stand for real trees, with a water bowl and grips that hold the trunk. Fits under the tree skirt. Some dust and scuffs.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "christmas"
+  ]
+ },
+ {
+  "id": 55,
+  "cat": "outdoor",
+  "img": "img/55.jpg",
+  "name": "Seed starting tray, 16 cells",
+  "desc": "Clear tray with 16 green square cells that have drainage holes, on a dark base tray. Good for starting vegetables or flowers indoors. Needs a rinse.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "garden"
+  ]
+ },
+ {
+  "id": 56,
+  "cat": "outdoor",
+  "img": "img/56.jpg",
+  "imgs": [
+   "img/56b.jpg",
+   "img/56d.jpg",
+   "img/56c.jpg"
+  ],
+  "name": "Weed control fabric — new roll + partial roll",
+  "desc": "A new, sealed Vigoro Natural Weed Control Fabric roll (40 in × 36 ft), plus a partly used roll of black weed barrier fabric. For garden beds under soil or mulch. Photos show the label, both rolls, and a close-up of the fabric.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-12-01",
+  "tags": [
+   "garden"
+  ]
+ },
+ {
+  "id": 57,
+  "cat": "outdoor",
+  "img": "img/57.jpg",
+  "name": "Kids' sleeping bags (2)",
+  "desc": "Two kids' sleeping bags, one red and one yellow, each in a stuff sack with a mesh pocket and carry handle. The prints on the sacks are faded.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "camping",
+   "kid-gear"
+  ]
+ },
+ {
+  "id": 58,
+  "cat": "outdoor",
+  "img": "img/58.jpg",
+  "name": "Wooden steps with handrail",
+  "desc": "Freestanding three-step wooden stairs with a handrail on one side. Handy for a deck, porch or hot tub. Weathered but sturdy.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "outdoor",
+   "garden"
+  ]
+ },
+ {
+  "id": 59,
+  "cat": "outdoor",
+  "img": "img/59.jpg",
+  "imgs": [
+   "img/59b.jpg"
+  ],
+  "name": "Kids' folding camp chair — unicorn",
+  "desc": "Child-size folding chair with a unicorn face, armrests and a cup holder. Some dirt marks on the fabric — could use a wash. The shark chair (#60) can be claimed separately.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "camping",
+   "kid-gear"
+  ]
+ },
+ {
+  "id": 60,
+  "cat": "outdoor",
+  "img": "img/60.jpg",
+  "imgs": [
+   "img/59b.jpg"
+  ],
+  "name": "Kids' folding camp chair — shark",
+  "desc": "Child-size folding chair with a shark face and tail, armrests and a cup holder. Some wear on the fabric. The unicorn chair (#59) can be claimed separately.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-12-01",
+  "tags": [
+   "camping",
+   "kid-gear"
+  ]
+ },
+ {
+  "id": 61,
+  "cat": "outdoor",
+  "img": "img/61.jpg",
+  "name": "Portable potty for camping",
+  "desc": "Folding portable potty, good for camping. Has padded armrests, adjustable-height legs, a seat with lid and a removable bucket with cover. Folds flat into its original box for easy packing. Clean and in good shape.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "imgs": [
+   "img/61b.jpg",
+   "img/61c.jpg"
+  ],
+  "tags": [
+   "camping"
+  ]
+ },
+ {
+  "id": 62,
+  "cat": "outdoor",
+  "img": "img/62.jpg",
+  "name": "Folding campfire grill grate",
+  "desc": "Heavy-duty steel mesh grate with fold-out legs that stands over a campfire, for a pot, skillet or grilling. Legs fold flat for packing. Some surface rust on the mesh, normal for fire use.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-12-01",
+  "tags": [
+   "camping",
+   "cooking"
+  ]
+ },
+ {
+  "id": 63,
+  "cat": "outdoor",
+  "img": "img/63.jpg",
+  "name": "Portable pump shower for camping",
+  "desc": "Drop the pump into a bucket of water and shower anywhere: handheld shower head, long hose, pump with filter cover, plus a mounting clip and hook. Good for camping, rinsing kids, pets or gear.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "camping"
+  ]
+ },
+ {
+  "id": 64,
+  "cat": "toys",
+  "img": "img/64.jpg",
+  "name": "Toy travel mug with songs",
+  "desc": "Fisher-Price camo toy travel mug with ABC and 123 buttons that play songs and phrases. For about 6 months to 3 years.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "toddler",
+   "music"
+  ]
+ },
+ {
+  "id": 65,
+  "cat": "toys",
+  "img": "img/65.jpg",
+  "name": "Puppy learning backpack toy",
+  "desc": "Fisher-Price Smart Stages puppy backpack with pop-up peg buttons, shape buttons, alphabet and songs; the 1-2-3 switch grows with your child (about 6 months to 3 years). Some paint worn off the shape buttons.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "toddler",
+   "learning"
+  ]
+ },
+ {
+  "id": 66,
+  "cat": "toys",
+  "img": "img/66.jpg",
+  "name": "Priddy Books board book box set (7 books)",
+  "desc": "Seven sturdy board books in a slipcase: First Book of Colors, First 100 Words, First 100 Numbers, Numbers Colors Shapes, First 100 Animals, First Farm Words and First 100 Trucks. For about 0–3 years. Some wear on the spines.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "toddler",
+   "books",
+   "learning"
+  ]
+ },
+ {
+  "id": 67,
+  "cat": "kitchen",
+  "img": "img/67.jpg",
+  "name": "Zojirushi insulated lunch jar",
+  "desc": "Insulated lunch jar that keeps food warm; the insulation is very good. Comes with plastic stacking inner containers and lids and a black carry bag. It was used very often but hasn't been used for years.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "food-storage",
+   "school"
+  ]
+ },
+ {
+  "id": 68,
+  "cat": "outdoor",
+  "img": "img/68.jpg",
+  "name": "Battery LED lantern",
+  "desc": "Bronze-finish LED camping lantern with a hanging ring, good for power outages or camping. Needs lots of large-size batteries (not included).",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "camping",
+   "lighting"
+  ]
+ },
+ {
+  "id": 69,
+  "cat": "baby",
+  "img": "img/69.jpg",
+  "name": "Huggs hip seat baby carrier",
+  "desc": "Grey baby carrier with a built-in hip seat, padded shoulder straps, waist belt, sleep hood and zip storage pocket. Can be used with or without the hip seat. A small mark on the front pocket.",
+  "claimed": false,
+  "posted": "2026-12-01",
+  "tags": [
+   "baby"
+  ]
+ },
+ {
+  "id": 70,
+  "cat": "home",
+  "img": "img/70.jpg",
+  "name": "LED desk lamp, rose gold",
+  "desc": "Foldable LED desk lamp with a rose gold arm and white base. Touch controls with adjustable brightness. Comes with USB cable and wall plug.",
+  "claimed": false,
+  "picked": true,
+  "posted": "2026-12-01",
+  "tags": [
+   "lighting",
+   "study"
+  ]
+ },
+ {
+  "id": 71,
+  "cat": "home",
+  "img": "img/71.jpg",
+  "name": "Photo backdrop (blue/green screen) — new",
+  "desc": "Fabric background for photos, video calls or video editing, with ties for hanging. New and still sealed in its package.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "crafts",
+   "photo"
+  ]
+ },
+ {
+  "id": 72,
+  "cat": "play",
+  "img": "img/72.jpg",
+  "name": "Little Tikes toddler trampoline",
+  "desc": "Small indoor/outdoor trampoline with a padded blue cover and a foam-wrapped handlebar to hold while bouncing. A little stain and some marker on the cover.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "toddler",
+   "outdoor-play"
+  ]
+ },
+ {
+  "id": 73,
+  "cat": "outdoor",
+  "img": "img/73.jpg",
+  "imgs": [
+   "img/73b.jpg",
+   "img/73c.jpg"
+  ],
+  "name": "Bamboo yard torches (2) + citronella torch fuel",
+  "desc": "Two bamboo yard torches, about 57 inches tall, each with a wick and snuffer cap. One is still new in its wrap. Comes with a 50 oz bottle of citronella-scented torch fuel. For outdoor use only.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "garden",
+   "outdoor"
+  ]
+ },
+ {
+  "id": 74,
+  "cat": "home",
+  "img": "img/74.jpg",
+  "name": "Black & Decker corded drill/driver (1 of 2)",
+  "desc": "Black & Decker 5.2 amp corded electric drill and driver with a keyless chuck. Works with any standard outlet. Accessories not included.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "diy-tools"
+  ]
+ },
+ {
+  "id": 75,
+  "cat": "home",
+  "img": "img/75.jpg",
+  "name": "Black & Decker corded drill/driver (2 of 2)",
+  "desc": "Black & Decker 5.2 amp corded electric drill and driver with a keyless chuck. Works with any standard outlet. Accessories not included.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "diy-tools"
+  ]
+ },
+ {
+  "id": 76,
+  "cat": "play",
+  "img": "img/76.jpg",
+  "name": "Men's roller skates, size 9",
+  "desc": "Black lace-up quad roller skates with blue toe stops. Men's size 9. Only used once or twice.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "skating",
+   "outdoor"
+  ]
+ },
+ {
+  "id": 77,
+  "cat": "play",
+  "img": "img/77.jpg",
+  "name": "Women's roller skates, size 6",
+  "desc": "White lace-up quad roller skates with pink wheels. Women's size 6. Only used once or twice.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "skating",
+   "outdoor"
+  ]
+ },
+ {
+  "id": 78,
+  "cat": "wear",
+  "img": "img/78.jpg",
+  "name": "Plush dinosaur hoods (4)",
+  "desc": "Four soft plush dinosaur hoods with big eyes and green spikes, two cream and two brown, with drawstrings. Two adult size and two kids size.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "kid-gear",
+   "winter"
+  ]
+ },
+ {
+  "id": 79,
+  "cat": "wear",
+  "img": "img/79.jpg",
+  "name": "Girls' winter gloves, ages 5-8",
+  "desc": "Pink and purple insulated winter gloves with reflective trim and elastic cuffs. For girls 5-8 yrs old.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "kid-gear",
+   "winter"
+  ]
+ },
+ {
+  "id": 80,
+  "cat": "play",
+  "img": "img/80.jpg",
+  "name": "Kids' ski training set: harness + 2 Edgie Wedgies",
+  "desc": "Gear for teaching little kids to ski: a pink ski harness with a lift handle, gray leash straps, and a mesh carry bag. Also comes with two Edgie Wedgie ski tip connectors, one still new in its package.",
+  "claimed": false,
+  "posted": "2026-12-02",
+  "tags": [
+   "winter",
+   "kid-gear",
+   "ski"
+  ]
+ },
+ {
+  "id": 81,
+  "cat": "play",
+  "img": "img/81.jpg",
+  "name": "Kids' snow sled with seat",
+  "desc": "Red plastic toddler sled with a molded seat, safety strap, and pull rope. Ready for the next snow day.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "winter",
+   "outdoor-play",
+   "toddler"
+  ]
+ }
 ]
