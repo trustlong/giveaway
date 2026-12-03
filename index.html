@@ -99,6 +99,20 @@ h2{font:700 19px/1.25 Archivo,sans-serif;margin:0}
 .fyforget{margin-top:10px;border:0;background:none;padding:0;min-height:32px;text-decoration:underline;color:var(--muted)}
 .fymini{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--muted);font-size:14px}
 .fymini[hidden]{display:none}
+.own{margin:0 0 26px;padding:18px;border-radius:16px;background:var(--ink);color:var(--bg)}
+.own[hidden]{display:none}
+.own .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.own h2{font:22px/1.2 "Archivo Black",sans-serif;margin:0}
+.own .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.own .tabs button,.own .exit{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:inherit;cursor:pointer}
+.own .tabs button[aria-pressed=true]{background:var(--tag);color:var(--tagink);border-color:var(--tag)}
+.own .who{border-top:1px solid #ffffff33;padding:10px 0}
+.own .who h3{margin:0 0 6px;font:700 17px Archivo,sans-serif}
+.own .who h3 span{font-weight:500;opacity:.7}
+.own ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.own li{display:flex;align-items:center;gap:10px;font-size:15px}
+.own li img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none}
+.own .none{opacity:.7;margin:6px 0}
 .fy h2{font:22px/1.2 "Archivo Black",sans-serif;margin:0 0 4px}
 .fy .sub{margin:0 0 12px;color:var(--muted);font-size:15px}
 .fyrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
@@ -143,12 +157,15 @@ footer p{margin:0;color:var(--muted);font-size:15px}
     <details class="mine" id="mine"><summary id="minesum">Your claims</summary><ul id="minelist"></ul><button class="fyforget" id="fyforget">Forget my claims on this phone</button></details>
   </section>
   <p class="fymini" id="fymini" hidden><span>Picks for you are hidden.</span><button class="fyshow" id="fyshow">Show</button></p>
+  <section class="own" id="own" hidden aria-labelledby="ownh">
+    <div class="top"><h2 id="ownh">Owner view</h2><a class="exit" href="#" id="ownx" style="display:inline-flex;align-items:center;text-decoration:none">Exit</a></div>
+    <div class="tabs"><button data-o="wait" aria-pressed="true">Waiting for pickup</button><button data-o="picked" aria-pressed="false">Picked up</button></div>
+    <div id="ownlist"></div>
+  </section>
   <p class="newnote" id="newnote" hidden></p>
   <div class="bar" role="toolbar" aria-label="Filter items">
     <button data-f="all" aria-pressed="true">All</button>
     <button data-f="avail" aria-pressed="false">Available</button>
-    <button data-f="wait" aria-pressed="false">Claimed, not picked up</button>
-    <button data-f="picked" aria-pressed="false">Claimed &amp; picked up</button>
     <button data-f="kitchen" aria-pressed="false">Kitchen</button>
     <button data-f="kids" aria-pressed="false">Kids' toys</button>
     <button data-f="home" aria-pressed="false">Home &amp; holiday</button>
@@ -227,6 +244,16 @@ function recs(){
   const why=i=>{let best=null,bs=0;got.forEach(g=>{const s=(g.tags||[]).filter(t=>(i.tags||[]).includes(t)).length;if(s>bs){bs=s;best=g;}});return fill.has(i.id)?'New on the site':best?'Because you claimed '+best.name:'More '+catName[i.cat].toLowerCase();};
   return{got,list:list.map(i=>({i,why:why(i)}))};
 }
+let oTab='wait';
+function renderOwn(){
+  const own=document.getElementById('own'),on=location.hash==='#owner';own.hidden=!on;if(!on)return;
+  const claimed=items.filter(isC),wait=claimed.filter(i=>!isP(i)),done=claimed.filter(isP);
+  own.querySelectorAll('.tabs button').forEach(b=>{const n=b.dataset.o==='wait'?wait.length:done.length;if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=b.dataset.label+' ('+n+')';b.setAttribute('aria-pressed',b.dataset.o===oTab);});
+  const list=oTab==='wait'?wait:done,g={};
+  list.forEach(i=>{const k=remote[i.id]?String(remote[i.id]).trim():'By text or in person';(g[k]=g[k]||[]).push(i);});
+  const keys=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b));
+  document.getElementById('ownlist').innerHTML=keys.length?keys.map(k=>`<div class="who"><h3>${esc(k)} <span>· ${g[k].length} item${g[k].length>1?'s':''}</span></h3><ul>${g[k].sort((a,b)=>a.id-b.id).map(i=>`<li><img src="${esc(i.img)}" alt="" loading="lazy">#${i.id} ${esc(i.name)}</li>`).join('')}</ul></div>`).join(''):`<p class="none">${oTab==='wait'?'Nothing waiting for pickup.':'Nothing picked up yet.'}</p>`;
+}
 function renderFy(){
   const fy=document.getElementById('fy'),{got,list}=recs();
   const off=ls.get('fyHidden',false),mini=document.getElementById('fymini');
@@ -250,7 +277,7 @@ function render(){
     <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span>${isNew(i)?'<span class="newb">NEW</span>':''}<span class="stamp">CLAIMED${i.picked?'<small>&amp; PICKED UP</small>':''}</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
     <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p><span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(i.picked?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
   </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
-  renderFy();
+  renderFy();renderOwn();
   const n=all.filter(isC).length;
   document.getElementById('nAvail').textContent=(all.length-n)+" available";
   const np=all.filter(i=>i.picked).length;
@@ -274,6 +301,8 @@ const build=()=>{if(!cur)return;const n=who.value.trim();msg.value=`Hi! I'd like
 ['sm','em'].forEach(k=>document.getElementById(k).addEventListener('click',e=>{if(!who.value.trim()){e.preventDefault();say('Please add your name first.',1);who.focus();}}));
 function openClaim(id){cur=items.find(i=>i.id===id);if(!cur)return;document.getElementById('dt').textContent='Claim #'+cur.id+': '+cur.name;say('');form.style.display='';go.style.display='';go.disabled=false;go.textContent='Claim it';alt.open=!live;build();ov.classList.add('on');who.focus();}
 function closeClaim(){ov.classList.remove('on');cur=null;}
+document.querySelectorAll('#own .tabs button').forEach(b=>b.addEventListener('click',()=>{oTab=b.dataset.o;renderOwn();}));
+addEventListener('hashchange',renderOwn);
 document.getElementById('fyx').addEventListener('click',()=>{ls.set('fyHidden',true);renderFy();});
 document.getElementById('fyshow').addEventListener('click',()=>{ls.set('fyHidden',false);renderFy();});
 document.getElementById('fyforget').addEventListener('click',()=>{mine=[];ls.set('myClaims',[]);ls.set('noBackfill',true);renderFy();});
