@@ -115,9 +115,12 @@ h2{font:700 19px/1.25 Archivo,sans-serif;margin:0}
 .uncmsg{font-size:13px;color:var(--red);margin:4px 0 0}
 .own{margin:0 0 26px;padding:18px;border-radius:16px;background:var(--ink);color:var(--bg)}
 .own[hidden]{display:none}
-body.ownmode header,body.ownmode footer,body.ownmode main>:not(#own){display:none!important}
+body.ownmode main>:not(#own):not(#lock){display:none!important}
+body.ownmode header,body.ownmode footer{display:none!important}
 body.ownmode{background:var(--ink)}
 body.ownmode .own{margin:0;padding:0;border-radius:0}
+.lock .exit{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:inherit}
+#ownlock{cursor:pointer}
 body.ownmode main{padding-top:max(16px,env(safe-area-inset-top))}
 .own .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .own h2{font:22px/1.2 "Archivo Black",sans-serif;margin:0}
@@ -193,8 +196,17 @@ body.loading .bar button{display:none!important}
     <div class="fyrow" id="yrow"></div>
     <button class="fyforget" id="fyforget">Not you? Forget my name on this phone</button>
   </section>
+  <section class="own lock" id="lock" hidden aria-labelledby="lockh">
+    <div class="top"><h2 id="lockh">Owner view</h2><a class="exit" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Exit</a></div>
+    <form id="lockf" style="display:flex;flex-direction:column;gap:12px;max-width:320px;margin-top:16px">
+      <label for="lockc" style="font-weight:600">Passcode</label>
+      <input id="lockc" type="password" inputmode="numeric" autocomplete="off" style="font:16px Archivo,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:0">
+      <button type="submit" id="lockb" style="font:700 16px Archivo,sans-serif;min-height:44px;border-radius:999px;border:0;background:var(--tag);color:var(--tagink);cursor:pointer">Unlock</button>
+      <p id="lockmsg" style="margin:0;min-height:1.4em;color:#ff8a8a"></p>
+    </form>
+  </section>
   <section class="own" id="own" hidden aria-labelledby="ownh">
-    <div class="top"><h2 id="ownh">Owner view</h2><a class="exit" href="#" id="ownx" style="display:inline-flex;align-items:center;text-decoration:none">Exit</a></div>
+    <div class="top"><h2 id="ownh">Owner view</h2><span style="display:flex;gap:8px"><button class="exit" id="ownlock" type="button">Lock</button><a class="exit" href="#" id="ownx" style="display:inline-flex;align-items:center;text-decoration:none">Exit</a></span></div>
     <div class="tabs"><button data-o="wait" aria-pressed="true">Waiting for pickup</button><button data-o="picked" aria-pressed="false">Picked up</button><button data-o="over" aria-pressed="false">Overdue</button></div>
     <div id="ownlist"></div>
   </section>
@@ -285,7 +297,8 @@ const isNew=i=>prevVisit&&i.posted>prevVisit&&!isC(i);
 const myKeys=()=>{try{return JSON.parse(localStorage.getItem('claimKeys')||'{}')||{}}catch(e){return {}}};
 const setKey=(id,k)=>{try{const m=myKeys();if(k)m[id]=k;else delete m[id];localStorage.setItem('claimKeys',JSON.stringify(m))}catch(e){}};
 const canUnclaim=i=>live&&!i.picked&&!i.claimed&&!!remote[i.id]&&(!!myKeys()[i.id]||!!((()=>{try{return localStorage.getItem('claimContact')}catch(e){return ''}})()||'').trim());
-const VIEW_AS=(()=>{try{const p=new URLSearchParams(location.search);return clean(p.get('as')||p.get('name')||'')}catch(e){return ''}})();
+let ownerOK=ls.get('ownerOK',false)===true;
+const VIEW_AS=(()=>{if(!ownerOK)return '';try{const p=new URLSearchParams(location.search);return clean(p.get('as')||p.get('name')||'')}catch(e){return ''}})();
 function resolveAs(q){const l=q.toLowerCase(),names=[...new Set(items.map(whoOf).filter(Boolean).map(canon))];
   const ex=names.find(n=>n.toLowerCase()===l||canon(q).toLowerCase()===n.toLowerCase());if(ex)return ex;
   const m=names.filter(n=>n.toLowerCase().startsWith(l)||n.toLowerCase().split(' ').includes(l));return m.length===1?m[0]:canon(q);}
@@ -302,7 +315,7 @@ function recs(){
 }
 let oTab='wait';
 function renderOwn(){
-  const own=document.getElementById('own'),on=location.hash==='#owner';own.hidden=!on;document.body.classList.toggle('ownmode',on);if(!on)return;
+  const own=document.getElementById('own'),lock=document.getElementById('lock'),want=location.hash==='#owner',on=want&&ownerOK;document.body.classList.toggle('ownmode',want);lock.hidden=!(want&&!ownerOK);own.hidden=!on;if(!on)return;
   const claimed=items.filter(isC),wait=claimed.filter(i=>!isP(i)),done=claimed.filter(isP);
   const over=items.filter(i=>!isC(i)&&left(i)<0);
   own.querySelectorAll('.tabs button').forEach(b=>{const n=b.dataset.o==='wait'?wait.length:b.dataset.o==='over'?over.length:done.length;if(!b.dataset.label)b.dataset.label=b.textContent;b.textContent=b.dataset.label+' ('+n+')';b.setAttribute('aria-pressed',b.dataset.o===oTab);});
@@ -372,6 +385,14 @@ function openClaim(id){cur=items.find(i=>i.id===id);if(!cur)return;document.getE
 function closeClaim(){ov.classList.remove('on');cur=null;}
 document.querySelectorAll('#own .tabs button').forEach(b=>b.addEventListener('click',()=>{oTab=b.dataset.o;renderOwn();}));
 addEventListener('hashchange',()=>{renderOwn();scrollTo(0,0);});
+document.getElementById('lockf').addEventListener('submit',async e=>{e.preventDefault();const c=document.getElementById('lockc'),m=document.getElementById('lockmsg'),btn=document.getElementById('lockb');
+  if(!c.value.trim()){m.textContent='Enter the passcode.';return;}
+  btn.disabled=true;btn.textContent='Checking…';m.textContent='';
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'auth',code:c.value.trim()})});const d=await r.json();
+    if(d&&d.ok){ownerOK=true;ls.set('ownerOK',true);c.value='';renderOwn();}else m.textContent='Wrong passcode.';}
+  catch(err){m.textContent="Couldn't check right now. Try again.";}
+  btn.disabled=false;btn.textContent='Unlock';});
+document.getElementById('ownlock').addEventListener('click',()=>{ownerOK=false;ls.set('ownerOK',false);renderOwn();});
 document.getElementById('fyx').addEventListener('click',()=>{ls.set('fyHidden',true);renderFy();});
 document.getElementById('fyshow').addEventListener('click',()=>{ls.set('fyHidden',false);renderFy();});
 document.getElementById('fyforget').addEventListener('click',()=>{try{localStorage.removeItem('claimName');localStorage.removeItem('claimContact');localStorage.removeItem('myClaims')}catch(e){}who.value='';con.value='';render();});
