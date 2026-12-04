@@ -148,6 +148,10 @@ body.ownmode main{padding-top:max(16px,env(safe-area-inset-top))}
 .card.claimed .newb{display:none}
 .newnote{margin:0 0 14px;font-weight:700}
 .newnote[hidden]{display:none}
+.asbar{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px}
+.asbar[hidden]{display:none}
+.asbar a{color:var(--tag)}
+.own .who h3 a{font-size:13px;font-weight:600;color:var(--tag);margin-left:8px}
 footer{border-top:1px solid var(--line)}
 footer .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
 footer h3{margin:0 0 4px;font:700 17px Archivo,sans-serif}
@@ -193,6 +197,7 @@ body.loading .bar button{display:none!important}
     <div class="tabs"><button data-o="wait" aria-pressed="true">Waiting for pickup</button><button data-o="picked" aria-pressed="false">Picked up</button><button data-o="over" aria-pressed="false">Overdue</button></div>
     <div id="ownlist"></div>
   </section>
+  <p class="asbar" id="asbar" hidden>Viewing as <b id="asname"></b> · <a href="./">Exit</a></p>
   <p class="newnote" id="newnote" hidden></p>
   <div class="bar" role="toolbar" aria-label="Filter items">
     <span class="sk skp" style="width:80px" aria-hidden="true"></span><span class="sk skp" style="width:96px" aria-hidden="true"></span><span class="sk skp" style="width:110px" aria-hidden="true"></span><span class="sk skp" style="width:92px" aria-hidden="true"></span><span class="sk skp" style="width:120px" aria-hidden="true"></span><span class="sk skp" style="width:104px" aria-hidden="true"></span><span class="sk skp" style="width:88px" aria-hidden="true"></span>
@@ -280,7 +285,11 @@ const isNew=i=>prevVisit&&i.posted>prevVisit&&!isC(i);
 const myKeys=()=>{try{return JSON.parse(localStorage.getItem('claimKeys')||'{}')||{}}catch(e){return {}}};
 const setKey=(id,k)=>{try{const m=myKeys();if(k)m[id]=k;else delete m[id];localStorage.setItem('claimKeys',JSON.stringify(m))}catch(e){}};
 const canUnclaim=i=>live&&!i.picked&&!i.claimed&&!!remote[i.id]&&(!!myKeys()[i.id]||!!((()=>{try{return localStorage.getItem('claimContact')}catch(e){return ''}})()||'').trim());
-function myName(){try{return (localStorage.getItem('claimName')||'').trim()}catch(e){return ''}}
+const VIEW_AS=(()=>{try{const p=new URLSearchParams(location.search);return clean(p.get('as')||p.get('name')||'')}catch(e){return ''}})();
+function resolveAs(q){const l=q.toLowerCase(),names=[...new Set(items.map(whoOf).filter(Boolean).map(canon))];
+  const ex=names.find(n=>n.toLowerCase()===l||canon(q).toLowerCase()===n.toLowerCase());if(ex)return ex;
+  const m=names.filter(n=>n.toLowerCase().startsWith(l)||n.toLowerCase().split(' ').includes(l));return m.length===1?m[0]:canon(q);}
+function myName(){if(VIEW_AS)return resolveAs(VIEW_AS);try{return (localStorage.getItem('claimName')||'').trim()}catch(e){return ''}}
 function recs(){
   const got=mineOf();if(!got.length)return{got,list:[]};const mine=got.map(i=>i.id);
   const tw={},cw={};got.forEach(i=>{(i.tags||[]).forEach(t=>tw[t]=(tw[t]||0)+1);cw[i.cat]=(cw[i.cat]||0)+1;});
@@ -306,9 +315,10 @@ function renderOwn(){
   const list=oTab==='wait'?wait:done,g={};
   list.forEach(i=>{const k=whoOf(i)?canon(whoOf(i)):'By text or in person';(g[k]=g[k]||[]).push(i);});
   const keys=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b));
-  document.getElementById('ownlist').innerHTML=keys.length?keys.map(k=>`<div class="who"><h3>${esc(k)} <span>· ${g[k].length} item${g[k].length>1?'s':''}</span></h3><ul>${g[k].sort((a,b)=>a.id-b.id).map(i=>`<li><img src="${esc(i.img)}" alt="" loading="lazy">#${i.id} ${esc(i.name)}</li>`).join('')}</ul></div>`).join(''):`<p class="none">${oTab==='wait'?'Nothing waiting for pickup.':'Nothing picked up yet.'}</p>`;
+  document.getElementById('ownlist').innerHTML=keys.length?keys.map(k=>`<div class="who"><h3>${esc(k)} <span>· ${g[k].length} item${g[k].length>1?'s':''}</span>${k==='By text or in person'?'':`<a href="./?as=${encodeURIComponent(k)}">view as</a>`}</h3><ul>${g[k].sort((a,b)=>a.id-b.id).map(i=>`<li><img src="${esc(i.img)}" alt="" loading="lazy">#${i.id} ${esc(i.name)}</li>`).join('')}</ul></div>`).join(''):`<p class="none">${oTab==='wait'?'Nothing waiting for pickup.':'Nothing picked up yet.'}</p>`;
 }
 function renderFy(){
+  const ab=document.getElementById('asbar');ab.hidden=!VIEW_AS;if(VIEW_AS)document.getElementById('asname').textContent=myName();
   const fy=document.getElementById('fy'),{got,list}=recs();
   const off=ls.get('fyHidden',false),mini=document.getElementById('fymini');
   const nn=shown().filter(isNew).length,note=document.getElementById('newnote');
