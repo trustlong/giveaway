@@ -1219,8 +1219,8 @@
   "imgs": [
    "img/90b.jpg"
   ],
-  "name": "OXO POP tall container",
-  "desc": "Tall airtight OXO POP push-button container, good for spaghetti, noodles or cereal. Has a taped-on \"面条\" (noodles) label that can be peeled off.",
+  "name": "OXO POP tall container, 2 L",
+  "desc": "Tall 2 L airtight OXO POP push-button container, good for spaghetti, noodles or cereal. Has a taped-on \"面条\" (noodles) label that can be peeled off.",
   "claimed": false,
   "posted": "2026-12-03",
   "tags": [
@@ -1230,9 +1230,9 @@
  {
   "id": 91,
   "cat": "kitchen",
-  "img": "img/91.jpg",
+  "img": "img/91r.jpg",
   "imgs": [
-   "img/91b.jpg"
+   "img/91rb.jpg"
   ],
   "name": "Fruit & vegetable wash, 16 oz",
   "desc": "Trader Joe's fruit and vegetable wash, 16 fl oz bottle, made with coconut-based cleansers and citrus extracts. Expires April 2027.",
@@ -1283,8 +1283,8 @@
   "imgs": [
    "img/94b.jpg"
   ],
-  "name": "Febreze plug-in air fresheners (2)",
-  "desc": "Two white Febreze plug-in scent warmers that hold Febreze plug-in refills. Refills not pictured.",
+  "name": "Febreze plug-in air fresheners (2 sets of 2)",
+  "desc": "Four white Febreze plug-in scent warmers (two sets of two) that hold Febreze plug-in refills. Refills not pictured.",
   "claimed": false,
   "posted": "2026-12-03",
   "tags": [
@@ -1299,8 +1299,8 @@
    "img/95b.jpg",
    "img/95c.jpg"
   ],
-  "name": "MUJI stainless travel mug, 350 ml",
-  "desc": "MUJI insulated stainless steel portable mug (about 350 ml) that keeps drinks hot or cold. One-touch flip lid with a lock. Comes in its original box.",
+  "name": "MUJI stainless travel mug, 350 ml — new",
+  "desc": "MUJI insulated stainless steel portable mug (about 350 ml) that keeps drinks hot or cold. One-touch flip lid with a lock. Brand new, in its original box.",
   "claimed": false,
   "posted": "2026-12-03",
   "tags": [
