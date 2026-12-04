@@ -1469,5 +1469,20 @@
    "tea-coffee",
    "drinkware"
   ]
+ },
+ {
+  "id": 108,
+  "cat": "kitchen",
+  "img": "img/108.jpg",
+  "imgs": [
+   "img/108b.jpg"
+  ],
+  "name": "58 mm espresso distributor/tamper",
+  "desc": "Two-sided espresso tool: an adjustable-depth distributor on one side and a flat tamper on the other. Fits 58 mm portafilters.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "tea-coffee"
+  ]
  }
 ]
