@@ -143,6 +143,7 @@ body.ownmode main{padding-top:max(16px,env(safe-area-inset-top))}
 .own .tabs button[aria-pressed=true]{background:var(--tag);color:var(--tagink);border-color:var(--tag)}
 .own .who{border-top:1px solid #ffffff33;padding:10px 0}
 .own .who h3{margin:0 0 6px;font:700 17px Archivo,sans-serif}
+.own .who h3 a{font-size:13px;font-weight:600;color:var(--tag);margin-left:8px}
 .own .who h3 span{font-weight:500;opacity:.7}
 .own ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .own li{display:flex;align-items:center;gap:10px;font-size:15px}
@@ -347,7 +348,7 @@ function renderOwn(){
   const list=oTab==='wait'?wait:done,g={};
   list.forEach(i=>{const k=whoOf(i)?canon(whoOf(i)):'By text or in person';(g[k]=g[k]||[]).push(i);});
   const keys=Object.keys(g).sort((a,b)=>g[b].length-g[a].length||a.localeCompare(b));
-  document.getElementById('ownlist').innerHTML=keys.length?keys.map(k=>`<div class="who"><h3>${esc(k)} <span>· ${g[k].length} item${g[k].length>1?'s':''}</span></h3><ul>${g[k].sort((a,b)=>a.id-b.id).map(i=>`<li><img src="${esc(i.img)}" alt="" loading="lazy">#${i.id} ${esc(i.name)}</li>`).join('')}</ul></div>`).join(''):`<p class="none">${oTab==='wait'?'Nothing waiting for pickup.':'Nothing picked up yet.'}</p>`;
+  document.getElementById('ownlist').innerHTML=keys.length?keys.map(k=>`<div class="who"><h3>${esc(k)} <span>· ${g[k].length} item${g[k].length>1?'s':''}</span>${k==='By text or in person'?'':`<a href="./?as=${encodeURIComponent(k)}">view as</a>`}</h3><ul>${g[k].sort((a,b)=>a.id-b.id).map(i=>`<li><img src="${esc(i.img)}" alt="" loading="lazy">#${i.id} ${esc(i.name)}</li>`).join('')}</ul></div>`).join(''):`<p class="none">${oTab==='wait'?'Nothing waiting for pickup.':'Nothing picked up yet.'}</p>`;
 }
 function renderFy(){
   const ab=document.getElementById('asbar');ab.hidden=!VIEW_AS;if(VIEW_AS)document.getElementById('asname').textContent=myName();
