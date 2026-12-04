@@ -303,7 +303,7 @@ const pace=()=>{const me=canon(myName()).toLowerCase();if(!me)return false;const
   return items.filter(i=>whoOf(i)&&canon(whoOf(i)).toLowerCase()===me&&postedAt(i).getTime()>=since).length>=CFG.n;};
 const fresh=i=>Date.now()-postedAt(i).getTime()<CFG.h*36e5;
 let paceAt=0,paceVal=false;
-const paceNow=()=>{if(known&&Date.now()-paceAt>=6e5){paceVal=pace();paceAt=Date.now();}return paceVal;};
+const paceNow=()=>{if(known&&!paceAt){paceVal=pace();paceAt=Date.now();}return paceVal;};
 let seen=null;
 const shown=()=>{if(!seen)seen=new Set(VIEW_AS?[]:(ls.get('seenIds',[])||[]));const s=paceNow(),out=items.filter(i=>!isC(i)&&left(i)>=0&&(seen.has(i.id)||!(s&&fresh(i))));
   if(known){let ch=false;out.forEach(i=>{if(!seen.has(i.id)){seen.add(i.id);ch=true;}});
