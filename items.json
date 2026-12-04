@@ -966,7 +966,8 @@
    "toddler",
    "outdoor-play"
   ],
-  "bulky": true
+  "bulky": true,
+  "picked": true
  },
  {
   "id": 73,
@@ -1128,7 +1129,8 @@
    "camping",
    "outdoor"
   ],
-  "bulky": true
+  "bulky": true,
+  "picked": true
  },
  {
   "id": 85,
@@ -1146,7 +1148,8 @@
    "camping",
    "outdoor"
   ],
-  "bulky": true
+  "bulky": true,
+  "picked": true
  },
  {
   "id": 86,
@@ -1164,7 +1167,8 @@
    "camping",
    "outdoor"
   ],
-  "bulky": true
+  "bulky": true,
+  "picked": true
  },
  {
   "id": 87,
