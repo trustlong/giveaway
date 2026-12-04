@@ -302,7 +302,13 @@ const postedAt=i=>i.postedAt?new Date(i.postedAt):new Date(i.posted+"T00:00:00")
 const pace=()=>{const me=canon(myName()).toLowerCase();if(!me)return false;const since=Date.now()-CFG.d*864e5;
   return items.filter(i=>whoOf(i)&&canon(whoOf(i)).toLowerCase()===me&&postedAt(i).getTime()>=since).length>=CFG.n;};
 const fresh=i=>Date.now()-postedAt(i).getTime()<CFG.h*36e5;
-const shown=()=>{const s=pace();return items.filter(i=>!isC(i)&&left(i)>=0&&!(s&&fresh(i)));};
+let paceAt=0,paceVal=false;
+const paceNow=()=>{if(known&&Date.now()-paceAt>=6e5){paceVal=pace();paceAt=Date.now();}return paceVal;};
+let seen=null;
+const shown=()=>{if(!seen)seen=new Set(VIEW_AS?[]:(ls.get('seenIds',[])||[]));const s=paceNow(),out=items.filter(i=>!isC(i)&&left(i)>=0&&(seen.has(i.id)||!(s&&fresh(i))));
+  if(known){let ch=false;out.forEach(i=>{if(!seen.has(i.id)){seen.add(i.id);ch=true;}});
+    if(ch&&!VIEW_AS){const ids=new Set(items.map(i=>i.id));ls.set('seenIds',[...seen].filter(x=>ids.has(x)));}}
+  return out;};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let aliases={};
 const clean=n=>String(n||'').trim().replace(/\s+/g,' ');
@@ -477,7 +483,7 @@ document.getElementById('cp').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText(msg.value);say('Copied! Text it to 412-932-4506 or email trustlong@gmail.com.');}
   catch(e){msg.focus();msg.select();say('Press and hold the message above to copy it.');}
 });
-fetch('items.json?t='+Date.now()).then(r=>r.json()).then(d=>{items=Array.isArray(d)?d:[];items.forEach(i=>i.posted=i.posted||"2026-11-28");render();loadClaims();setInterval(loadClaims,60000);setTimeout(()=>{if(!known){known=true;render();}},8000);}).catch(()=>{grid.innerHTML='<p class="empty">Couldn\'t load items — please refresh.</p>';});
+fetch('items.json?t='+Date.now()).then(r=>r.json()).then(d=>{items=Array.isArray(d)?d:[];items.forEach(i=>i.posted=i.posted||"2026-11-28");render();loadClaims();setInterval(loadClaims,60000);setInterval(()=>fetch('items.json?t='+Date.now()).then(r=>r.json()).then(d=>{if(Array.isArray(d)&&d.length){d.forEach(i=>i.posted=i.posted||"2026-11-28");items=d;}}).catch(()=>{}).finally(()=>{paceAt=0;render();}),6e5);setTimeout(()=>{if(!known){known=true;render();}},8000);}).catch(()=>{grid.innerHTML='<p class="empty">Couldn\'t load items — please refresh.</p>';});
 }
 </script>
 </body>
