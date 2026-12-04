@@ -148,15 +148,17 @@ body.ownmode main{padding-top:max(16px,env(safe-area-inset-top))}
 .card.claimed .newb{display:none}
 .newnote{margin:0 0 14px;font-weight:700}
 .newnote[hidden]{display:none}
-.asbar{margin:0 0 16px;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px}
+.topline{position:absolute;top:6px;right:max(5vw,16px);display:flex;align-items:center;gap:10px;font-size:13px}
+.asbar{background:var(--tagink);color:var(--tag);padding:4px 10px;border-radius:999px;white-space:nowrap}
 .asbar[hidden]{display:none}
-.asbar a{color:var(--tag)}
+@media(max-width:600px){header.band{padding-top:46px}}
+.asbar a{color:#fff;font-weight:700}
 .own .who h3 a{font-size:13px;font-weight:600;color:var(--tag);margin-left:8px}
 footer{border-top:1px solid var(--line)}
 footer .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
 footer h3{margin:0 0 4px;font:700 17px Archivo,sans-serif}
 footer p{margin:0;color:var(--muted);font-size:15px}
-.quiet{position:absolute;top:6px;right:max(5vw,16px);font-size:13px;color:var(--tagink);text-decoration:none;opacity:.45;padding:8px 4px}
+.quiet{color:var(--tagink);text-decoration:none;opacity:.45;padding:8px 4px}
 .quiet:hover,.quiet:focus-visible{opacity:1;text-decoration:underline}
 .sk{display:block;background:linear-gradient(90deg,light-dark(#ebe8df,#262a33) 25%,light-dark(#f6f4ee,#30343e) 50%,light-dark(#ebe8df,#262a33) 75%);background-size:200% 100%;border-radius:8px}
 .skt{display:inline-block;width:230px;max-width:70vw;height:1.1em;vertical-align:middle;background:#16181d22}
@@ -169,7 +171,7 @@ body.loading .bar button{display:none!important}
 </style>
 </head>
 <body class="loading">
-<header class="band" style="position:relative"><a class="quiet" href="#owner">Owner view</a><div class="in">
+<header class="band" style="position:relative"><div class="topline"><span class="asbar" id="asbar" hidden>Viewing as <b id="asname"></b> · <a href="./">Exit</a></span><a class="quiet" href="#owner">Owner view</a></div><div class="in">
   <div>
     <h1>Free to a good home</h1>
     <p>Dear church family — as our family gets ready to move, we'd love for these things to keep blessing others instead of sitting in boxes. Everything is free. If something would help your kitchen, your home or your kids, please claim it!</p>
@@ -197,7 +199,6 @@ body.loading .bar button{display:none!important}
     <div class="tabs"><button data-o="wait" aria-pressed="true">Waiting for pickup</button><button data-o="picked" aria-pressed="false">Picked up</button><button data-o="over" aria-pressed="false">Overdue</button></div>
     <div id="ownlist"></div>
   </section>
-  <p class="asbar" id="asbar" hidden>Viewing as <b id="asname"></b> · <a href="./">Exit</a></p>
   <p class="newnote" id="newnote" hidden></p>
   <div class="bar" role="toolbar" aria-label="Filter items">
     <span class="sk skp" style="width:80px" aria-hidden="true"></span><span class="sk skp" style="width:96px" aria-hidden="true"></span><span class="sk skp" style="width:110px" aria-hidden="true"></span><span class="sk skp" style="width:92px" aria-hidden="true"></span><span class="sk skp" style="width:120px" aria-hidden="true"></span><span class="sk skp" style="width:104px" aria-hidden="true"></span><span class="sk skp" style="width:88px" aria-hidden="true"></span>
