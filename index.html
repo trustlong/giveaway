@@ -237,7 +237,7 @@ body.loading .bar button{display:none!important}
 </div>
 
 <footer class="band"><div class="in">
-  <div><h3>How to claim</h3><p>Tap "Claim this" on an item, enter your name and phone or email, and tap "Claim it" — it's marked claimed for everyone right away. First come, first served. To keep things fair, new items appear first for people who haven't claimed much recently. Questions? Text Fangyu Ai at 412-932-4506 or email trustlong@gmail.com.</p></div>
+  <div><h3>How to claim</h3><p>Tap "Claim this" on an item, enter your name and phone or email, and tap "Claim it" — it's marked claimed for everyone right away. First come, first served. Questions? Text Fangyu Ai at 412-932-4506 or email trustlong@gmail.com.</p></div>
   <div><h3>Keep checking</h3><p>We're adding more items as we pack. Each one shows when it was posted and how long it's available — 2 days, then unclaimed items come off the page and go to a thrift store.</p></div>
   <div><h3>Pickup</h3><p>Local pickup only. We'll send you the address after you claim.</p></div>
   <div><h3>Condition</h3><p>Gently used unless noted. Photos show the actual items.</p></div>
@@ -260,14 +260,12 @@ const isC=i=>i.claimed||i.picked||!!remote[i.id];
 const rk=i=>i.picked?2:isC(i)?1:0;
 const today=(()=>{const d=new Date();d.setHours(12,0,0,0);return d})();
 const left=i=>{const x=new Date(i.posted+"T12:00:00");x.setDate(x.getDate()+2);return Math.round((x-today)/864e5)};
-// Fair-share: people with SLOW.minClaims+ claims on items posted in the last SLOW.days days
-// don't see items posted in the last SLOW.hours hours.
-const SLOW={minClaims:10,days:7,hours:8};
+const CFG={n:10,d:7,h:8};
 const postedAt=i=>i.postedAt?new Date(i.postedAt):new Date(i.posted+"T00:00:00");
-const slowLane=()=>{const me=canon(myName()).toLowerCase();if(!me)return false;const since=Date.now()-SLOW.days*864e5;
-  return items.filter(i=>whoOf(i)&&canon(whoOf(i)).toLowerCase()===me&&postedAt(i).getTime()>=since).length>=SLOW.minClaims;};
-const tooNew=i=>Date.now()-postedAt(i).getTime()<SLOW.hours*36e5;
-const shown=()=>{const s=slowLane();return items.filter(i=>!isC(i)&&left(i)>=0&&!(s&&tooNew(i)));};
+const pace=()=>{const me=canon(myName()).toLowerCase();if(!me)return false;const since=Date.now()-CFG.d*864e5;
+  return items.filter(i=>whoOf(i)&&canon(whoOf(i)).toLowerCase()===me&&postedAt(i).getTime()>=since).length>=CFG.n;};
+const fresh=i=>Date.now()-postedAt(i).getTime()<CFG.h*36e5;
+const shown=()=>{const s=pace();return items.filter(i=>!isC(i)&&left(i)>=0&&!(s&&fresh(i)));};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let aliases={};
 const clean=n=>String(n||'').trim().replace(/\s+/g,' ');
