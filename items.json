@@ -1198,5 +1198,244 @@
    "baking",
    "asian-cooking"
   ]
+ },
+ {
+  "id": 89,
+  "cat": "kitchen",
+  "img": "img/89.jpg",
+  "name": "Bamboo plate & lid rack",
+  "desc": "Bamboo rack with 14 wooden pegs that holds plates, pot lids or cutting boards upright. Good for drying dishes or organizing a cabinet.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "kitchen-tools",
+   "household"
+  ]
+ },
+ {
+  "id": 90,
+  "cat": "kitchen",
+  "img": "img/90.jpg",
+  "imgs": [
+   "img/90b.jpg"
+  ],
+  "name": "OXO POP tall container",
+  "desc": "Tall airtight OXO POP push-button container, good for spaghetti, noodles or cereal. Has a taped-on \"面条\" (noodles) label that can be peeled off.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "food-storage"
+  ]
+ },
+ {
+  "id": 91,
+  "cat": "kitchen",
+  "img": "img/91.jpg",
+  "imgs": [
+   "img/91b.jpg"
+  ],
+  "name": "Fruit & vegetable wash, 16 oz",
+  "desc": "Trader Joe's fruit and vegetable wash, 16 fl oz bottle, made with coconut-based cleansers and citrus extracts. Expires April 2027.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "fruit",
+   "household"
+  ]
+ },
+ {
+  "id": 92,
+  "cat": "kitchen",
+  "img": "img/92.jpg",
+  "imgs": [
+   "img/92b.jpg"
+  ],
+  "name": "fit + fresh insulated lunch backpack",
+  "desc": "Navy camo insulated lunch bag that wears as a backpack or carries by the top handles. Wipe-clean white lining, front zip pocket, elastic straps and a mesh side pocket.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "food-storage",
+   "bags",
+   "school"
+  ]
+ },
+ {
+  "id": 93,
+  "cat": "kitchen",
+  "img": "img/93.jpg",
+  "imgs": [
+   "img/93b.jpg"
+  ],
+  "name": "Small stainless steel bowls (4) — new",
+  "desc": "Four small stainless steel bowls, still in the plastic wrap. Good for sauces, snacks, prep or kids' meals.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "serving",
+   "kitchen-tools"
+  ]
+ },
+ {
+  "id": 94,
+  "cat": "home",
+  "img": "img/94.jpg",
+  "imgs": [
+   "img/94b.jpg"
+  ],
+  "name": "Febreze plug-in air fresheners (2)",
+  "desc": "Two white Febreze plug-in scent warmers that hold Febreze plug-in refills. Refills not pictured.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "household"
+  ]
+ },
+ {
+  "id": 95,
+  "cat": "kitchen",
+  "img": "img/95.jpg",
+  "imgs": [
+   "img/95b.jpg",
+   "img/95c.jpg"
+  ],
+  "name": "MUJI stainless travel mug, 350 ml",
+  "desc": "MUJI insulated stainless steel portable mug (about 350 ml) that keeps drinks hot or cold. One-touch flip lid with a lock. Comes in its original box.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "drinkware",
+   "tea-coffee"
+  ]
+ },
+ {
+  "id": 96,
+  "cat": "kitchen",
+  "img": "img/96.jpg",
+  "name": "Plastic cutting board with juice groove",
+  "desc": "White plastic cutting board with red grippy ends, a carry handle and a juice groove around the edge. Shows normal knife marks.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "cooking",
+   "kitchen-tools"
+  ]
+ },
+ {
+  "id": 97,
+  "cat": "kitchen",
+  "img": "img/97.jpg",
+  "name": "Enamel roasting pan",
+  "desc": "Large dark speckled enamel roasting/drip pan for the oven. Some wear and spots around the edges.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "cooking",
+   "baking"
+  ]
+ },
+ {
+  "id": 98,
+  "cat": "kitchen",
+  "img": "img/98.jpg",
+  "name": "Melitta #2 coffee filters",
+  "desc": "Box of Melitta natural brown #2 cone coffee filters (100-count box). Fits 2–6 cup electric and 1-cup pour-over cone coffee makers.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "tea-coffee"
+  ]
+ },
+ {
+  "id": 99,
+  "cat": "kitchen",
+  "img": "img/99.jpg",
+  "name": "Flat cheese grater",
+  "desc": "Stainless flat grater with coarse and fine grating holes plus a slicing blade, and a rubber grip handle. Good for cheese, vegetables or ginger.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "kitchen-tools",
+   "cooking"
+  ]
+ },
+ {
+  "id": 100,
+  "cat": "kitchen",
+  "img": "img/100.jpg",
+  "name": "Kitchen utensil set (5 pieces)",
+  "desc": "Stainless slotted skimmer, wooden spatula, gray silicone whisk and two dinner forks.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "kitchen-tools",
+   "cooking"
+  ]
+ },
+ {
+  "id": 101,
+  "cat": "kitchen",
+  "img": "img/101.jpg",
+  "name": "\"Little blessing\" mugs (2)",
+  "desc": "Two white ceramic mugs with gold \"Little blessing\" script, red berries and greenery, and a red inside. Cozy for the holidays.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "drinkware",
+   "christmas"
+  ]
+ },
+ {
+  "id": 102,
+  "cat": "kitchen",
+  "img": "img/102.jpg",
+  "name": "Hanging tea strainer with drip cup",
+  "desc": "Stainless steel loose-leaf tea strainer that hooks over a mug, with a small cup to set it in afterward so it doesn't drip.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "tea-coffee"
+  ]
+ },
+ {
+  "id": 103,
+  "cat": "kitchen",
+  "img": "img/103.jpg",
+  "name": "Oreo milkshake glasses (2)",
+  "desc": "Two tall footed glasses printed with the Oreo logo and cookie. Fun for milkshakes, sundaes or milk and cookies.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "drinkware"
+  ]
+ },
+ {
+  "id": 104,
+  "cat": "kitchen",
+  "img": "img/104.jpg",
+  "name": "Small glass cups (2)",
+  "desc": "Two small clear tapered glass cups with a thick rim. Good for pudding, yogurt, desserts or juice.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "drinkware",
+   "serving"
+  ]
+ },
+ {
+  "id": 105,
+  "cat": "kitchen",
+  "img": "img/105.jpg",
+  "imgs": [
+   "img/105b.jpg",
+   "img/105c.jpg"
+  ],
+  "name": "Espresso distributor/tamper + coffee scoop",
+  "desc": "Two-sided espresso tool: an adjustable-depth distributor on one side and a flat tamper on the other. Comes with an outin stainless folding coffee scoop. Size not marked, so check that it fits your portafilter.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "tea-coffee"
+  ]
  }
 ]
