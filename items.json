@@ -1567,5 +1567,33 @@
    "kitchen-tools"
   ],
   "postedAt": "2026-12-03T23:40:16-05:00"
+ },
+ {
+  "id": 112,
+  "cat": "kitchen",
+  "img": "img/112.jpg",
+  "name": "Silicone dough mat (kneading bag)",
+  "desc": "Food-grade silicone dough mat that folds into a pouch with a tie strap, for kneading and proofing dough without the mess. Reusable and easy to wash.",
+  "claimed": false,
+  "posted": "2026-12-04",
+  "postedAt": "2026-12-04T15:18:15-05:00",
+  "tags": [
+   "baking",
+   "kitchen-tools"
+  ]
+ },
+ {
+  "id": 113,
+  "cat": "kitchen",
+  "img": "img/113.jpg",
+  "name": "Silicone dough mat (kneading bag)",
+  "desc": "Food-grade silicone dough mat that folds into a pouch with a tie strap, for kneading and proofing dough without the mess. Reusable and easy to wash.",
+  "claimed": false,
+  "posted": "2026-12-04",
+  "postedAt": "2026-12-04T15:18:15-05:00",
+  "tags": [
+   "baking",
+   "kitchen-tools"
+  ]
  }
 ]
