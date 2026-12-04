@@ -1437,5 +1437,37 @@
   "tags": [
    "tea-coffee"
   ]
+ },
+ {
+  "id": 106,
+  "cat": "kitchen",
+  "img": "img/106.jpg",
+  "imgs": [
+   "img/106b.jpg"
+  ],
+  "name": "Espresso shot pitcher with wood handle (1 of 2)",
+  "desc": "Small glass espresso shot pitcher with a wooden handle and spouts on both sides, marked up to 75 ml (2 oz line). Comes in its box. The other one (#107) can be claimed separately.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "tea-coffee",
+   "drinkware"
+  ]
+ },
+ {
+  "id": 107,
+  "cat": "kitchen",
+  "img": "img/107.jpg",
+  "imgs": [
+   "img/107b.jpg"
+  ],
+  "name": "Espresso shot pitcher with wood handle (2 of 2)",
+  "desc": "Small glass espresso shot pitcher with a wooden handle and spouts on both sides, marked up to 75 ml (2 oz line). Comes in its box. The other one (#106) can be claimed separately.",
+  "claimed": false,
+  "posted": "2026-12-03",
+  "tags": [
+   "tea-coffee",
+   "drinkware"
+  ]
  }
 ]
