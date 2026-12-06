@@ -789,6 +789,7 @@
   "name": "Kids' folding camp chair — unicorn",
   "desc": "Child-size folding chair with a unicorn face, armrests and a cup holder. Some dirt marks on the fabric — could use a wash. The shark chair (#60) can be claimed separately.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-12-01",
   "tags": [
    "camping",
@@ -866,6 +867,7 @@
   "name": "Toy travel mug with songs",
   "desc": "Fisher-Price camo toy travel mug with ABC and 123 buttons that play songs and phrases. For about 6 months to 3 years.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-12-01",
   "tags": [
    "toddler",
@@ -880,6 +882,7 @@
   "name": "Puppy learning backpack toy",
   "desc": "Fisher-Price Smart Stages puppy backpack with pop-up peg buttons, shape buttons, alphabet and songs; the 1-2-3 switch grows with your child (about 6 months to 3 years). Some paint worn off the shape buttons.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-12-01",
   "tags": [
    "toddler",
@@ -1110,6 +1113,7 @@
   "name": "Kids' snow sled with seat",
   "desc": "Red plastic toddler sled with a molded seat, safety strap, and pull rope. Ready for the next snow day.",
   "claimed": false,
+  "picked": true,
   "posted": "2026-12-03",
   "tags": [
    "winter",
