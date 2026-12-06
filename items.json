@@ -1688,5 +1688,20 @@
    "household"
   ],
   "bulky": true
+ },
+ {
+  "id": 120,
+  "cat": "home",
+  "img": "img/120.jpg",
+  "name": "Midea U-shaped window air conditioner, 12,000 BTU",
+  "desc": "Midea 12,000 BTU high-efficiency inverter window AC (model MAW12AV1QWT-C), in its box. The U-shaped design lets you still open the window with it installed. Cools up to 550 sq ft and fits windows 22–36 in wide. Quiet, Energy Star, with app and voice control (Alexa, Google Home, Apple Home). Bought when our house AC broke and used for less than a month, so it's like new.",
+  "claimed": false,
+  "posted": "2026-12-06",
+  "postedAt": "2026-12-06T16:01:20-05:00",
+  "tags": [
+   "appliance",
+   "household"
+  ],
+  "bulky": true
  }
 ]
