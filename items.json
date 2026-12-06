@@ -1670,5 +1670,23 @@
    "kid-gear",
    "outdoor"
   ]
+ },
+ {
+  "id": 119,
+  "cat": "home",
+  "img": "img/119.jpg",
+  "imgs": [
+   "img/119b.jpg"
+  ],
+  "name": "GE window air conditioner, 5,000 BTU",
+  "desc": "GE 5,000 BTU window AC (model AWFS05BWL1, made 2023) with side panels attached. Cools a small room of about 100–150 sq ft. Plugs into a regular outlet (115 V). Mechanical controls with 7 temperature settings and high/low cool and fan. Second photo shows the label.",
+  "claimed": false,
+  "posted": "2026-12-06",
+  "postedAt": "2026-12-06T15:58:11-05:00",
+  "tags": [
+   "appliance",
+   "household"
+  ],
+  "bulky": true
  }
 ]
