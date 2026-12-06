@@ -297,7 +297,7 @@ const isC=i=>i.claimed||i.picked||!!remote[i.id];
 const rk=i=>i.picked?2:isC(i)?1:0;
 const today=(()=>{const d=new Date();d.setHours(12,0,0,0);return d})();
 const left=i=>{const x=new Date(i.posted+"T12:00:00");x.setDate(x.getDate()+2);return Math.round((x-today)/864e5)};
-const CFG={n:5,d:2,h:8};
+const CFG={n:5,d:5,h:8};
 const postedAt=i=>i.postedAt?new Date(i.postedAt):new Date(i.posted+"T00:00:00");
 const pace=()=>{const me=canon(myName()).toLowerCase();if(!me)return false;const since=Date.now()-CFG.d*864e5;
   return items.filter(i=>whoOf(i)&&canon(whoOf(i)).toLowerCase()===me&&postedAt(i).getTime()>=since).length>=CFG.n;};

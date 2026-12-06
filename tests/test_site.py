@@ -242,9 +242,9 @@ def test_alias_counts_toward_the_line(site):
 
 
 def test_old_claims_dont_count(site):
-    items = [item(i, 24 * 3) for i in range(1, 6)] + [item(11, 2)]
+    items = [item(i, 24 * 6) for i in range(1, 6)] + [item(11, 2)]
     for i in items[:5]:
-        i["posted"] = "2026-12-10"  # still listed, but posted 3 days ago by postedAt
+        i["posted"] = "2026-12-10"  # still listed, but posted 6 days ago by postedAt
     s = site(items, claims={str(i): "Erica Sun" for i in range(1, 6)}, name="Erica Sun")
     assert 11 in s.grid()
 
@@ -278,13 +278,14 @@ def test_next_new_item_after_crossing_is_held_back(site):
 
 
 def test_released_when_claims_age_out(site):
-    # 5 claims on items posted 40 h ago; they pass 2 days 8 h later.
-    items = [item(i, 40) for i in range(1, 6)] + [item(11, 0)]
+    # 5 claims on items posted 5 days minus 2 h ago; they age out 2 h later,
+    # while item 11 is still new.
+    items = [item(i, 24 * 5 - 2) for i in range(1, 6)] + [item(11, 0)]
     for i in items[:5]:
         i["posted"] = "2026-12-10"
     s = site(items, claims={str(i): "Erica Sun" for i in range(1, 6)}, name="Erica Sun")
     assert 11 not in s.grid()
-    s.wait(8 * 3600_000 + 11 * MIN)
+    s.wait(2 * 3600_000 + 11 * MIN)
     assert 11 in s.grid()
 
 
