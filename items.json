@@ -1599,5 +1599,19 @@
    "baking",
    "kitchen-tools"
   ]
+ },
+ {
+  "id": 114,
+  "cat": "outdoor",
+  "img": "img/114.jpg",
+  "name": "Tomcat mole trap",
+  "desc": "Tomcat spring-loaded mole trap with a yellow trigger lever on a black base and a stake underneath to set it in the ground. Used, with some dirt on it.",
+  "claimed": false,
+  "posted": "2026-12-06",
+  "postedAt": "2026-12-06T14:04:47-05:00",
+  "tags": [
+   "garden",
+   "outdoor"
+  ]
  }
 ]
