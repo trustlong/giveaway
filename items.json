@@ -1703,5 +1703,19 @@
    "household"
   ],
   "bulky": true
+ },
+ {
+  "id": 121,
+  "cat": "wear",
+  "img": "img/121.jpg",
+  "name": "Pink striped canvas beach tote",
+  "desc": "Victoria's Secret pink and white striped canvas tote with \"Take Me To The Beach\" printed on the front, thick rope handles and a pink lining. Roomy enough for towels and beach gear. Some light marks on the white stripes.",
+  "claimed": false,
+  "posted": "2026-12-06",
+  "postedAt": "2026-12-06T16:59:17-05:00",
+  "tags": [
+   "bags",
+   "outdoor"
+  ]
  }
 ]
