@@ -1626,5 +1626,49 @@
   "tags": [
    "food-storage"
   ]
+ },
+ {
+  "id": 116,
+  "cat": "play",
+  "img": "img/116.jpg",
+  "name": "Step2 two-level water table with toys",
+  "desc": "Blue and green kids' water table with a big upper basin and a lower tray, plus a few water toys: water wheels, a cup and a scoop. Weathered from outdoor use and needs a wash.",
+  "claimed": false,
+  "posted": "2026-12-06",
+  "postedAt": "2026-12-06T14:17:02-05:00",
+  "tags": [
+   "outdoor-play",
+   "kid-toys"
+  ],
+  "bulky": true
+ },
+ {
+  "id": 117,
+  "cat": "play",
+  "img": "img/117.jpg",
+  "name": "Kids' water table with funnel tower",
+  "desc": "Round blue water table on green legs, with a funnel tower and spinning water wheel, a center fountain and a drain plug. Faded and dirty from outdoor use, needs a good wash.",
+  "claimed": false,
+  "posted": "2026-12-06",
+  "postedAt": "2026-12-06T14:17:02-05:00",
+  "tags": [
+   "outdoor-play",
+   "kid-toys"
+  ],
+  "bulky": true
+ },
+ {
+  "id": 118,
+  "cat": "outdoor",
+  "img": "img/118.jpg",
+  "name": "Kids' red patio chair, Mickey Mouse",
+  "desc": "Red plastic child-size Adirondack-style chair with a Mickey Mouse picture on the back. The picture is worn and the chair needs a wipe.",
+  "claimed": false,
+  "posted": "2026-12-06",
+  "postedAt": "2026-12-06T14:17:02-05:00",
+  "tags": [
+   "kid-gear",
+   "outdoor"
+  ]
  }
 ]
