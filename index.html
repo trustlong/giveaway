@@ -384,7 +384,7 @@ function render(){
   grid.innerHTML=list.length?list.map(i=>{const c=isC(i),by=whoOf(i)?canon(whoOf(i)):'';return `<article class="card${c?' claimed':''}">
     <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy"><span class="tagl">${!c&&left(i)===0?'LAST DAY':'FREE'}</span>${isNew(i)?'<span class="newb">NEW</span>':''}<span class="stamp">CLAIMED${i.picked?'<small>&amp; PICKED UP</small>':''}</span><span class="zoomhint">${pics(i).length>1?pics(i).length+' photos · tap to see':'Tap to enlarge'}</span></div>
     <div class="body"><span class="cat">${esc(catName[i.cat])}</span><h2>${esc(i.name)}</h2><p>${esc(i.desc)}</p>${i.bulky&&!c?'<span class="bulkb">Bulky · pick up at our house within 2 days</span>':''}<span class="num">Item #${i.id} · Posted ${esc(fmt(i.posted))}${c?(' · Claimed'+(i.picked?' &amp; picked up':'')+(by?' by '+esc(by):'')):(left(i)===0?' · Last day to claim':' · Available until '+esc(until(i.posted)))}</span>${c?'':`<button class="claim" data-id="${i.id}">Claim this</button>`}</div>
-  </article>`}).join(''):'<p class="empty">Nothing matches — try another filter.</p>';
+  </article>`}).join(''):(all.length||t?'<p class="empty">Nothing matches — try another filter.</p>':'<p class="empty">Everything has found a home for now — thank you! New items are added often, so please check back soon.</p>');
   renderFy();renderOwn();
   const n=items.filter(isC).length;
   document.getElementById('nAvail').textContent=known?all.length+" still available":"Checking what's still available…";

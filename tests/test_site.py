@@ -159,6 +159,13 @@ def test_expired_items_leave_the_list(site):
     assert s.grid() == [1]
 
 
+def test_friendly_message_when_nothing_is_left(site):
+    s = site([item(1, 24 * 4), item(2, 2, claimed=True)])
+    assert s.grid() == []
+    text = s.page.inner_text("#grid")
+    assert "check back soon" in text and "try another filter" not in text
+
+
 def test_skeleton_until_claims_load(site):
     s = site([item(1, 2)], hang_claims=True)
     assert s.page.evaluate("document.body.classList.contains('loading')")
